@@ -1,0 +1,79 @@
+{
+  "_about": "REPRESENTATIVE DEFAULT VESSELS - model assumptions, not facts about any real ship. Values are typical orders of magnitude for each class (public design figures for common sizes) so the prototype can compare routes. Replace them with the vessel's own particulars and speed-consumption data (noon reports / sea trials) for operational use. Every value can be overridden per request (vessel_overrides).",
+  "_fields": {
+    "dwt": "deadweight tonnage at summer draft, t (CII capacity for cargo ships)",
+    "gt": "gross tonnage (CII applies to ships >= 5,000 GT)",
+    "loa_m": "length overall, m", "beam_m": "moulded breadth, m",
+    "design_draft_m": "summer (maximum) draft, m - upper limit of the draft input",
+    "min_draft_m": "lightest realistic operating (ballast) draft, m - lower limit of the draft input",
+    "service_speed_kn": "default operating speed through water, knots",
+    "min_speed_kn": "lowest accepted operating speed input, knots",
+    "max_speed_kn": "highest accepted operating speed input (about design/max continuous speed), knots",
+    "ref_speed_kn": "speed at which me_fuel_tpd_at_ref applies, knots",
+    "me_fuel_tpd_at_ref": "main-engine fuel at ref speed, calm water, design draft, t/day",
+    "aux_fuel_tpd": "auxiliary engines/boilers fuel at sea, t/day (independent of speed)",
+    "fuel_type": "hfo | mgo | lng (selects IMO CO2 factor and price)",
+    "hs_limit_m": "significant wave height above which voluntary speed reduction is assumed and the segment is high-risk",
+    "wind_limit_kt": "sustained 10 m wind above which the segment is high-risk",
+    "daily_hire_usd": "indicative time-charter equivalent, USD/day (cost model only)",
+    "cii_type": "IMO CII ship-type key (MEPC.353(78) / MEPC.354(78))"
+  },
+  "profiles": {
+    "container": {
+      "label": "Container ship (~8,500 TEU)",
+      "cii_type": "container", "dwt": 100000, "gt": 90000, "loa_m": 300, "beam_m": 43,
+      "design_draft_m": 14.5, "min_draft_m": 9.0,
+      "service_speed_kn": 18.0, "min_speed_kn": 8.0, "max_speed_kn": 24.0,
+      "ref_speed_kn": 18.0, "me_fuel_tpd_at_ref": 90.0, "aux_fuel_tpd": 4.0, "fuel_type": "hfo",
+      "hs_limit_m": 5.0, "wind_limit_kt": 40.0, "daily_hire_usd": 30000
+    },
+    "bulk": {
+      "label": "Bulk carrier (Kamsarmax ~82,000 DWT)",
+      "cii_type": "bulk", "dwt": 82000, "gt": 44000, "loa_m": 229, "beam_m": 32.3,
+      "design_draft_m": 14.45, "min_draft_m": 7.0,
+      "service_speed_kn": 13.0, "min_speed_kn": 7.0, "max_speed_kn": 15.0,
+      "ref_speed_kn": 13.0, "me_fuel_tpd_at_ref": 28.0, "aux_fuel_tpd": 2.0, "fuel_type": "hfo",
+      "hs_limit_m": 5.5, "wind_limit_kt": 40.0, "daily_hire_usd": 15000
+    },
+    "tanker": {
+      "label": "Oil tanker (Aframax ~115,000 DWT)",
+      "cii_type": "tanker", "dwt": 115000, "gt": 62000, "loa_m": 250, "beam_m": 44,
+      "design_draft_m": 15.0, "min_draft_m": 7.5,
+      "service_speed_kn": 13.5, "min_speed_kn": 7.0, "max_speed_kn": 15.5,
+      "ref_speed_kn": 13.5, "me_fuel_tpd_at_ref": 38.0, "aux_fuel_tpd": 3.0, "fuel_type": "hfo",
+      "hs_limit_m": 6.0, "wind_limit_kt": 45.0, "daily_hire_usd": 35000
+    },
+    "vlcc": {
+      "label": "Crude tanker (VLCC ~300,000 DWT)",
+      "cii_type": "tanker", "dwt": 300000, "gt": 160000, "loa_m": 333, "beam_m": 60,
+      "design_draft_m": 22.0, "min_draft_m": 9.5,
+      "service_speed_kn": 13.0, "min_speed_kn": 7.0, "max_speed_kn": 16.0,
+      "ref_speed_kn": 13.0, "me_fuel_tpd_at_ref": 60.0, "aux_fuel_tpd": 4.0, "fuel_type": "hfo",
+      "hs_limit_m": 6.5, "wind_limit_kt": 45.0, "daily_hire_usd": 45000
+    },
+    "general_cargo": {
+      "label": "General cargo ship (~12,000 DWT)",
+      "cii_type": "general_cargo", "dwt": 12000, "gt": 8500, "loa_m": 140, "beam_m": 21,
+      "design_draft_m": 8.5, "min_draft_m": 4.0,
+      "service_speed_kn": 13.0, "min_speed_kn": 6.0, "max_speed_kn": 15.0,
+      "ref_speed_kn": 13.0, "me_fuel_tpd_at_ref": 16.0, "aux_fuel_tpd": 1.5, "fuel_type": "hfo",
+      "hs_limit_m": 4.0, "wind_limit_kt": 35.0, "daily_hire_usd": 10000
+    },
+    "lng_carrier": {
+      "label": "LNG carrier (~174,000 m3, gas-fuelled)",
+      "cii_type": "lng_carrier", "dwt": 85000, "gt": 115000, "loa_m": 295, "beam_m": 46.4,
+      "design_draft_m": 11.5, "min_draft_m": 9.0,
+      "service_speed_kn": 17.0, "min_speed_kn": 9.0, "max_speed_kn": 19.5,
+      "ref_speed_kn": 17.0, "me_fuel_tpd_at_ref": 70.0, "aux_fuel_tpd": 5.0, "fuel_type": "lng",
+      "hs_limit_m": 5.0, "wind_limit_kt": 40.0, "daily_hire_usd": 50000
+    },
+    "lpg_carrier": {
+      "label": "LPG carrier (VLGC ~84,000 m3)",
+      "cii_type": "gas_carrier", "dwt": 55000, "gt": 47000, "loa_m": 230, "beam_m": 36.6,
+      "design_draft_m": 12.0, "min_draft_m": 7.0,
+      "service_speed_kn": 15.0, "min_speed_kn": 8.0, "max_speed_kn": 17.0,
+      "ref_speed_kn": 15.0, "me_fuel_tpd_at_ref": 35.0, "aux_fuel_tpd": 3.0, "fuel_type": "hfo",
+      "hs_limit_m": 5.0, "wind_limit_kt": 40.0, "daily_hire_usd": 40000
+    }
+  }
+}

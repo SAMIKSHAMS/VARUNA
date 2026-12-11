@@ -1,0 +1,13 @@
+[
+  {
+    "name": "DEMO Cyclone (Bay of Bengal scenario)",
+    "lat": 9.0,
+    "lon": 89.5,
+    "max_wind_kt": 95,
+    "r34_km": 260,
+    "r50_km": 150,
+    "r64_km": 70,
+    "heading_deg": 315,
+    "speed_kn": 7
+  }
+]

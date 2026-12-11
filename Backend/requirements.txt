@@ -1,0 +1,9 @@
+fastapi>=0.110.0
+uvicorn>=0.28.0
+pydantic>=2.6.0
+requests>=2.31.0
+numpy>=1.26.0
+shapely>=2.0.0
+scipy>=1.11.0
+starlette>=0.36.0
+# pymoo is only needed by the unused NSGA-II prototype (legacy/routing_prototype/nsga_optimizer.py); not required to run Varuna
