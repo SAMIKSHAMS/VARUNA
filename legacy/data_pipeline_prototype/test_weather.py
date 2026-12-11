@@ -6,7 +6,7 @@ def main():
 
     print()
     print("=" * 50)
-    print("       VARUNA - GIRL 2 WEATHER TEST")
+    print("       VARUNA - WEATHER MODULE TEST")
     print("=" * 50)
 
     for key, value in result.items():

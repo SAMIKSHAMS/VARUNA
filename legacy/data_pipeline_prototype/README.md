@@ -1,8 +1,8 @@
-# Girl 2 - Weather Module
+# Weather Module (legacy prototype)
 
 ## Purpose
 
-Girl 2 provides live wind, wave, and ocean-current data for a latitude/longitude.
+The weather module provides live wind, wave, and ocean-current data for a latitude/longitude.
 
 ## Main function
 
@@ -29,7 +29,7 @@ weather = fetch_weather(10.2, 65.0)
 
 ## Important
 
-The module does not fabricate `storm_probability`. Girl 3A currently expects that field, so the team should connect a separate agreed storm/cyclone data source or model before using live weather data for cyclone risk.
+The module does not fabricate `storm_probability`. the safety risk module currently expects that field, so the team should connect a separate agreed storm/cyclone data source or model before using live weather data for cyclone risk.
 
 ## Test
 

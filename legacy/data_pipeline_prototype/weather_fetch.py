@@ -85,7 +85,7 @@ if __name__ == "__main__":
     # Simple manual test.
     result = fetch_weather(10.2, 65.0)
 
-    print("VARUNA - GIRL 2 WEATHER")
+    print("VARUNA - WEATHER MODULE")
     print("=" * 40)
 
     for key, value in result.items():

@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Optimal Ship Routing System - Varuna</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+<!-- Leaflet CSS & JS for Interactive GIS Map -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#0f6d00",
+                        "on-tertiary-fixed": "#410002",
+                        "on-tertiary-fixed-variant": "#93000c",
+                        "on-secondary-fixed-variant": "#095300",
+                        "secondary-fixed": "#79ff5b",
+                        "outline-variant": "#3a494b",
+                        "inverse-on-surface": "#233148",
+                        "outline": "#849495",
+                        "inverse-primary": "#00696f",
+                        "primary-container": "#00f2ff",
+                        "on-surface": "#d6e3ff",
+                        "tertiary-fixed": "#ffdad6",
+                        "surface-container-high": "#1c2a41",
+                        "on-error": "#690005",
+                        "background": "#041329",
+                        "secondary": "#d7ffc5",
+                        "primary": "#e1fdff",
+                        "secondary-container": "#2ff801",
+                        "tertiary-container": "#ffd0cb",
+                        "primary-fixed-dim": "#00dbe7",
+                        "surface-variant": "#27354c",
+                        "surface-container-highest": "#27354c",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "#b9cacb",
+                        "surface-bright": "#2c3951",
+                        "surface-container-lowest": "#010e24",
+                        "on-background": "#d6e3ff",
+                        "tertiary-fixed-dim": "#ffb4ab",
+                        "on-secondary": "#053900",
+                        "surface-container": "#112036",
+                        "tertiary": "#fff5f4",
+                        "primary-fixed": "#74f5ff",
+                        "on-tertiary-container": "#c20014",
+                        "on-primary": "#00363a",
+                        "on-secondary-fixed": "#022100",
+                        "on-primary-container": "#006a71",
+                        "inverse-surface": "#d6e3ff",
+                        "on-primary-fixed": "#002022",
+                        "secondary-fixed-dim": "#2ae500",
+                        "on-error-container": "#ffdad6",
+                        "surface-dim": "#041329",
+                        "on-primary-fixed-variant": "#004f54",
+                        "surface-container-low": "#0d1c32",
+                        "on-tertiary": "#690006",
+                        "surface": "#041329",
+                        "error-container": "#93000a",
+                        "surface-tint": "#00dbe7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "internal-padding": "16px",
+                        "element-gap": "12px",
+                        "panel-margin": "24px",
+                        "glass-blur": "12px"
+                    },
+                    "fontFamily": {
+                        "headline-panel": ["Inter"],
+                        "data-mono": ["JetBrains Mono"],
+                        "label-caps": ["Inter"],
+                        "display-nav": ["Inter"],
+                        "body-standard": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-panel": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "data-mono": ["13px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "display-nav": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-standard": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .backdrop-blur-glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .specular-highlight {
+            box-shadow: inset 1px 1px 0px 0px rgba(255, 255, 255, 0.2), inset -1px -1px 0px 0px rgba(0, 0, 0, 0.5);
+        }
+        ::-webkit-scrollbar { display: none; }
+        
+        /* Leaflet Dark Theme Overrides */
+        .leaflet-container {
+            background: #041329 !important;
+            font-family: 'Inter', sans-serif;
+            width: 100%;
+            height: 100%;
+        }
+        .leaflet-bar { border: none !important; box-shadow: none !important; }
+        .leaflet-control-zoom { display: none !important; }
+        .leaflet-control-attribution {
+            background: rgba(4, 19, 41, 0.7) !important;
+            color: #849495 !important;
+            font-size: 10px !important;
+            backdrop-filter: blur(4px);
+        }
+        .leaflet-control-attribution a { color: #00f2ff !important; }
+        
+        .leaflet-popup-content-wrapper {
+            background: rgba(4, 19, 41, 0.94) !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.15) !important;
+            color: #d6e3ff !important;
+            border-radius: 8px !important;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6) !important;
+            padding: 4px;
+        }
+        .leaflet-popup-tip { background: rgba(4, 19, 41, 0.94) !important; }
+
+        /* Custom Marker Animations & Glows */
+        .marker-pin-start { filter: drop-shadow(0 0 8px #2ff801); }
+        .marker-pin-dest { filter: drop-shadow(0 0 8px #ffb4ab); }
+        .marker-cyclone-glow { filter: drop-shadow(0 0 10px #ffb4ab); }
+        
+        /* Animated Polyline Dash */
+        @keyframes dash {
+            to { stroke-dashoffset: -40; }
+        }
+        .animated-route-line {
+            stroke-dasharray: 10, 10;
+            animation: dash 3s linear infinite;
+        }
+        .blended-glow-path {
+            filter: drop-shadow(0 0 12px rgba(0, 242, 255, 0.8)) drop-shadow(0 0 8px rgba(121, 255, 91, 0.6)) drop-shadow(0 0 8px rgba(255, 208, 203, 0.6));
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface h-screen w-screen overflow-hidden font-body-standard relative selection:bg-primary-container selection:text-on-primary-container">
+
+<!-- Real-Time Interactive Leaflet Map Canvas with Ocean Grid Overlay -->
+<div class="absolute inset-0 z-0 w-full h-full bg-surface-container-lowest overflow-hidden" id="map-container" data-location="Indian Ocean Interactive GIS Grid Map">
+    <div id="leaflet-map" class="w-full h-full z-0"></div>
+</div>
+
+<!-- Top App Bar -->
+<header class="fixed top-6 left-6 right-6 rounded-xl border border-white/10 bg-surface/60 backdrop-blur-glass shadow-lg shadow-black/20 flex justify-between items-center px-internal-padding h-16 w-[calc(100%-3rem)] z-50 specular-highlight">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[22px]">explore</span>
+</div>
+<span class="font-display-nav text-display-nav text-primary-container tracking-tight"> Varuna </span>
+</div>
+
+<!-- Nav Center (Fleet removed, CII & Weather Penalty added) -->
+<nav class="hidden md:flex items-center gap-1.5 h-full" id="top-nav-links">
+<button class="nav-link text-primary-container font-bold border-b-2 border-primary-container h-full flex items-center px-3.5 active:scale-95 text-xs flex items-center gap-1.5" data-tab="routing"><span class="material-symbols-outlined text-[16px]">route</span> Routing</button>
+<button class="nav-link text-on-surface-variant font-medium hover:text-primary hover:bg-white/5 transition-all h-full flex items-center px-3.5 rounded-md active:scale-95 text-xs flex items-center gap-1.5" data-tab="voyage"><span class="material-symbols-outlined text-[16px]">directions_boat</span> Voyage Sim</button>
+<button class="nav-link text-on-surface-variant font-medium hover:text-primary hover:bg-white/5 transition-all h-full flex items-center px-3.5 rounded-md active:scale-95 text-xs flex items-center gap-1.5" data-tab="cii"><span class="material-symbols-outlined text-[16px]">eco</span> CII Rating</button>
+<button class="nav-link text-on-surface-variant font-medium hover:text-primary hover:bg-white/5 transition-all h-full flex items-center px-3.5 rounded-md active:scale-95 text-xs flex items-center gap-1.5" data-tab="penalty"><span class="material-symbols-outlined text-[16px]">tsunami</span> Weather Penalty</button>
+<button class="nav-link text-on-surface-variant font-medium hover:text-primary hover:bg-white/5 transition-all h-full flex items-center px-3.5 rounded-md active:scale-95 text-xs flex items-center gap-1.5" data-tab="weather"><span class="material-symbols-outlined text-[16px]">cyclone</span> Weather</button>
+<button class="nav-link text-on-surface-variant font-medium hover:text-primary hover:bg-white/5 transition-all h-full flex items-center px-3.5 rounded-md active:scale-95 text-xs flex items-center gap-1.5" data-tab="logs"><span class="material-symbols-outlined text-[16px]">history_edu</span> Logs</button>
+</nav>
+
+<div class="flex items-center gap-3 relative">
+<!-- Notification Button -->
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-white/5 border border-white/5 transition-all active:scale-95 relative" id="btn-notifications" title="Notifications">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-error rounded-full animate-ping"></span>
+<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-error rounded-full" id="notif-badge"></span>
+</button>
+
+<!-- Account Button -->
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-white/5 border border-white/5 transition-all active:scale-95" id="btn-account" title="Account & Preferences">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+
+<!-- Notifications Dropdown Menu -->
+<div class="hidden absolute right-12 top-14 w-80 bg-surface/95 backdrop-blur-glass border border-white/10 rounded-xl shadow-2xl z-50 p-4 text-sm specular-highlight flex-col gap-3" id="dropdown-notifications">
+<div class="flex justify-between items-center border-b border-white/10 pb-2">
+<span class="font-bold text-primary-container flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">notifications_active</span> Notifications</span>
+<button class="text-xs text-on-surface-variant hover:text-white transition-colors" id="btn-clear-notifications">Clear All</button>
+</div>
+<div class="flex flex-col gap-2 max-h-60 overflow-y-auto" id="notif-list">
+<div class="p-2.5 rounded-lg bg-error-container/20 border border-error/30 flex items-start gap-2">
+<span class="material-symbols-outlined text-error text-[18px] mt-0.5">warning</span>
+<div>
+<p class="font-semibold text-error text-xs">Cyclone Advisory</p>
+<p class="text-[11px] text-on-surface-variant">Tropical storm Varun active in Central Indian Ocean.</p>
+</div>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-high/60 border border-white/5 flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px] mt-0.5">verified</span>
+<div>
+<p class="font-semibold text-secondary-fixed text-xs">Ocean Grid Overlay Active</p>
+<p class="text-[11px] text-on-surface-variant">5° Lat/Long grid lines rendered over GIS map.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Profile Dropdown Menu -->
+<div class="hidden absolute right-0 top-14 w-72 bg-surface/95 backdrop-blur-glass border border-white/10 rounded-xl shadow-2xl z-50 p-4 text-sm specular-highlight flex-col gap-3" id="dropdown-account">
+<div class="flex items-center gap-3 border-b border-white/10 pb-3">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container font-bold flex items-center justify-center text-base">AV</div>
+<div>
+<p class="font-bold text-primary">Capt. Alexander Vance</p>
+<p class="text-xs text-on-surface-variant">Master Mariner • MV Oceanic Titan</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 text-xs">
+<div class="flex justify-between items-center py-1">
+<span class="text-on-surface-variant">Unit Speed</span>
+<button class="px-2 py-0.5 rounded bg-surface-container-high text-primary font-mono" id="btn-toggle-speed-unit">Knots (kts)</button>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-on-surface-variant">Distance Unit</span>
+<button class="px-2 py-0.5 rounded bg-surface-container-high text-primary font-mono" id="btn-toggle-dist-unit">Kilometers (km)</button>
+</div>
+<button class="w-full mt-2 py-2 rounded-lg bg-error-container/30 hover:bg-error-container/50 text-error font-semibold transition-colors flex items-center justify-center gap-1.5" id="btn-logout">
+<span class="material-symbols-outlined text-[16px]">logout</span> Switch Captain Profile
+</button>
+</div>
+</div>
+</div>
+</header>
+
+<!-- Map Control HUD Floating Buttons (Right Center) -->
+<div class="fixed right-6 top-32 flex flex-col gap-2 z-40">
+<button class="w-10 h-10 rounded-lg bg-surface/70 backdrop-blur-glass border border-white/10 text-primary hover:bg-primary-container hover:text-on-primary-container transition-colors flex items-center justify-center shadow-lg specular-highlight active:scale-95" id="btn-zoom-in" title="Zoom In (+)">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-surface/70 backdrop-blur-glass border border-white/10 text-primary hover:bg-primary-container hover:text-on-primary-container transition-colors flex items-center justify-center shadow-lg specular-highlight active:scale-95" id="btn-zoom-out" title="Zoom Out (-)">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-surface/70 backdrop-blur-glass border border-white/10 text-primary hover:bg-primary-container hover:text-on-primary-container transition-colors flex items-center justify-center shadow-lg specular-highlight active:scale-95" id="btn-reset-map" title="Fit Route to Screen">
+<span class="material-symbols-outlined text-[20px]">center_focus_strong</span>
+</button>
+<div class="w-10 h-[1px] bg-white/10 my-1"></div>
+<button class="w-10 h-10 rounded-lg bg-surface/70 backdrop-blur-glass border border-white/10 text-primary-container hover:bg-primary-container hover:text-on-primary-container transition-colors flex items-center justify-center shadow-lg specular-highlight active:scale-95" id="btn-toggle-grid" title="Toggle Ocean Coordinate Grid">
+<span class="material-symbols-outlined text-[20px]">grid_4x4</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-surface/70 backdrop-blur-glass border border-white/10 text-primary hover:bg-primary-container hover:text-on-primary-container transition-colors flex items-center justify-center shadow-lg specular-highlight active:scale-95" id="btn-toggle-weather-layer" title="Toggle Weather Storm Warning">
+<span class="material-symbols-outlined text-[20px]">cyclone</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-surface/70 backdrop-blur-glass border border-white/10 text-primary hover:bg-primary-container hover:text-on-primary-container transition-colors flex items-center justify-center shadow-lg specular-highlight active:scale-95" id="btn-toggle-ghost-routes" title="Toggle Alternative Route Paths">
+<span class="material-symbols-outlined text-[20px]">alt_route</span>
+</button>
+</div>
+
+<!-- Control Module: Route Planning (Left Panel - Fixed, Side-by-Side) -->
+<aside class="fixed left-6 top-24 w-80 bg-surface/80 backdrop-blur-glass border border-white/10 rounded-xl shadow-2xl z-30 flex flex-col p-4 specular-highlight max-h-[calc(100vh-7.5rem)] overflow-y-auto" id="left-control-panel">
+    <div class="flex items-center justify-between mb-3 border-b border-white/10 pb-2">
+        <h2 class="font-headline-panel text-sm font-bold text-primary-container flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">tune</span> VOYAGE CONTROLS
+        </h2>
+        <span class="text-[10px] text-secondary-fixed font-mono bg-secondary-container/30 px-1.5 py-0.5 rounded border border-secondary-fixed/30" id="backend-status-badge">ONLINE • LIVE DATA</span>
+    </div>
+
+    <form class="flex flex-col gap-2.5 text-xs" id="route-form">
+        <!-- Start Port Selection -->
+        <div class="flex flex-col gap-1">
+            <label class="font-label-caps text-[10px] text-on-surface-variant uppercase flex justify-between items-center">
+                <span>Start Port</span>
+                <span class="text-[10px] text-primary font-mono" id="start-coords-display">18.93°N, 72.85°E</span>
+            </label>
+            <div class="relative">
+                <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-[16px]">location_on</span>
+                <select class="w-full bg-surface-container-high/70 border border-outline/40 focus:border-primary-container focus:ring-0 text-on-surface pl-8 pr-3 py-1.5 rounded-md appearance-none cursor-pointer text-xs" id="select-start-port">
+                </select>
+            </div>
+        </div>
+
+        <!-- Swap Button -->
+        <div class="flex justify-center -my-1 z-10">
+            <button class="w-7 h-7 rounded-full bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-primary border border-white/10 flex items-center justify-center transition-all shadow-md active:scale-90" id="btn-swap-ports" title="Swap Ports" type="button">
+                <span class="material-symbols-outlined text-[14px]" id="swap-icon">swap_vert</span>
+            </button>
+        </div>
+
+        <!-- Destination Port Selection -->
+        <div class="flex flex-col gap-1">
+            <label class="font-label-caps text-[10px] text-on-surface-variant uppercase flex justify-between items-center">
+                <span>Destination Port</span>
+                <span class="text-[10px] text-error font-mono" id="dest-coords-display">1.26°N, 103.84°E</span>
+            </label>
+            <div class="relative">
+                <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-error text-[16px]">flag</span>
+                <select class="w-full bg-surface-container-high/70 border border-outline/40 focus:border-primary-container focus:ring-0 text-on-surface pl-8 pr-3 py-1.5 rounded-md appearance-none cursor-pointer text-xs" id="select-dest-port">
+                </select>
+            </div>
+        </div>
+
+        <!-- Ship Type & Parameters -->
+        <div class="grid grid-cols-2 gap-2 mt-1">
+            <div class="flex flex-col gap-1 col-span-2">
+                <label class="font-label-caps text-[10px] text-on-surface-variant uppercase">Ship Classification</label>
+                <select class="w-full bg-surface-container-high/70 border border-outline/40 focus:border-primary-container focus:ring-0 text-on-surface py-1.5 px-2 rounded-md appearance-none cursor-pointer text-xs" id="select-ship-type">
+                    <option value="container" selected>Container Ship (120k DWT)</option>
+                    <option value="bulk">Bulk Carrier (180k DWT)</option>
+                    <option value="tanker">Oil Tanker VLCC (300k DWT)</option>
+                </select>
+            </div>
+            <div class="flex flex-col gap-1">
+                <label class="font-label-caps text-[10px] text-on-surface-variant uppercase">Speed (kts)</label>
+                <input class="w-full bg-surface-container-high/70 border border-outline/40 focus:border-primary-container focus:ring-0 text-on-surface py-1 px-2 font-data-mono rounded-md text-right text-xs" id="input-speed" type="number" value="18" min="8" max="28"/>
+            </div>
+            <div class="flex flex-col gap-1">
+                <label class="font-label-caps text-[10px] text-on-surface-variant uppercase">Draft (m)</label>
+                <input class="w-full bg-surface-container-high/70 border border-outline/40 focus:border-primary-container focus:ring-0 text-on-surface py-1 px-2 font-data-mono rounded-md text-right text-xs" id="input-draft" step="0.1" type="number" value="14.5" min="5" max="22"/>
+            </div>
+        </div>
+
+        <!-- Optimization Priority Segmented Control -->
+        <div class="flex flex-col gap-1.5 mt-1">
+            <label class="font-label-caps text-[10px] text-on-surface-variant uppercase">Optimization Objective</label>
+            <div class="grid grid-cols-2 gap-1 bg-surface-container-highest p-1 rounded-lg" id="priority-segmented-group">
+                <button class="priority-btn py-1.5 text-[10px] font-bold rounded bg-gradient-to-r from-primary-container via-secondary-fixed to-tertiary-container text-black shadow transition-all active:scale-95" data-priority="recommended" id="btn-priority-recommended" type="button">★ Recommended</button>
+                <button class="priority-btn py-1.5 text-[10px] font-medium rounded text-on-surface-variant hover:text-primary transition-all active:scale-95" data-priority="safest" id="btn-priority-safest" type="button">Safest Route</button>
+                <button class="priority-btn py-1.5 text-[10px] font-medium rounded text-on-surface-variant hover:text-primary transition-all active:scale-95" data-priority="fastest" id="btn-priority-fastest" type="button">Fastest Route</button>
+                <button class="priority-btn py-1.5 text-[10px] font-medium rounded text-on-surface-variant hover:text-primary transition-all active:scale-95" data-priority="efficient" id="btn-priority-efficient" type="button">Fuel-Efficient</button>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-2 mt-2">
+            <button class="flex-1 bg-primary-container text-on-primary-container font-headline-panel text-xs font-bold py-2.5 rounded-lg shadow-[0_0_15px_rgba(0,242,255,0.3)] hover:shadow-[0_0_25px_rgba(0,242,255,0.5)] transition-all active:scale-95 flex items-center justify-center gap-1.5" id="btn-find-route" type="button">
+                <span class="material-symbols-outlined text-[16px]" id="find-route-icon">route</span>
+                <span id="find-route-text">Calculate AI Route</span>
+            </button>
+            <button class="px-3 bg-surface-container-high hover:bg-white/10 text-primary border border-white/10 font-headline-panel text-xs font-bold py-2.5 rounded-lg transition-all active:scale-95 flex items-center justify-center gap-1" id="btn-reset-controls" title="Reset All Controls to Default" type="button">
+                <span class="material-symbols-outlined text-[16px]">restart_alt</span>
+            </button>
+        </div>
+    </form>
+</aside>
+
+<!-- Bottom Data Tray / Main Interactive Tab Container (Side-by-Side with Left Panel, No Overlap!) -->
+<div class="fixed left-[360px] right-6 bottom-5 max-w-[calc(100vw-390px)] bg-surface/85 backdrop-blur-glass border border-white/10 rounded-xl shadow-2xl z-30 p-4 flex flex-col gap-3 specular-highlight transition-all duration-300" id="bottom-data-tray">
+    
+    <!-- Top Bar: Route Insights Header & Topline Stats -->
+    <div class="flex justify-between items-center border-b border-white/10 pb-2.5">
+        <div class="flex-1 pr-4">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-primary-container">auto_awesome</span>
+                <h3 class="font-headline-panel text-sm font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary-container via-secondary-fixed to-tertiary-container" id="tray-title-text">
+                    Recommended Route: Optimal Multi-Objective Pareto Blend
+                </h3>
+            </div>
+            <p class="text-on-surface-variant text-xs mt-0.5 line-clamp-1" id="tray-description">
+                100% Zero-land intersection guaranteed. Live Open-Meteo marine wave and current factors applied.
+            </p>
+        </div>
+
+        <!-- Real-Time Metric Badges -->
+        <div class="flex items-center gap-4" id="stats-grid">
+            <div class="flex flex-col items-end">
+                <span class="font-label-caps text-[9px] text-outline uppercase">Distance</span>
+                <span class="font-data-mono text-sm font-bold text-primary" id="stat-distance">—</span>
+            </div>
+            <div class="flex flex-col items-end">
+                <span class="font-label-caps text-[9px] text-outline uppercase">Est. Time</span>
+                <span class="font-data-mono text-sm font-bold text-primary" id="stat-time">—</span>
+            </div>
+            <div class="flex flex-col items-end">
+                <span class="font-label-caps text-[9px] text-outline uppercase">Fuel Burn</span>
+                <span class="font-data-mono text-sm font-bold text-primary" id="stat-fuel">—</span>
+            </div>
+            <div class="flex flex-col items-end">
+                <span class="font-label-caps text-[9px] text-outline uppercase">Safety Score</span>
+                <span class="font-data-mono text-sm font-bold text-secondary-fixed" id="stat-safety">—</span>
+            </div>
+            <div class="flex flex-col items-end">
+                <span class="font-label-caps text-[9px] text-outline uppercase">IMO CII</span>
+                <span class="font-data-mono text-sm font-bold text-secondary-fixed" id="stat-cii">—</span>
+            </div>
+
+            <!-- Export & Collapse Buttons -->
+            <div class="flex items-center gap-1.5 border-l border-white/10 pl-3">
+                <button class="w-8 h-8 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-primary border border-white/10 flex items-center justify-center transition-colors active:scale-95" id="btn-export-route" title="Export Voyage Plan JSON Manifest">
+                    <span class="material-symbols-outlined text-[16px]">download</span>
+                </button>
+                <button class="w-8 h-8 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-primary border border-white/10 flex items-center justify-center transition-colors active:scale-95" id="btn-collapse-tray" title="Toggle Detail Cards">
+                    <span class="material-symbols-outlined text-[16px]" id="collapse-icon">expand_more</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Tab Dynamic Container -->
+    <div id="tab-content-area" class="max-h-48 overflow-y-auto">
+        
+        <!-- View 1: 4 Route Comparison Cards (Default in Routing View) -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5" id="cards-container">
+            <!-- 1. Recommended Card -->
+            <div class="route-card border-2 border-primary-container bg-primary-container/15 rounded-lg p-2.5 cursor-pointer transition-all flex flex-col gap-1.5 relative overflow-hidden active:scale-98 shadow-[0_0_15px_rgba(0,242,255,0.2)]" data-route="recommended" id="card-recommended">
+                <div class="flex justify-between items-center relative z-10">
+                    <span class="text-xs font-bold text-primary-container flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">auto_awesome</span> Recommended
+                    </span>
+                    <span class="text-[9px] bg-primary-container/20 text-primary-container border border-primary-container/30 px-1.5 py-0.5 rounded font-mono font-bold">PARETO</span>
+                </div>
+                <div class="font-data-mono text-[11px] text-on-surface flex justify-between relative z-10">
+                    <span class="font-bold text-primary-container" id="card-recommended-time">—</span>
+                    <span class="font-bold" id="card-recommended-safety">—</span>
+                    <span class="font-bold text-primary-container" id="card-recommended-fuel">—</span>
+                </div>
+            </div>
+
+            <!-- 2. Safest Card -->
+            <div class="route-card border border-white/10 bg-surface-container-high/60 hover:bg-surface-container-high hover:border-white/20 rounded-lg p-2.5 cursor-pointer transition-all flex flex-col gap-1.5 active:scale-98 text-on-surface-variant" data-route="safest" id="card-safest">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-semibold text-on-surface flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px] text-primary-container">verified</span> Safest Route
+                    </span>
+                    <span class="text-[9px] bg-white/10 text-on-surface-variant border border-white/10 px-1.5 py-0.5 rounded font-mono font-semibold">STORM AVOID</span>
+                </div>
+                <div class="font-data-mono text-[11px] flex justify-between">
+                    <span id="card-safest-time">—</span>
+                    <span id="card-safest-safety">—</span>
+                    <span id="card-safest-fuel">—</span>
+                </div>
+            </div>
+
+            <!-- 3. Fastest Card -->
+            <div class="route-card border border-white/10 bg-surface-container-high/60 hover:bg-surface-container-high hover:border-white/20 rounded-lg p-2.5 cursor-pointer transition-all flex flex-col gap-1.5 active:scale-98 text-on-surface-variant" data-route="fastest" id="card-fastest">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-semibold text-on-surface flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px] text-primary-container">speed</span> Fastest Route
+                    </span>
+                    <span class="text-[9px] bg-white/10 text-on-surface-variant border border-white/10 px-1.5 py-0.5 rounded font-mono font-semibold">MAX SPEED</span>
+                </div>
+                <div class="font-data-mono text-[11px] flex justify-between">
+                    <span id="card-fastest-time">—</span>
+                    <span id="card-fastest-safety">—</span>
+                    <span id="card-fastest-fuel">—</span>
+                </div>
+            </div>
+
+            <!-- 4. Fuel Efficient Card -->
+            <div class="route-card border border-white/10 bg-surface-container-high/60 hover:bg-surface-container-high hover:border-white/20 rounded-lg p-2.5 cursor-pointer transition-all flex flex-col gap-1.5 active:scale-98 text-on-surface-variant" data-route="efficient" id="card-efficient">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-semibold text-on-surface flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px] text-primary-container">eco</span> Fuel Efficient
+                    </span>
+                    <span class="text-[9px] bg-white/10 text-on-surface-variant border border-white/10 px-1.5 py-0.5 rounded font-mono font-semibold">ECO SPEED</span>
+                </div>
+                <div class="font-data-mono text-[11px] flex justify-between">
+                    <span id="card-efficient-time">—</span>
+                    <span id="card-efficient-safety">—</span>
+                    <span id="card-efficient-fuel">—</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- View 2: IMO CII Rating Panel -->
+        <div class="hidden flex-col gap-3 p-1" id="panel-cii">
+            <div class="flex items-center justify-between text-xs px-1">
+                <span class="font-bold text-primary flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px]">eco</span>
+                    Voyage CII Estimate (Indicative Route Comparison)
+                </span>
+                <span class="text-[10px] text-on-surface-variant font-mono bg-surface-container-high px-2 py-0.5 rounded border border-white/10" id="cii-header-badge">MEPC.337(76) / MEPC.338(76)</span>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                <div class="p-3 rounded-lg bg-surface-container-high/80 border border-white/10 flex flex-col items-center justify-center">
+                    <span class="text-[10px] text-outline uppercase font-label-caps">Attained CII (Voyage AER)</span>
+                    <span class="font-data-mono text-xl font-bold text-primary mt-1" id="cii-val-attained">—</span>
+                    <span class="text-[9px] text-on-surface-variant font-mono" id="cii-unit-attained">gCO2 / DWT-NM</span>
+                </div>
+                <div class="p-3 rounded-lg bg-surface-container-high/80 border border-white/10 flex flex-col items-center justify-center">
+                    <span class="text-[10px] text-outline uppercase font-label-caps">Required Reference</span>
+                    <span class="font-data-mono text-xl font-bold text-secondary-fixed mt-1" id="cii-val-required">—</span>
+                    <span class="text-[9px] text-on-surface-variant font-mono" id="cii-val-ztarget">Z = 11% IMO Target</span>
+                </div>
+                <div class="p-3 rounded-lg bg-surface-container-high/80 border border-secondary-fixed/40 flex flex-col items-center justify-center bg-secondary-container/20">
+                    <span class="text-[10px] text-secondary-fixed uppercase font-label-caps font-bold">Indicative Grade</span>
+                    <span class="font-data-mono text-2xl font-extrabold text-secondary-fixed mt-0.5" id="cii-val-grade">—</span>
+                    <span class="text-[9px] text-secondary-fixed font-mono text-center" id="cii-val-status">Awaiting Route Calculation</span>
+                </div>
+                <div class="p-3 rounded-lg bg-surface-container-high/80 border border-white/10 flex flex-col items-center justify-center">
+                    <span class="text-[10px] text-outline uppercase font-label-caps">Total Estimated CO2</span>
+                    <span class="font-data-mono text-lg font-bold text-tertiary-container mt-1" id="cii-val-co2">—</span>
+                    <span class="text-[9px] text-on-surface-variant font-mono" id="cii-val-fueltype">CF = 3.114 VLSFO</span>
+                </div>
+                <div class="p-3 rounded-lg bg-surface-container-high/80 border border-white/10 flex flex-col items-center justify-center">
+                    <span class="text-[10px] text-outline uppercase font-label-caps">Vessel Capacity</span>
+                    <span class="font-data-mono text-lg font-bold text-primary mt-1" id="cii-val-dwt">—</span>
+                    <span class="text-[9px] text-on-surface-variant font-mono" id="cii-capacity-basis">Deadweight Tonnage (DWT)</span>
+                </div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-surface-container-high/50 border border-white/5 text-xs text-on-surface-variant flex justify-between items-center">
+                <span id="cii-regulatory-note"><b>Regulatory Notice:</b> Voyage CII is an indicative operational estimate for route comparison and not an official annual IMO MARPOL Annex VI rating.</span>
+                <span class="text-[10px] text-primary-container font-mono bg-primary-container/10 px-2 py-0.5 rounded">IMO Aligned</span>
+            </div>
+        </div>
+
+        <!-- View 3: Weather Penalty Table Panel -->
+        <div class="hidden flex-col gap-2 p-1" id="panel-penalty">
+            <div class="flex justify-between items-center text-xs mb-1">
+                <div class="flex gap-4 font-mono text-[11px]">
+                    <span>Avg Penalty: <b class="text-primary" id="wp-avg-mult">1.12x</b></span>
+                    <span>Max Penalty: <b class="text-error" id="wp-max-mult">1.45x</b></span>
+                    <span>Extra Fuel: <b class="text-tertiary-container" id="wp-extra-fuel">18.4 t</b></span>
+                    <span>Severe Segments: <b class="text-error" id="wp-severe-count">0</b></span>
+                </div>
+                <span class="text-[10px] text-on-surface-variant">Live Open-Meteo Marine Data per segment</span>
+            </div>
+            <div class="max-h-36 overflow-y-auto border border-white/10 rounded-lg">
+                <table class="w-full text-left text-[10px] font-mono">
+                    <thead class="bg-surface-container-highest text-on-surface-variant sticky top-0">
+                        <tr>
+                            <th class="p-1.5">Seg</th>
+                            <th class="p-1.5">Coordinates</th>
+                            <th class="p-1.5">Dist</th>
+                            <th class="p-1.5">Heading</th>
+                            <th class="p-1.5">Waves (m)</th>
+                            <th class="p-1.5">Wind (kts)</th>
+                            <th class="p-1.5">Sea Aspect</th>
+                            <th class="p-1.5">Penalty</th>
+                            <th class="p-1.5">Speed Drop</th>
+                            <th class="p-1.5">Extra Fuel</th>
+                        </tr>
+                    </thead>
+                    <tbody id="penalty-table-body" class="divide-y divide-white/5">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- View 4: Voyage Dynamic Simulation Panel -->
+        <div class="hidden flex-col gap-2 p-1" id="panel-voyage">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <button class="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-bold text-xs flex items-center gap-1 active:scale-95 shadow" id="btn-voyage-play">
+                        <span class="material-symbols-outlined text-[16px]" id="sim-play-icon">play_arrow</span>
+                        <span id="sim-play-text">Start Voyage Sim</span>
+                    </button>
+                    <button class="px-2.5 py-1.5 rounded-lg bg-surface-container-high text-primary hover:bg-white/10 font-bold text-xs flex items-center gap-1 active:scale-95 border border-white/10" id="btn-voyage-reset">
+                        <span class="material-symbols-outlined text-[16px]">restart_alt</span> Reset
+                    </button>
+                    <div class="flex items-center gap-1 bg-surface-container-high px-2 py-1 rounded text-[11px] font-mono">
+                        <span class="text-outline">Speed:</span>
+                        <button class="px-1 font-bold text-primary hover:text-white sim-speed-btn active:underline" data-spd="1">1x</button>
+                        <button class="px-1 text-on-surface-variant hover:text-white sim-speed-btn" data-spd="2">2x</button>
+                        <button class="px-1 text-on-surface-variant hover:text-white sim-speed-btn" data-spd="5">5x</button>
+                    </div>
+                </div>
+
+                <!-- Simulation Progress Status -->
+                <div class="flex items-center gap-4 text-xs font-mono">
+                    <div>Pos: <span class="text-primary font-bold" id="sim-pos-latlon">18.93°N, 72.85°E</span></div>
+                    <div>Progress: <span class="text-secondary-fixed font-bold" id="sim-progress-pct">0%</span> (<span id="sim-current-wp">WP 1/45</span>)</div>
+                    <div>Remaining: <span class="text-primary font-bold" id="sim-rem-dist">4,580 km</span></div>
+                    <div>ETA: <span class="text-primary font-bold" id="sim-rem-eta">137h</span></div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden relative">
+                <div class="bg-gradient-to-r from-primary-container via-secondary-fixed to-tertiary-container h-full transition-all duration-300 w-0" id="sim-progress-bar"></div>
+            </div>
+
+            <!-- Upcoming Weather Radar Feed -->
+            <div class="grid grid-cols-4 gap-2 text-[11px] font-mono mt-0.5">
+                <div class="p-1.5 rounded bg-surface-container-high/60 border border-white/5">
+                    <span class="text-outline text-[10px]">Current Sea State:</span>
+                    <p class="text-primary font-bold" id="sim-curr-sea">Waves: 1.6m | Wind: 12kt</p>
+                </div>
+                <div class="p-1.5 rounded bg-surface-container-high/60 border border-white/5">
+                    <span class="text-outline text-[10px]">Upcoming WP (+2h):</span>
+                    <p class="text-primary font-bold" id="sim-next-sea">Waves: 1.8m | Wind: 14kt</p>
+                </div>
+                <div class="p-1.5 rounded bg-surface-container-high/60 border border-white/5">
+                    <span class="text-outline text-[10px]">Upcoming WP (+6h):</span>
+                    <p class="text-secondary-fixed font-bold" id="sim-next2-sea">Waves: 1.5m | Wind: 10kt</p>
+                </div>
+                <div class="p-1.5 rounded bg-surface-container-high/60 border border-white/5">
+                    <span class="text-outline text-[10px]">Hazard Status Ahead:</span>
+                    <p class="text-secondary-fixed font-bold" id="sim-hazard-status">Clear Sea Corridor</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- View 5: Logs & Captain Advisories -->
+        <div class="hidden flex-col gap-2 p-1" id="panel-logs">
+            <div class="p-3 rounded-lg bg-surface-container-high/60 border border-white/10 text-xs font-mono space-y-1.5" id="logs-container">
+                <p class="text-secondary-fixed">[SYSTEM] Route optimization completed via A* and NSGA-II solver.</p>
+                <p class="text-primary">[WEATHER] Open-Meteo live marine atmospheric parameters fetched for all route points.</p>
+                <p class="text-on-surface" id="log-advisory-msg">[ADVISORY] Route is safe. Recommended cruising speed: 18 knots.</p>
+                <p class="text-on-surface-variant">[LAND SAFETY] Zero-land-crossing validator passed with 100% water clearance.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Weather Alert Toast (Top Right) -->
+<div class="fixed top-28 right-6 bg-[rgba(10,25,47,0.92)] backdrop-blur-[24px] border border-error rounded-lg shadow-2xl p-4 w-80 z-50 flex items-start gap-3 transform transition-all duration-300 translate-x-0 opacity-100 specular-highlight" id="weather-alert">
+<span class="material-symbols-outlined text-error mt-0.5 animate-pulse cursor-pointer" id="btn-weather-alert-icon">warning</span>
+<div class="flex-1 cursor-pointer" id="btn-weather-alert-content">
+<h4 class="font-body-standard font-semibold text-error flex items-center justify-between">
+Weather Warning
+<span class="text-[10px] bg-error/20 text-error px-1.5 py-0.5 rounded font-mono">LIVE GIS GRID</span>
+</h4>
+<p class="text-xs text-error/80 mt-1 leading-snug">Cyclone Varun active in Central Indian Ocean. Path automatically routed around storm boundary.</p>
+</div>
+<button class="text-outline hover:text-white transition-colors p-1" id="btn-close-weather-toast">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+
+<!-- Interactive Modal Container -->
+<div class="hidden fixed inset-0 bg-black/70 backdrop-blur-md z-[100] items-center justify-center p-6" id="modal-container">
+<div class="bg-surface/95 border border-white/10 rounded-xl shadow-2xl max-w-2xl w-full p-6 relative specular-highlight text-on-surface flex flex-col gap-4" id="modal-content">
+</div>
+</div>
+
+<!-- Floating Action Toast Notification Container -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none" id="toast-container"></div>
+
+<!-- JavaScript Application & GIS Map Engine -->
+<script>
+/**
+ * Comprehensive Indian Ports & Major Regional Seaports Dataset
+ * Real-world Geolocation Coordinates (Latitude / Longitude)
+ */
+const INDIAN_PORTS_DATASET = [
+    // --- Indian West Coast Ports ---
+    { id: 'jnpt', name: 'Jawaharlal Nehru Port (JNPT, Nhava Sheva)', state: 'Maharashtra', region: 'Indian West Coast', lat: 18.9500, lng: 72.9500, depth: '15.0m' },
+    { id: 'mumbai', name: 'Mumbai Port', state: 'Maharashtra', region: 'Indian West Coast', lat: 18.9333, lng: 72.8500, depth: '14.5m' },
+    { id: 'kandla', name: 'Deendayal Port (Kandla)', state: 'Gujarat', region: 'Indian West Coast', lat: 23.0000, lng: 70.2167, depth: '14.0m' },
+    { id: 'mundra', name: 'Mundra Port', state: 'Gujarat', region: 'Indian West Coast', lat: 22.7383, lng: 69.7042, depth: '17.5m' },
+    { id: 'hazira', name: 'Hazira Port (Surat)', state: 'Gujarat', region: 'Indian West Coast', lat: 21.1000, lng: 72.6333, depth: '13.0m' },
+    { id: 'mormugao', name: 'Mormugao Port', state: 'Goa', region: 'Indian West Coast', lat: 15.4167, lng: 73.8000, depth: '14.4m' },
+    { id: 'new_mangalore', name: 'New Mangalore Port', state: 'Karnataka', region: 'Indian West Coast', lat: 12.9333, lng: 74.8167, depth: '14.0m' },
+    { id: 'cochin', name: 'Cochin Port (Kochi)', state: 'Kerala', region: 'Indian West Coast', lat: 9.9667, lng: 76.2667, depth: '14.5m' },
+    { id: 'vizhinjam', name: 'Vizhinjam Transshipment Port', state: 'Kerala', region: 'Indian West Coast', lat: 8.3800, lng: 76.9800, depth: '20.0m' },
+    
+    // --- Indian East Coast Ports ---
+    { id: 'tuticorin', name: 'V.O. Chidambaranar Port (Tuticorin)', state: 'Tamil Nadu', region: 'Indian East Coast', lat: 8.7500, lng: 78.1833, depth: '14.2m' },
+    { id: 'chennai', name: 'Chennai Port', state: 'Tamil Nadu', region: 'Indian East Coast', lat: 13.0833, lng: 80.3000, depth: '16.5m' },
+    { id: 'kamarajar', name: 'Kamarajar Port (Ennore)', state: 'Tamil Nadu', region: 'Indian East Coast', lat: 13.2667, lng: 80.3333, depth: '16.0m' },
+    { id: 'krishnapatnam', name: 'Krishnapatnam Port', state: 'Andhra Pradesh', region: 'Indian East Coast', lat: 14.2500, lng: 80.1333, depth: '18.5m' },
+    { id: 'kakinada', name: 'Kakinada Port', state: 'Andhra Pradesh', region: 'Indian East Coast', lat: 16.9833, lng: 82.2833, depth: '12.0m' },
+    { id: 'vizag', name: 'Visakhapatnam Port (Vizag)', state: 'Andhra Pradesh', region: 'Indian East Coast', lat: 17.6833, lng: 83.3000, depth: '16.5m' },
+    { id: 'dhamra', name: 'Dhamra Port', state: 'Odisha', region: 'Indian East Coast', lat: 20.8000, lng: 86.9667, depth: '18.0m' },
+    { id: 'paradip', name: 'Paradip Port', state: 'Odisha', region: 'Indian East Coast', lat: 20.2667, lng: 86.6667, depth: '16.0m' },
+    { id: 'haldia', name: 'Haldia Dock Complex', state: 'West Bengal', region: 'Indian East Coast', lat: 22.0333, lng: 88.1000, depth: '12.5m' },
+    { id: 'kolkata', name: 'Syama Prasad Mookerjee Port (Kolkata)', state: 'West Bengal', region: 'Indian East Coast', lat: 22.5500, lng: 88.3167, depth: '11.0m' },
+
+    // --- Indian Island Territory Ports ---
+    { id: 'port_blair', name: 'Port Blair', state: 'Andaman & Nicobar', region: 'Indian Islands', lat: 11.6667, lng: 92.7333, depth: '12.0m' },
+
+    // --- International Transshipment Hubs ---
+    { id: 'singapore', name: 'Port of Singapore', state: 'Singapore', region: 'International Hubs', lat: 1.2644, lng: 103.8400, depth: '18.0m' },
+    { id: 'colombo', name: 'Port of Colombo', state: 'Sri Lanka', region: 'International Hubs', lat: 6.9500, lng: 79.8500, depth: '18.0m' },
+    { id: 'dubai', name: 'Port of Jebel Ali (Dubai)', state: 'UAE', region: 'International Hubs', lat: 24.9833, lng: 55.0667, depth: '17.0m' },
+    { id: 'salalah', name: 'Port of Salalah', state: 'Oman', region: 'International Hubs', lat: 16.9500, lng: 54.0000, depth: '18.0m' },
+    { id: 'malacca', name: 'Port of Malacca', state: 'Malaysia', region: 'International Hubs', lat: 2.1896, lng: 102.2501, depth: '15.0m' },
+    { id: 'chittagong', name: 'Port of Chittagong', state: 'Bangladesh', region: 'International Hubs', lat: 22.3167, lng: 91.8000, depth: '10.0m' }
+];
+
+document.addEventListener('DOMContentLoaded', () => {
+    // --- Application State ---
+    const state = {
+        startPortId: 'jnpt',
+        destPortId: 'singapore',
+        currentRoutePriority: 'recommended',
+        shipType: 'container',
+        speedKnots: 18,
+        draftMeters: 14.5,
+        distUnit: 'km',
+        speedUnit: 'kts',
+        gridVisible: true,
+        weatherLayerVisible: true,
+        ghostRoutesVisible: true,
+        isTrayCollapsed: false
+    };
+
+    // --- Leaflet Map Engine & Layers ---
+    let map = null;
+    let oceanGridGroup = null;
+    let startMarker = null;
+    let destMarker = null;
+    let cycloneMarker = null;
+    let primaryRouteLine = null;
+    let ghostRouteLine1 = null;
+    let ghostRouteLine2 = null;
+    let ghostRouteLine3 = null;
+    let ghostRouteLine4 = null;
+
+    function initLeafletMap() {
+        try {
+            map = L.map('leaflet-map', {
+                center: [14.0, 78.0],
+                zoom: 5,
+                zoomControl: false,
+                attributionControl: true
+            });
+
+            // CartoDB Dark Matter tiles matching Midnight Navy design system
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                maxZoom: 18,
+                subdomains: 'abcd',
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+            }).addTo(map);
+
+            // Create Ocean Coordinate Grid Layer
+            drawOceanGrid();
+
+            // Add Weather Cyclone Marker
+            const cycloneIcon = L.divIcon({
+                className: 'custom-cyclone-icon',
+                html: `
+                    <div class="relative flex items-center justify-center cursor-pointer marker-cyclone-glow">
+                        <div class="w-10 h-10 rounded-full bg-error/20 border border-error/50 animate-ping absolute"></div>
+                        <span class="material-symbols-outlined text-error text-[26px] animate-spin" style="animation-duration: 4s;">cyclone</span>
+                    </div>
+                `,
+                iconSize: [36, 36],
+                iconAnchor: [18, 18]
+            });
+
+            cycloneMarker = L.marker([10.5, 75.0], { icon: cycloneIcon }).addTo(map);
+            cycloneMarker.bindPopup(`
+                <div class="text-xs">
+                    <p class="font-bold text-error flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">warning</span> Tropical Cyclone "Varun"</p>
+                    <p class="text-on-surface-variant mt-1">Wind Speed: 55 kts | Pressure: 984 hPa</p>
+                    <p class="text-secondary-fixed text-[11px] font-mono mt-1">Safety Clearance: 140 NM Avoidance Radius</p>
+                </div>
+            `);
+
+            populatePortDropdowns();
+        } catch (err) {
+            console.error('Leaflet Map initialization failed:', err);
+            showToast('Failed to initialize interactive GIS map', 'error');
+        }
+    }
+
+    // --- Draw Ocean Lat/Long Coordinates Grid ---
+    function drawOceanGrid() {
+        if (oceanGridGroup) map.removeLayer(oceanGridGroup);
+        
+        oceanGridGroup = L.layerGroup();
+
+        // Latitudes (-30° to 45° step 5°)
+        for (let lat = -30; lat <= 45; lat += 5) {
+            const latLine = L.polyline([[lat, 20], [lat, 130]], {
+                color: 'rgba(0, 242, 255, 0.16)',
+                weight: 1,
+                dashArray: '3, 6',
+                interactive: false
+            });
+            oceanGridGroup.addLayer(latLine);
+
+            // Label
+            const labelText = lat >= 0 ? `${lat}°N` : `${Math.abs(lat)}°S`;
+            const marker = L.marker([lat, 24], {
+                icon: L.divIcon({
+                    className: 'grid-lat-label',
+                    html: `<span class="text-[9px] font-mono font-bold text-primary-container/70 select-none bg-surface-container-lowest/80 px-1 py-0.5 rounded border border-white/10 shadow-sm">${labelText}</span>`,
+                    iconSize: [36, 14]
+                }),
+                interactive: false
+            });
+            oceanGridGroup.addLayer(marker);
+        }
+
+        // Longitudes (20° to 130° step 5°)
+        for (let lng = 20; lng <= 130; lng += 5) {
+            const lngLine = L.polyline([[-35, lng], [45, lng]], {
+                color: 'rgba(0, 242, 255, 0.16)',
+                weight: 1,
+                dashArray: '3, 6',
+                interactive: false
+            });
+            oceanGridGroup.addLayer(lngLine);
+
+            // Label
+            const labelText = `${lng}°E`;
+            const marker = L.marker([33, lng], {
+                icon: L.divIcon({
+                    className: 'grid-lng-label',
+                    html: `<span class="text-[9px] font-mono font-bold text-primary-container/70 select-none bg-surface-container-lowest/80 px-1 py-0.5 rounded border border-white/10 shadow-sm">${labelText}</span>`,
+                    iconSize: [36, 14]
+                }),
+                interactive: false
+            });
+            oceanGridGroup.addLayer(marker);
+        }
+
+        if (state.gridVisible) {
+            oceanGridGroup.addTo(map);
+        }
+    }
+
+    // --- Populate Searchable Dropdowns ---
+    const selectStart = document.getElementById('select-start-port');
+    const selectDest = document.getElementById('select-dest-port');
+
+    function populatePortDropdowns() {
+        const regions = ['Indian West Coast', 'Indian East Coast', 'Indian Islands', 'International Hubs'];
+        let startOptionsHtml = '';
+        let destOptionsHtml = '';
+
+        regions.forEach(region => {
+            const portsInRegion = INDIAN_PORTS_DATASET.filter(p => p.region === region);
+            if (portsInRegion.length === 0) return;
+
+            startOptionsHtml += `<optgroup label="── ${region} ──">`;
+            destOptionsHtml += `<optgroup label="── ${region} ──">`;
+
+            portsInRegion.forEach(port => {
+                const isStartSelected = port.id === state.startPortId ? 'selected' : '';
+                const isDestSelected = port.id === state.destPortId ? 'selected' : '';
+
+                startOptionsHtml += `<option value="${port.id}" ${isStartSelected}>${port.name} (${port.state})</option>`;
+                destOptionsHtml += `<option value="${port.id}" ${isDestSelected}>${port.name} (${port.state})</option>`;
+            });
+
+            startOptionsHtml += `</optgroup>`;
+            destOptionsHtml += `</optgroup>`;
+        });
+
+        selectStart.innerHTML = startOptionsHtml;
+        selectDest.innerHTML = destOptionsHtml;
+    }
+
+    // --- Backend API Base Candidates (Prioritizes 8080 and relative origin) ---
+    const CANDIDATE_API_URLS = [
+        window.API_BASE_URL,
+        (window.location.origin && window.location.origin !== 'null' && !window.location.origin.startsWith('file')) ? `${window.location.origin}/api/route/calculate` : null,
+        'http://127.0.0.1:8080/api/route/calculate',
+        'http://localhost:8080/api/route/calculate',
+        'http://127.0.0.1:8000/api/route/calculate',
+        'http://localhost:8000/api/route/calculate'
+    ].filter(Boolean);
+
+    let waypointMarkersGroup = L.layerGroup();
+
+    async function sendRouteRequestToBackend(payload) {
+        let lastError = null;
+        for (const url of CANDIDATE_API_URLS) {
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log("RAW BACKEND RESPONSE:", data);
+                    console.log("RECOMMENDED ROUTE LENGTH:", data.recommended_route?.length);
+                    console.log("SAFEST ROUTE LENGTH:", data.safest_route?.length);
+                    if (data && (data.recommended_route?.length || data.safest_route?.length)) {
+                        return { data, url };
+                    } else {
+                        lastError = new Error(`Data invalid: missing routes. Recommended: ${data?.recommended_route?.length}, Safest: ${data?.safest_route?.length}`);
+                        console.error(lastError);
+                    }
+                } else {
+                    lastError = new Error(`HTTP ${response.status} from ${url}`);
+                }
+            } catch (err) {
+                lastError = err;
+            }
+        }
+        throw lastError || new Error('Routing service unavailable on port 8080 or 8000.');
+    }
+
+    // --- Dynamic Route Fetching from Backend ---
+    async function fetchRouteFromBackend(showSpinner = true) {
+        const startPort = INDIAN_PORTS_DATASET.find(p => p.id === state.startPortId);
+        const destPort = INDIAN_PORTS_DATASET.find(p => p.id === state.destPortId);
+
+        if (!startPort || !destPort) {
+            showToast('Please select valid origin and destination ports.', 'error');
+            return;
+        }
+
+        if (startPort.id === destPort.id) {
+            showToast('Start and Destination ports cannot be the same!', 'error');
+            return;
+        }
+
+        document.getElementById('start-coords-display').innerText = `${startPort.lat.toFixed(2)}°N, ${startPort.lng.toFixed(2)}°E`;
+        document.getElementById('dest-coords-display').innerText = `${destPort.lat.toFixed(2)}°N, ${destPort.lng.toFixed(2)}°E`;
+
+        let speed = parseFloat(document.getElementById('input-speed').value) || 18.0;
+        if (speed < 5) speed = 5;
+        if (speed > 35) speed = 35;
+        document.getElementById('input-speed').value = speed;
+
+        let draft = parseFloat(document.getElementById('input-draft').value) || 14.5;
+        if (draft < 3) draft = 3;
+        if (draft > 25) draft = 25;
+        document.getElementById('input-draft').value = draft;
+
+        const shipType = document.getElementById('select-ship-type').value || 'container';
+
+        const btnFindRoute = document.getElementById('btn-find-route');
+        const findRouteIcon = document.getElementById('find-route-icon');
+        const findRouteText = document.getElementById('find-route-text');
+
+        if (showSpinner && btnFindRoute) {
+            btnFindRoute.disabled = true;
+            findRouteIcon.innerText = 'sync';
+            findRouteIcon.classList.add('animate-spin');
+            findRouteText.innerText = 'Computing Maritime Path...';
+        }
+
+        const payload = {
+            start_lat: startPort.lat,
+            start_lon: startPort.lng,
+            destination_lat: destPort.lat,
+            destination_lon: destPort.lng,
+            speed: speed,
+            draft: draft,
+            ship_type: shipType,
+            priority: state.currentRoutePriority
+        };
+
+        const statusBadge = document.getElementById('backend-status-badge');
+
+        try {
+            const { data, url } = await sendRouteRequestToBackend(payload);
+
+            state.backendRouteData = data;
+            if (statusBadge) {
+                statusBadge.innerText = 'ONLINE • LIVE DATA';
+                statusBadge.className = 'text-[10px] text-secondary-fixed font-mono bg-secondary-container/30 px-1.5 py-0.5 rounded border border-secondary-fixed/30';
+            }
+
+            renderBackendRouteOnMap(data, startPort, destPort);
+            updateStatsFromBackend(data);
+            populateWeatherPenaltyTable(data.weather_penalty_analysis);
+            populateCIIPanel(data.cii_details);
+
+            showToast(`Optimal path calculated: 0% land crossing • ${data.recommended_route?.length || 0} waypoints`, 'success');
+        } catch (err) {
+            console.error('CRITICAL FRONTEND PARSING/FETCH ERROR:', err);
+            console.warn('Backend connection error, using local navigational fallback:', err);
+            if (statusBadge) {
+                statusBadge.innerText = 'OFFLINE • LOCAL CACHE';
+                statusBadge.className = 'text-[10px] text-primary-container font-mono bg-primary-container/20 px-1.5 py-0.5 rounded border border-primary-container/30';
+            }
+            renderFallbackRoute(startPort, destPort);
+            const errorMsg = err.message?.includes('No valid') ? 'No valid navigable route found. Displaying fallback.' : 'Routing service unavailable. Displaying cached navigational path.';
+            showToast(errorMsg, 'error');
+        } finally {
+            if (showSpinner && btnFindRoute) {
+                btnFindRoute.disabled = false;
+                findRouteIcon.innerText = 'route';
+                findRouteIcon.classList.remove('animate-spin');
+                findRouteText.innerText = 'Calculate AI Route';
+            }
+        }
+    }
+
+    // --- Render Real Backend Route & Markers on Leaflet Map ---
+    function renderBackendRouteOnMap(data, startPort, destPort) {
+        if (!map) return;
+
+        if (startMarker) map.removeLayer(startMarker);
+        if (destMarker) map.removeLayer(destMarker);
+        if (primaryRouteLine) map.removeLayer(primaryRouteLine);
+        if (ghostRouteLine1) map.removeLayer(ghostRouteLine1);
+        if (ghostRouteLine2) map.removeLayer(ghostRouteLine2);
+        if (ghostRouteLine3) map.removeLayer(ghostRouteLine3);
+        if (ghostRouteLine4) map.removeLayer(ghostRouteLine4);
+        if (waypointMarkersGroup) map.removeLayer(waypointMarkersGroup);
+
+        waypointMarkersGroup = L.layerGroup();
+
+        // Start Marker
+        const startIcon = L.divIcon({
+            className: 'custom-start-icon',
+            html: `
+                <div class="relative flex items-center justify-center marker-pin-start cursor-pointer">
+                    <div class="w-8 h-8 rounded-full bg-secondary-container/30 border-2 border-secondary-container animate-ping absolute"></div>
+                    <div class="w-5 h-5 rounded-full bg-secondary-container border-2 border-white shadow-[0_0_12px_#2ff801] flex items-center justify-center">
+                        <div class="w-1.5 h-1.5 rounded-full bg-black"></div>
+                    </div>
+                </div>
+            `,
+            iconSize: [32, 32],
+            iconAnchor: [16, 16]
+        });
+
+        startMarker = L.marker([startPort.lat, startPort.lng], { icon: startIcon }).addTo(map);
+        startMarker.bindPopup(`
+            <div class="text-xs">
+                <p class="font-bold text-secondary-fixed flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> START PORT</p>
+                <p class="font-semibold text-primary text-sm mt-0.5">${startPort.name}</p>
+                <p class="text-on-surface-variant mt-1 font-mono">${startPort.state} • ${startPort.region}</p>
+            </div>
+        `);
+
+        // Dest Marker
+        const destIcon = L.divIcon({
+            className: 'custom-dest-icon',
+            html: `
+                <div class="relative flex items-center justify-center marker-pin-dest cursor-pointer">
+                    <div class="w-8 h-8 rounded-full bg-error/20 border border-error animate-pulse absolute"></div>
+                    <span class="material-symbols-outlined text-error text-[30px] drop-shadow-[0_0_10px_#ffb4ab]">location_on</span>
+                </div>
+            `,
+            iconSize: [32, 32],
+            iconAnchor: [16, 30]
+        });
+
+        destMarker = L.marker([destPort.lat, destPort.lng], { icon: destIcon }).addTo(map);
+        destMarker.bindPopup(`
+            <div class="text-xs">
+                <p class="font-bold text-error flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">flag</span> DESTINATION PORT</p>
+                <p class="font-semibold text-primary text-sm mt-0.5">${destPort.name}</p>
+                <p class="text-on-surface-variant mt-1 font-mono">${destPort.state} • ${destPort.region}</p>
+            </div>
+        `);
+
+        function toLatLngs(points) {
+            if (!points || !Array.isArray(points)) return [];
+            return points.map(p => [p.lat, p.lon]);
+        }
+
+        const recLatLngs = toLatLngs(data.recommended_route);
+        const safLatLngs = toLatLngs(data.safest_route);
+        const fasLatLngs = toLatLngs(data.fastest_route);
+        const effLatLngs = toLatLngs(data.fuel_efficient_route);
+
+        let activeLatLngs = recLatLngs;
+        if (state.currentRoutePriority === 'safest' && safLatLngs.length > 0) activeLatLngs = safLatLngs;
+        else if (state.currentRoutePriority === 'fastest' && fasLatLngs.length > 0) activeLatLngs = fasLatLngs;
+        else if (state.currentRoutePriority === 'efficient' && effLatLngs.length > 0) activeLatLngs = effLatLngs;
+
+        const config = {
+            recommended: { color: '#00f2ff', dashArray: null },
+            safest:      { color: '#00ffaa', dashArray: '10, 10' },
+            fastest:     { color: '#79ff5b', dashArray: '4, 8' },
+            efficient:   { color: '#ffd0cb', dashArray: '2, 4' }
+        };
+        const activeConf = config[state.currentRoutePriority] || config.recommended;
+
+        primaryRouteLine = L.polyline(activeLatLngs, {
+            color: activeConf.color,
+            weight: 5.0,
+            opacity: 1.0,
+            dashArray: activeConf.dashArray,
+            className: 'animated-route-line blended-glow-path'
+        }).addTo(map);;
+
+        if (state.ghostRoutesVisible) {
+            const drawGhost = (latLngs, type, offsetWeight) => {
+                if (state.currentRoutePriority === type || latLngs.length === 0) return null;
+                return L.polyline(latLngs, {
+                    color: config[type].color,
+                    weight: offsetWeight,
+                    opacity: 0.6,
+                    dashArray: config[type].dashArray || '5, 5'
+                }).addTo(map);
+            };
+
+            ghostRouteLine1 = drawGhost(recLatLngs, 'recommended', 2.5);
+            ghostRouteLine2 = drawGhost(safLatLngs, 'safest', 2.0);
+            ghostRouteLine3 = drawGhost(fasLatLngs, 'fastest', 1.5);
+            ghostRouteLine4 = drawGhost(effLatLngs, 'efficient', 1.0);
+        }
+
+        // Draw Interactive Waypoint Markers with Weather Details
+        const weatherPoints = (data.recommended_safety && data.recommended_safety.waypoints) || [];
+        weatherPoints.forEach((wp, idx) => {
+            if (idx % 4 === 0 && idx > 0 && idx < weatherPoints.length - 1) {
+                const isHighRisk = wp.safety_level === 'High';
+                const wpIcon = L.divIcon({
+                    className: 'custom-wp-icon',
+                    html: `<div class="w-2.5 h-2.5 rounded-full ${isHighRisk ? 'bg-error border border-white animate-ping' : 'bg-primary-container/80 border border-black'} cursor-pointer hover:scale-150 transition-transform"></div>`,
+                    iconSize: [10, 10],
+                    iconAnchor: [5, 5]
+                });
+
+                const wpMarker = L.marker([wp.lat, wp.lon], { icon: wpIcon });
+                wpMarker.bindPopup(`
+                    <div class="text-xs font-mono">
+                        <b class="text-primary-container">Waypoint ${idx + 1} (${wp.lat.toFixed(2)}°N, ${wp.lon.toFixed(2)}°E)</b>
+                        <div class="grid grid-cols-2 gap-1.5 mt-2 border-t border-white/10 pt-1.5 text-[10px]">
+                            <div>Wind: <b class="text-primary">${wp.wind_speed_kt || 15} kts</b></div>
+                            <div>Waves: <b class="text-secondary-fixed">${wp.wave_height_m || 2.0} m</b></div>
+                            <div>Risk: <b class="${isHighRisk ? 'text-error' : 'text-secondary-fixed'}">${wp.safety_level || 'Low'}</b></div>
+                            <div>Depth: <b class="text-primary">${wp.depth_m || 100} m</b></div>
+                        </div>
+                    </div>
+                `);
+                waypointMarkersGroup.addLayer(wpMarker);
+            }
+        });
+        waypointMarkersGroup.addTo(map);
+
+        if (activeLatLngs.length > 0) {
+            const routeBounds = L.latLngBounds([
+                [startPort.lat, startPort.lng],
+                [destPort.lat, destPort.lng],
+                ...activeLatLngs
+            ]);
+            map.fitBounds(routeBounds, { padding: [120, 120], maxZoom: 8, animate: true });
+        }
+    }
+
+    // --- Update UI Statistics from Real Backend Data ---
+    function updateStatsFromBackend(data) {
+        const isLive = Boolean(data && data.computation_status === 'LIVE_VERIFIED');
+        const priority = state.currentRoutePriority;
+        const pMetrics = data.priority_metrics || {};
+        const ciiComp = data.cii_comparison || {};
+        const active = isLive ? (pMetrics[priority] || data) : {};
+
+        if (!isLive) {
+            // OFFLINE / CACHED PATH: Do NOT display fake calculated metrics
+            const distKm = data.distance_km ? Math.round(data.distance_km) : null;
+            const distNm = distKm ? Math.round(distKm * 0.539957) : null;
+
+            document.getElementById('stat-distance').innerText = distKm ? (state.distUnit === 'km' ? `${distKm.toLocaleString()} km (Cached)` : `${distNm.toLocaleString()} NM (Cached)`) : 'Unavailable';
+            document.getElementById('stat-time').innerText = 'Unavailable';
+            document.getElementById('stat-fuel').innerText = 'Unavailable';
+            
+            const statSafety = document.getElementById('stat-safety');
+            statSafety.innerText = 'Unavailable';
+            statSafety.className = 'font-data-mono text-sm font-bold text-outline';
+
+            const statCII = document.getElementById('stat-cii');
+            statCII.innerText = 'Unavailable';
+            statCII.className = 'font-data-mono text-sm font-bold text-outline';
+
+            // Clear route comparison cards
+            ['recommended', 'safest', 'fastest', 'efficient'].forEach(p => {
+                const elTime = document.getElementById(`card-${p}-time`);
+                const elSafety = document.getElementById(`card-${p}-safety`);
+                const elFuel = document.getElementById(`card-${p}-fuel`);
+                if (elTime) elTime.innerText = '—';
+                if (elSafety) elSafety.innerText = 'Offline';
+                if (elFuel) elFuel.innerText = '—';
+            });
+
+            populateCIIPanel(null);
+            return;
+        }
+
+        // VERIFIED LIVE RESULT: Render actual calculated metrics
+        const distKm = Math.round(active.distance_km || data.distance_km || 0);
+        const distNm = Math.round(distKm * 0.539957);
+        const timeHrs = (active.eta_hours || data.eta) ? Math.round(active.eta_hours || data.eta) : 0;
+        const fuelTons = (active.fuel_tons || data.fuel) ? Math.round(active.fuel_tons || data.fuel) : 0;
+        const safetyScore = (active.safety_score !== undefined) ? Math.round(active.safety_score) : (data.safety !== undefined ? Math.round(data.safety) : 0);
+
+        document.getElementById('stat-distance').innerText = state.distUnit === 'km' ? `${distKm.toLocaleString()} km` : `${distNm.toLocaleString()} NM`;
+        document.getElementById('stat-time').innerText = `${timeHrs} hrs`;
+        document.getElementById('stat-fuel').innerText = `${fuelTons} tons`;
+
+        const statSafety = document.getElementById('stat-safety');
+        statSafety.innerText = `${safetyScore}/100`;
+        statSafety.className = `font-data-mono text-sm font-bold ${safetyScore >= 80 ? 'text-secondary-fixed' : safetyScore >= 60 ? 'text-primary-container' : 'text-error'}`;
+
+        const activeCII = ciiComp[priority] || data.cii_details || {};
+        const statCII = document.getElementById('stat-cii');
+        if (activeCII.grade && activeCII.grade !== 'UNVERIFIED') {
+            statCII.innerText = `Grade ${activeCII.grade} (${activeCII.attained_cii})`;
+            statCII.className = `font-data-mono text-sm font-bold ${activeCII.grade === 'A' || activeCII.grade === 'B' ? 'text-secondary-fixed' : activeCII.grade === 'C' ? 'text-primary-container' : 'text-error'}`;
+        } else if (activeCII.grade === 'UNVERIFIED') {
+            statCII.innerText = 'UNVERIFIED';
+            statCII.className = 'font-data-mono text-sm font-bold text-primary-container';
+        } else {
+            statCII.innerText = 'Unavailable';
+            statCII.className = 'font-data-mono text-sm font-bold text-outline';
+        }
+
+        // Update Comparison Cards with real live data
+        const recP = pMetrics.recommended || {};
+        const safP = pMetrics.safest || {};
+        const fasP = pMetrics.fastest || {};
+        const effP = pMetrics.efficient || {};
+
+        if (recP.eta_hours !== undefined) document.getElementById('card-recommended-time').innerText = `${Math.round(recP.eta_hours)}h`;
+        if (recP.safety_score !== undefined) document.getElementById('card-recommended-safety').innerText = `Safety ${Math.round(recP.safety_score)}`;
+        if (recP.fuel_tons !== undefined) document.getElementById('card-recommended-fuel').innerText = `${Math.round(recP.fuel_tons)} t`;
+
+        if (safP.eta_hours !== undefined) document.getElementById('card-safest-time').innerText = `${Math.round(safP.eta_hours)}h`;
+        if (safP.safety_score !== undefined) document.getElementById('card-safest-safety').innerText = `Safety ${Math.round(safP.safety_score)}`;
+        if (safP.fuel_tons !== undefined) document.getElementById('card-safest-fuel').innerText = `${Math.round(safP.fuel_tons)} t`;
+
+        if (fasP.eta_hours !== undefined) document.getElementById('card-fastest-time').innerText = `${Math.round(fasP.eta_hours)}h`;
+        if (fasP.safety_score !== undefined) document.getElementById('card-fastest-safety').innerText = `Safety ${Math.round(fasP.safety_score)}`;
+        if (fasP.fuel_tons !== undefined) document.getElementById('card-fastest-fuel').innerText = `${Math.round(fasP.fuel_tons)} t`;
+
+        if (effP.eta_hours !== undefined) document.getElementById('card-efficient-time').innerText = `${Math.round(effP.eta_hours)}h`;
+        if (effP.safety_score !== undefined) document.getElementById('card-efficient-safety').innerText = `Safety ${Math.round(effP.safety_score)}`;
+        if (effP.fuel_tons !== undefined) document.getElementById('card-efficient-fuel').innerText = `${Math.round(effP.fuel_tons)} t`;
+
+        // Update active CII Panel with selected route's specific CII details
+        populateCIIPanel(activeCII);
+
+        const adv = data.captain_advisory || {};
+        if (adv.warning_message) {
+            const elAlert = document.getElementById('weather-alert-text');
+            if (elAlert) elAlert.innerText = `${adv.warning_message} Recommended speed: ${adv.recommended_speed || '18 kts'}.`;
+            const elLog = document.getElementById('log-advisory-msg');
+            if (elLog) elLog.innerText = `[ADVISORY] ${adv.warning_message} Delay: ${adv.estimated_delay || '0h'}.`;
+        }
+    }
+
+    // --- Populate CII Rating Panel ---
+    function populateCIIPanel(cii) {
+        if (!cii || !cii.grade || cii.error) {
+            document.getElementById('cii-val-attained').innerText = '—';
+            document.getElementById('cii-val-required').innerText = '—';
+            document.getElementById('cii-val-grade').innerText = cii?.grade === 'UNVERIFIED' ? 'UNVERIFIED' : 'Unavailable';
+            document.getElementById('cii-val-grade').className = 'font-data-mono text-2xl font-extrabold text-outline mt-0.5';
+            document.getElementById('cii-val-status').innerText = cii?.rating_description || cii?.error || 'Live calculation unavailable for offline/cached navigational path.';
+            document.getElementById('cii-val-co2').innerText = '—';
+            document.getElementById('cii-val-dwt').innerText = '—';
+            return;
+        }
+
+        document.getElementById('cii-val-attained').innerText = cii.attained_cii;
+        document.getElementById('cii-val-required').innerText = cii.required_cii !== null ? cii.required_cii : '—';
+        document.getElementById('cii-val-grade').innerText = cii.grade === 'UNVERIFIED' ? 'UNVERIFIED' : `Grade ${cii.grade}`;
+        document.getElementById('cii-val-grade').className = `font-data-mono text-2xl font-extrabold ${cii.grade === 'A' || cii.grade === 'B' ? 'text-secondary-fixed' : cii.grade === 'C' ? 'text-primary-container' : 'text-error'} mt-0.5`;
+        document.getElementById('cii-val-status').innerText = cii.rating_description || '';
+        document.getElementById('cii-val-co2').innerText = cii.co2_emissions_tons ? `${Number(cii.co2_emissions_tons).toLocaleString()} t` : '—';
+        document.getElementById('cii-val-dwt').innerText = cii.capacity_dwt ? `${Math.round(cii.capacity_dwt).toLocaleString()}` : '—';
+        if (cii.capacity_basis) {
+            document.getElementById('cii-capacity-basis').innerText = `${cii.capacity_basis === 'GT' ? 'Gross Tonnage (GT)' : 'Deadweight Tonnage (DWT)'}`;
+            document.getElementById('cii-unit-attained').innerText = `gCO2 / ${cii.capacity_basis}-NM`;
+        }
+        if (cii.regulatory_note) {
+            document.getElementById('cii-regulatory-note').innerText = cii.regulatory_note;
+        }
+    }
+
+    // --- Populate Weather Penalty Table ---
+    function populateWeatherPenaltyTable(wp) {
+        if (!wp) return;
+        document.getElementById('wp-avg-mult').innerText = `${wp.avg_penalty_multiplier}x`;
+        document.getElementById('wp-max-mult').innerText = `${wp.max_penalty_multiplier}x`;
+        document.getElementById('wp-extra-fuel').innerText = `${wp.total_weather_fuel_tons} t`;
+        document.getElementById('wp-severe-count').innerText = wp.severe_segments_count;
+
+        const tbody = document.getElementById('penalty-table-body');
+        let html = '';
+        (wp.segments || []).forEach(s => {
+            const isSev = s.is_severe;
+            html += `
+                <tr class="${isSev ? 'bg-error/10 text-error' : 'hover:bg-white/5'}">
+                    <td class="p-1.5 font-bold">#${s.segment_id}</td>
+                    <td class="p-1.5">${s.from_point.lat}°N, ${s.from_point.lon}°E &rarr; ${s.to_point.lat}°N, ${s.to_point.lon}°E</td>
+                    <td class="p-1.5">${s.distance_nm} NM</td>
+                    <td class="p-1.5">${s.heading_deg}&deg;</td>
+                    <td class="p-1.5 font-bold">${s.wave_height_m}m</td>
+                    <td class="p-1.5">${s.wind_speed_kt}kts</td>
+                    <td class="p-1.5">${s.sea_aspect}</td>
+                    <td class="p-1.5 font-bold ${isSev ? 'text-error' : 'text-primary'}">${s.weather_penalty_multiplier}x</td>
+                    <td class="p-1.5">-${s.speed_loss_knots}kts</td>
+                    <td class="p-1.5 font-bold">${s.extra_fuel_tons}t</td>
+                </tr>
+            `;
+        });
+        tbody.innerHTML = html;
+    }
+
+    // --- Tab Switching Logic (Routing, Voyage, CII, Penalty, Weather, Logs) ---
+    function switchTab(tabId) {
+        state.activeTab = tabId;
+        document.querySelectorAll('#top-nav-links .nav-link').forEach(btn => {
+            if (btn.dataset.tab === tabId) {
+                btn.className = 'nav-link text-primary-container font-bold border-b-2 border-primary-container h-full flex items-center px-3.5 active:scale-95 text-xs flex items-center gap-1.5';
+            } else {
+                btn.className = 'nav-link text-on-surface-variant font-medium hover:text-primary hover:bg-white/5 transition-all h-full flex items-center px-3.5 rounded-md active:scale-95 text-xs flex items-center gap-1.5';
+            }
+        });
+
+        const cards = document.getElementById('cards-container');
+        const pCII = document.getElementById('panel-cii');
+        const pPenalty = document.getElementById('panel-penalty');
+        const pVoyage = document.getElementById('panel-voyage');
+        const pLogs = document.getElementById('panel-logs');
+
+        cards.classList.add('hidden');
+        pCII.classList.add('hidden'); pCII.classList.remove('flex');
+        pPenalty.classList.add('hidden'); pPenalty.classList.remove('flex');
+        pVoyage.classList.add('hidden'); pVoyage.classList.remove('flex');
+        pLogs.classList.add('hidden'); pLogs.classList.remove('flex');
+
+        if (tabId === 'routing') {
+            cards.classList.remove('hidden');
+        } else if (tabId === 'cii') {
+            pCII.classList.remove('hidden'); pCII.classList.add('flex');
+        } else if (tabId === 'penalty') {
+            pPenalty.classList.remove('hidden'); pPenalty.classList.add('flex');
+        } else if (tabId === 'voyage') {
+            pVoyage.classList.remove('hidden'); pVoyage.classList.add('flex');
+        } else if (tabId === 'logs') {
+            pLogs.classList.remove('hidden'); pLogs.classList.add('flex');
+        } else if (tabId === 'weather') {
+            showToast('Weather overlay active. Click any waypoint for live marine metrics.', 'info');
+            cards.classList.remove('hidden');
+        }
+    }
+
+    // --- Dynamic Voyage Progression Simulation Engine ---
+    let simState = {
+        isRunning: false,
+        currentIndex: 0,
+        speedMultiplier: 1,
+        timer: null,
+        marker: null
+    };
+
+    function toggleVoyageSimulation() {
+        const data = state.backendRouteData;
+        const wps = (data && data.recommended_route) || [];
+        if (wps.length === 0) return;
+
+        simState.isRunning = !simState.isRunning;
+        const icon = document.getElementById('sim-play-icon');
+        const text = document.getElementById('sim-play-text');
+
+        if (simState.isRunning) {
+            icon.innerText = 'pause';
+            text.innerText = 'Pause Voyage';
+            runSimStep();
+        } else {
+            icon.innerText = 'play_arrow';
+            text.innerText = 'Resume Voyage';
+            clearTimeout(simState.timer);
+        }
+    }
+
+    function runSimStep() {
+        const data = state.backendRouteData;
+        const wps = (data && data.recommended_route) || [];
+        if (!simState.isRunning || wps.length === 0) return;
+
+        if (simState.currentIndex >= wps.length) {
+            simState.isRunning = false;
+            document.getElementById('sim-play-icon').innerText = 'replay';
+            document.getElementById('sim-play-text').innerText = 'Replay Voyage';
+            showToast('Voyage complete! Vessel reached destination port safely.', 'success');
+            return;
+        }
+
+        const curr = wps[simState.currentIndex];
+        const pct = Math.round((simState.currentIndex / (wps.length - 1)) * 100);
+        const remDist = Math.round((data.distance_km || 4580) * (1 - simState.currentIndex / wps.length));
+        const remEta = Math.round((data.eta || 137) * (1 - simState.currentIndex / wps.length));
+
+        if (simState.marker) map.removeLayer(simState.marker);
+        const shipIcon = L.divIcon({
+            className: 'custom-vessel-sim-icon',
+            html: `
+                <div class="relative flex items-center justify-center">
+                    <div class="w-7 h-7 rounded-full bg-primary-container/30 border border-primary-container animate-ping absolute"></div>
+                    <div class="w-5 h-5 rounded-full bg-primary-container border-2 border-black flex items-center justify-center shadow-[0_0_15px_#00f2ff]">
+                        <span class="material-symbols-outlined text-[12px] text-black font-bold">directions_boat</span>
+                    </div>
+                </div>
+            `,
+            iconSize: [28, 28],
+            iconAnchor: [14, 14]
+        });
+        simState.marker = L.marker([curr.lat, curr.lon], { icon: shipIcon }).addTo(map);
+
+        document.getElementById('sim-pos-latlon').innerText = `${curr.lat.toFixed(2)}°N, ${curr.lon.toFixed(2)}°E`;
+        document.getElementById('sim-progress-pct').innerText = `${pct}%`;
+        document.getElementById('sim-current-wp').innerText = `WP ${simState.currentIndex + 1}/${wps.length}`;
+        document.getElementById('sim-rem-dist').innerText = `${remDist} km`;
+        document.getElementById('sim-rem-eta').innerText = `${remEta}h`;
+        document.getElementById('sim-progress-bar').style.width = `${pct}%`;
+
+        const weatherList = (data.recommended_safety && data.recommended_safety.waypoints) || [];
+        const currWeather = weatherList[simState.currentIndex] || {};
+        document.getElementById('sim-curr-sea').innerText = `Waves: ${currWeather.wave_height_m || 1.6}m | Wind: ${currWeather.wind_speed_kt || 12}kt`;
+
+        const nextWeather = weatherList[Math.min(simState.currentIndex + 1, weatherList.length - 1)] || {};
+        document.getElementById('sim-next-sea').innerText = `Waves: ${nextWeather.wave_height_m || 1.8}m | Wind: ${nextWeather.wind_speed_kt || 14}kt`;
+
+        simState.currentIndex++;
+        const interval = Math.max(150, 800 / simState.speedMultiplier);
+        simState.timer = setTimeout(runSimStep, interval);
+    }
+
+    function resetVoyageSimulation() {
+        simState.isRunning = false;
+        simState.currentIndex = 0;
+        clearTimeout(simState.timer);
+        if (simState.marker) map.removeLayer(simState.marker);
+        document.getElementById('sim-play-icon').innerText = 'play_arrow';
+        document.getElementById('sim-play-text').innerText = 'Start Voyage Sim';
+        document.getElementById('sim-progress-pct').innerText = '0%';
+        document.getElementById('sim-progress-bar').style.width = '0%';
+    }
+
+    // --- Setup All Event Listeners ---
+    document.querySelectorAll('#top-nav-links .nav-link').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('btn-voyage-play')?.addEventListener('click', toggleVoyageSimulation);
+    document.getElementById('btn-voyage-reset')?.addEventListener('click', resetVoyageSimulation);
+    document.querySelectorAll('.sim-speed-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            simState.speedMultiplier = parseFloat(btn.dataset.spd) || 1;
+            document.querySelectorAll('.sim-speed-btn').forEach(b => b.className = 'px-1 text-on-surface-variant hover:text-white sim-speed-btn');
+            btn.className = 'px-1 font-bold text-primary hover:text-white sim-speed-btn underline';
+        });
+    });
+
+    // Fallback Offline Calculation
+    function renderFallbackRoute(startPort, destPort) {
+        const rawDistKm = Math.round(calcHaversineDistanceKm(startPort.lat, startPort.lng, destPort.lat, destPort.lng) * 1.25);
+
+        const fallbackData = {
+            computation_status: 'OFFLINE_CACHED',
+            recommended_route: [{ lat: startPort.lat, lon: startPort.lng }, { lat: (startPort.lat + destPort.lat)/2 - 0.4, lon: (startPort.lng + destPort.lng)/2 + 0.3 }, { lat: destPort.lat, lon: destPort.lng }],
+            safest_route: [{ lat: startPort.lat, lon: startPort.lng }, { lat: (startPort.lat + destPort.lat)/2 - 1.2, lon: (startPort.lng + destPort.lng)/2 + 1.0 }, { lat: destPort.lat, lon: destPort.lng }],
+            fastest_route: [{ lat: startPort.lat, lon: startPort.lng }, { lat: (startPort.lat + destPort.lat)/2, lon: (startPort.lng + destPort.lng)/2 }, { lat: destPort.lat, lon: destPort.lng }],
+            fuel_efficient_route: [{ lat: startPort.lat, lon: startPort.lng }, { lat: (startPort.lat + destPort.lat)/2 + 0.8, lon: (startPort.lng + destPort.lng)/2 - 0.5 }, { lat: destPort.lat, lon: destPort.lng }],
+            distance_km: rawDistKm,
+            fuel: null,
+            eta: null,
+            safety: null,
+            cii: 'Unavailable',
+            risk: 'OFFLINE',
+            priority: state.currentRoutePriority,
+            priority_metrics: {},
+            cii_details: null,
+            cii_comparison: null
+        };
+
+        state.backendRouteData = fallbackData;
+        renderBackendRouteOnMap(fallbackData, startPort, destPort);
+        updateStatsFromBackend(fallbackData);
+    }
+
+    function calcHaversineDistanceKm(lat1, lon1, lat2, lon2) {
+        const R = 6371;
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLon = (lon2 - lon1) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                  Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                  Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return R * c;
+    }
+
+    // --- Dropdowns & Swap Events ---
+    selectStart.addEventListener('change', () => {
+        if (selectStart.value === selectDest.value) {
+            showToast('Start and Destination ports cannot be identical!', 'error');
+            const alternative = INDIAN_PORTS_DATASET.find(p => p.id !== selectStart.value);
+            if (alternative) { selectDest.value = alternative.id; state.destPortId = alternative.id; }
+        } else { state.startPortId = selectStart.value; }
+        fetchRouteFromBackend();
+        showToast(`Start Port updated: ${INDIAN_PORTS_DATASET.find(p => p.id === state.startPortId)?.name}`, 'info');
+    });
+
+    selectDest.addEventListener('change', () => {
+        if (selectDest.value === selectStart.value) {
+            showToast('Start and Destination ports cannot be identical!', 'error');
+            const alternative = INDIAN_PORTS_DATASET.find(p => p.id !== selectDest.value);
+            if (alternative) { selectStart.value = alternative.id; state.startPortId = alternative.id; }
+        } else { state.destPortId = selectDest.value; }
+        fetchRouteFromBackend();
+        showToast(`Destination Port updated: ${INDIAN_PORTS_DATASET.find(p => p.id === state.destPortId)?.name}`, 'info');
+    });
+
+    const btnSwap = document.getElementById('btn-swap-ports');
+    const swapIcon = document.getElementById('swap-icon');
+    btnSwap.addEventListener('click', () => {
+        swapIcon.classList.add('rotate-180');
+        setTimeout(() => swapIcon.classList.remove('rotate-180'), 300);
+
+        const temp = state.startPortId;
+        state.startPortId = state.destPortId;
+        state.destPortId = temp;
+
+        selectStart.value = state.startPortId;
+        selectDest.value = state.destPortId;
+
+        fetchRouteFromBackend();
+        showToast('Ports swapped successfully', 'info');
+    });
+
+    // --- Priority Selection ---
+    const priorityBtns = document.querySelectorAll('.priority-btn');
+
+    function setPriority(priorityKey) {
+        state.currentRoutePriority = priorityKey;
+        
+        priorityBtns.forEach(btn => {
+            if (btn.dataset.priority === priorityKey) {
+                btn.className = 'priority-btn py-1.5 text-[10px] font-bold rounded bg-primary-container text-on-primary-container shadow-md shadow-primary-container/20 transition-all active:scale-95';
+            } else {
+                btn.className = 'priority-btn py-1.5 text-[10px] font-medium rounded bg-surface-container-high/60 text-on-surface-variant hover:text-white hover:bg-surface-container-high transition-all active:scale-95';
+            }
+        });
+
+        const routeCards = document.querySelectorAll('.route-card');
+        routeCards.forEach(card => {
+            if (card.dataset.route === priorityKey) {
+                card.className = 'route-card border-2 border-primary-container bg-primary-container/15 rounded-lg p-2.5 cursor-pointer transition-all flex flex-col gap-1.5 relative overflow-hidden active:scale-98 shadow-[0_0_15px_rgba(0,242,255,0.2)] text-on-surface';
+            } else {
+                card.className = 'route-card border border-white/10 bg-surface-container-high/60 hover:bg-surface-container-high hover:border-white/20 rounded-lg p-2.5 cursor-pointer transition-all flex flex-col gap-1.5 active:scale-98 text-on-surface-variant';
+            }
+        });
+
+        if (state.backendRouteData) {
+            const startPort = INDIAN_PORTS_DATASET.find(p => p.id === state.startPortId);
+            const destPort = INDIAN_PORTS_DATASET.find(p => p.id === state.destPortId);
+            renderBackendRouteOnMap(state.backendRouteData, startPort, destPort);
+            updateStatsFromBackend(state.backendRouteData);
+        } else {
+            fetchRouteFromBackend();
+        }
+    }
+
+    priorityBtns.forEach(btn => btn.addEventListener('click', () => setPriority(btn.dataset.priority)));
+    document.querySelectorAll('.route-card').forEach(card => card.addEventListener('click', () => setPriority(card.dataset.route)));
+
+    const btnFindRoute = document.getElementById('btn-find-route');
+    btnFindRoute.addEventListener('click', () => fetchRouteFromBackend(true));
+
+    document.getElementById('input-speed')?.addEventListener('change', () => fetchRouteFromBackend(false));
+    document.getElementById('input-draft')?.addEventListener('change', () => fetchRouteFromBackend(false));
+    document.getElementById('select-ship-type')?.addEventListener('change', () => fetchRouteFromBackend(false));
+
+    document.getElementById('btn-toggle-speed-unit')?.addEventListener('click', () => {
+        state.speedUnit = state.speedUnit === 'kts' ? 'km/h' : 'kts';
+        document.getElementById('btn-toggle-speed-unit').innerText = state.speedUnit === 'kts' ? 'Knots (kts)' : 'Km/h (km/h)';
+        if (state.backendRouteData) updateStatsFromBackend(state.backendRouteData);
+    });
+
+    document.getElementById('btn-toggle-dist-unit')?.addEventListener('click', () => {
+        state.distUnit = state.distUnit === 'km' ? 'NM' : 'km';
+        document.getElementById('btn-toggle-dist-unit').innerText = state.distUnit === 'km' ? 'Kilometers (km)' : 'Nautical Miles (NM)';
+        if (state.backendRouteData) updateStatsFromBackend(state.backendRouteData);
+    });
+
+    // --- Export Route Manifest ---
+    document.getElementById('btn-export-route')?.addEventListener('click', () => {
+        if (!state.backendRouteData) {
+            showToast('No route calculated to export.', 'error');
+            return;
+        }
+        const startPort = INDIAN_PORTS_DATASET.find(p => p.id === state.startPortId);
+        const destPort = INDIAN_PORTS_DATASET.find(p => p.id === state.destPortId);
+        const manifest = {
+            project: "OceanNav AI - Optimal Ship Routing System (SIH260364)",
+            timestamp: new Date().toISOString(),
+            origin: startPort?.name,
+            destination: destPort?.name,
+            ship_type: document.getElementById('select-ship-type').value,
+            speed_knots: parseFloat(document.getElementById('input-speed').value),
+            draft_meters: parseFloat(document.getElementById('input-draft').value),
+            priority: state.currentRoutePriority,
+            distance_km: state.backendRouteData.distance_km,
+            eta_hours: state.backendRouteData.eta,
+            fuel_tons: state.backendRouteData.fuel,
+            safety_score: state.backendRouteData.safety,
+            cii_details: state.backendRouteData.cii_details,
+            weather_penalty_analysis: state.backendRouteData.weather_penalty_analysis,
+            land_safety_validation: state.backendRouteData.land_safety_validation,
+            waypoints_count: state.backendRouteData.recommended_route?.length,
+            waypoints: state.backendRouteData.recommended_route
+        };
+        const blob = new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `OceanNav_Voyage_Plan_${startPort?.id}_to_${destPort?.id}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Voyage Plan manifest exported as JSON!', 'success');
+    });
+
+    document.getElementById('btn-zoom-in')?.addEventListener('click', () => map && map.zoomIn());
+    document.getElementById('btn-zoom-out')?.addEventListener('click', () => map && map.zoomOut());
+    document.getElementById('btn-reset-map')?.addEventListener('click', () => {
+        if (state.backendRouteData) {
+            const startPort = INDIAN_PORTS_DATASET.find(p => p.id === state.startPortId);
+            const destPort = INDIAN_PORTS_DATASET.find(p => p.id === state.destPortId);
+            renderBackendRouteOnMap(state.backendRouteData, startPort, destPort);
+        }
+    });
+
+    document.getElementById('btn-toggle-grid')?.addEventListener('click', () => {
+        state.gridVisible = !state.gridVisible;
+        if (state.gridVisible) oceanGridGroup.addTo(map);
+        else map.removeLayer(oceanGridGroup);
+        showToast(`Ocean grid ${state.gridVisible ? 'enabled' : 'hidden'}`, 'info');
+    });
+
+    document.getElementById('btn-toggle-weather-layer')?.addEventListener('click', () => {
+        state.weatherLayerVisible = !state.weatherLayerVisible;
+        if (cycloneMarker) {
+            if (state.weatherLayerVisible) cycloneMarker.addTo(map);
+            else map.removeLayer(cycloneMarker);
+        }
+        showToast(`Weather layer ${state.weatherLayerVisible ? 'enabled' : 'hidden'}`, 'info');
+    });
+
+    document.getElementById('btn-toggle-ghost-routes')?.addEventListener('click', () => {
+        state.ghostRoutesVisible = !state.ghostRoutesVisible;
+        if (state.backendRouteData) {
+            const startPort = INDIAN_PORTS_DATASET.find(p => p.id === state.startPortId);
+            const destPort = INDIAN_PORTS_DATASET.find(p => p.id === state.destPortId);
+            renderBackendRouteOnMap(state.backendRouteData, startPort, destPort);
+        }
+        showToast(`Alternative routes ${state.ghostRoutesVisible ? 'shown' : 'hidden'}`, 'info');
+    });
+
+    const btnCollapseTray = document.getElementById('btn-collapse-tray');
+    const collapseIcon = document.getElementById('collapse-icon');
+    const tabContentArea = document.getElementById('tab-content-area');
+    btnCollapseTray?.addEventListener('click', () => {
+        state.isTrayCollapsed = !state.isTrayCollapsed;
+        if (state.isTrayCollapsed) {
+            tabContentArea?.classList.add('hidden');
+            collapseIcon.innerText = 'expand_less';
+        } else {
+            tabContentArea?.classList.remove('hidden');
+            collapseIcon.innerText = 'expand_more';
+        }
+    });
+
+    function showToast(message, type = 'info') {
+        const toastContainer = document.getElementById('toast-container');
+        if (!toastContainer) return;
+        const toast = document.createElement('div');
+        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-lg border shadow-xl text-xs font-semibold backdrop-blur-xl transition-all duration-300 transform translate-y-4 opacity-0 ${
+            type === 'success' ? 'bg-secondary-container/20 border-secondary-fixed text-secondary-fixed' :
+            type === 'error' ? 'bg-error-container/40 border-error text-error' :
+            'bg-surface-container-high/90 border-primary-container text-primary-container'
+        }`;
+        const icon = type === 'success' ? 'check_circle' : type === 'error' ? 'warning' : 'info';
+        toast.innerHTML = `<span class="material-symbols-outlined text-[18px]">${icon}</span><span>${message}</span>`;
+        toastContainer.appendChild(toast);
+        setTimeout(() => toast.classList.remove('translate-y-4', 'opacity-0'), 20);
+        setTimeout(() => {
+            toast.classList.add('opacity-0', 'translate-y-2');
+            setTimeout(() => toast.remove(), 300);
+        }, 3200);
+    }
+
+    // --- Reset Controls to Defaults ---
+    document.getElementById('btn-reset-controls')?.addEventListener('click', () => {
+        state.startPortId = 'jnpt';
+        state.destPortId = 'singapore';
+        state.currentRoutePriority = 'recommended';
+        state.shipType = 'container';
+        state.speedKnots = 18;
+        state.draftMeters = 14.5;
+
+        selectStart.value = 'jnpt';
+        selectDest.value = 'singapore';
+        document.getElementById('select-ship-type').value = 'container';
+        document.getElementById('input-speed').value = 18;
+        document.getElementById('input-draft').value = 14.5;
+
+        setPriority('recommended');
+        fetchRouteFromBackend(true);
+        showToast('Voyage controls reset to maritime standard defaults.', 'info');
+    });
+
+    // --- Weather Alert Actions ---
+    document.getElementById('btn-close-weather-toast')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const alertBox = document.getElementById('weather-alert');
+        if (alertBox) {
+            alertBox.classList.add('translate-x-full', 'opacity-0');
+            setTimeout(() => alertBox.classList.add('hidden'), 300);
+        }
+    });
+
+    const focusCycloneOnMap = () => {
+        if (map && cycloneMarker) {
+            map.setView([10.5, 75.0], 6, { animate: true });
+            cycloneMarker.openPopup();
+            showToast('Centered on Cyclone Varun advisory zone.', 'info');
+        }
+    };
+    document.getElementById('btn-weather-alert-icon')?.addEventListener('click', focusCycloneOnMap);
+    document.getElementById('btn-weather-alert-content')?.addEventListener('click', focusCycloneOnMap);
+
+    // --- Clear Notifications ---
+    document.getElementById('btn-clear-notifications')?.addEventListener('click', () => {
+        const list = document.getElementById('notif-list');
+        if (list) {
+            list.innerHTML = '<p class="text-xs text-on-surface-variant p-4 text-center">No unread notifications</p>';
+        }
+        const badge = document.getElementById('notif-badge');
+        if (badge) badge.classList.add('hidden');
+        showToast('All notifications cleared.', 'info');
+    });
+
+    // --- Account / Profile Actions ---
+    document.getElementById('btn-logout')?.addEventListener('click', () => {
+        showToast('Captain profile synchronized. Active session: MV Oceanic Titan.', 'success');
+        dropdownAccount?.classList.add('hidden');
+    });
+
+    const btnNotifications = document.getElementById('btn-notifications');
+    const dropdownNotifications = document.getElementById('dropdown-notifications');
+    const btnAccount = document.getElementById('btn-account');
+    const dropdownAccount = document.getElementById('dropdown-account');
+
+    btnNotifications?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdownNotifications.classList.toggle('hidden');
+        dropdownNotifications.classList.toggle('flex');
+        dropdownAccount.classList.add('hidden');
+    });
+
+    btnAccount?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdownAccount.classList.toggle('hidden');
+        dropdownAccount.classList.toggle('flex');
+        dropdownNotifications.classList.add('hidden');
+    });
+
+    document.addEventListener('click', () => {
+        dropdownNotifications?.classList.add('hidden');
+        dropdownAccount?.classList.add('hidden');
+    });
+
+    initLeafletMap();
+    fetchRouteFromBackend(false);
+});
+</script>
+</body>
+</html>
