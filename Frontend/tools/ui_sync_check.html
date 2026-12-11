@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Sync Check</title>
+<style>body { font: 13px monospace; margin: 16px; background: #fff; color: #111; } iframe { width: 1400px; height: 900px; border: 1px solid #999; }</style>
+</head>
+<body>
+<!--
+  Browser regression check for the dashboard <-> voyage-simulation synchronisation.
+  Open http://127.0.0.1:8000/project/tools/ui_sync_check.html (backend running; DEMO_MODE=true recommended).
+  Headless:  msedge --headless --disable-gpu --virtual-time-budget=3600000 --dump-dom <url>
+  Checks: Chennai -> Singapore route; en-route speed change re-plans only the remaining voyage (sailed
+  history kept); headline distance / ETA / fuel / safety / CO2 follow the current voyage; unit toggles
+  never restore the original-plan values.
+-->
+<pre id="result">RUNNING</pre>
+<iframe id="app" src="../index.html?testHooks=1"></iframe>
+<script>
+(async () => {
+    const out = { checks: [], error: null };
+    const add = (name, ok, evidence) => out.checks.push({ name, ok: !!ok, evidence: String(evidence ?? '').slice(0, 200) });
+    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+    const until = async (fn, ms = 1800000, what = 'condition') => {
+        const t0 = Date.now();
+        while (Date.now() - t0 < ms) { try { if (fn()) return; } catch (_) {} await sleep(250); }
+        throw new Error(`timeout waiting for ${what}`);
+    };
+    try {
+        const w = document.getElementById('app').contentWindow;
+        await until(() => !!w.__varunaTest, undefined, 'app load');
+        const ev = (code) => w.__varunaTest.eval(code);
+        const $ = (id) => w.document.getElementById(id);
+        await until(() => ev('isLiveData(state.backendRouteData)'), undefined, 'initial route');
+        // Chennai -> Singapore
+        $('select-start-port').value = 'chennai';
+        $('select-start-port').dispatchEvent(new w.Event('change'));
+        await until(() => ev("state.backendRouteData && state.backendRouteData._startPortId === 'chennai' && isLiveData(state.backendRouteData)"), undefined, 'Chennai route');
+        const data = ev('state.backendRouteData');
+        add('Chennai -> Singapore computed', data.computation_status === 'COMPUTED', `${data.distance_km} km, demo=${data.demo_mode}`);
+        add('route validity reported', data.route_validity && data.route_validity.water_only, JSON.stringify(data.route_validity?.status));
+        const origEta = $('stat-time').innerText, origDist = $('stat-distance').innerText;
+
+        // run the simulation a few waypoints (monitor off: this check is about speed changes), then pause
+        $('chk-auto-monitor').checked = false;
+        ev('simState.speedMultiplier = 20; toggleVoyageSimulation()');
+        await until(() => ev('simState.currentIndex') >= 5, undefined, 'simulation progress');
+        ev('toggleVoyageSimulation()');
+        await sleep(300);
+        const i = ev('Math.min(Math.max(0, simState.currentIndex - 1), simState.route.length - 2)');
+        const before = ev(`JSON.parse(JSON.stringify(simState.plan.slice(0, ${i} + 1)))`);
+
+        // en-route speed change 18 -> 13.5 kn
+        $('input-speed').value = '13.5';
+        $('input-speed').dispatchEvent(new w.Event('change'));
+        await until(() => ev('simState.activeMetrics !== null'), undefined, 'speed re-plan');
+        const after = ev(`JSON.parse(JSON.stringify(simState.plan.slice(0, ${i} + 1)))`);
+        add('sailed history unchanged after speed change',
+            JSON.stringify(before.map(p => [p.eta_hours, p.cum_fuel_t])) === JSON.stringify(after.map(p => [p.eta_hours, p.cum_fuel_t])),
+            `wp ${i}: ${before[i].eta_hours} h`);
+        const am = ev('simState.activeMetrics.metrics');
+        add('voyage not restarted', ev('simState.currentIndex') >= 5 && ev('state.backendRouteData') === data, `index ${ev('simState.currentIndex')}`);
+        add('slower speed -> later arrival', am.eta_hours > data.priority_metrics.recommended.eta_hours, `${data.priority_metrics.recommended.eta_hours} -> ${am.eta_hours} h`);
+        const expectEta = ev(`fmtHours(${am.eta_hours})`);
+        add('ETA headline follows current voyage', $('stat-time').innerText === expectEta && expectEta !== origEta, `${origEta} -> ${$('stat-time').innerText}`);
+        add('fuel headline follows current voyage', $('stat-fuel').innerText.startsWith(Math.round(am.fuel_tons).toLocaleString()), $('stat-fuel').innerText);
+        add('safety headline follows current voyage', $('stat-safety').innerText === `${am.safety_score.toFixed(1)}/100`, $('stat-safety').innerText);
+        add('CO2 panel follows current voyage', $('cii-val-co2').innerText.startsWith(Number(ev('simState.activeMetrics.cii.co2_emissions_tons')).toLocaleString()), $('cii-val-co2').innerText);
+        add('tray banner shows the re-plan', /re-planned/.test($('tray-title-text').innerText), $('tray-title-text').innerText);
+
+        // unit toggles must never restore the original-plan values
+        $('btn-toggle-dist-unit').click();
+        await sleep(200);
+        add('distance in NM from current voyage', $('stat-distance').innerText === ev(`fmtDist(${am.distance_km})`) && /NM/.test($('stat-distance').innerText), $('stat-distance').innerText);
+        add('ETA unchanged by unit toggle', $('stat-time').innerText === expectEta, $('stat-time').innerText);
+        $('btn-toggle-speed-unit').click();
+        await sleep(200);
+        add('ETA unchanged by speed-unit toggle', $('stat-time').innerText === expectEta, $('stat-time').innerText);
+        add('banner kept after unit toggles', /re-planned/.test($('tray-title-text').innerText), $('tray-title-text').innerText);
+        $('btn-toggle-dist-unit').click();
+        $('btn-toggle-speed-unit').click();
+        await sleep(200);
+        add('back in km: still the current voyage', $('stat-distance').innerText === ev(`fmtDist(${am.distance_km})`) && $('stat-distance').innerText !== '' , `${origDist} / ${$('stat-distance').innerText}`);
+        add('no GEBCO/ETOPO mislabel in page', !/ETOPO/.test(w.document.documentElement.innerHTML), 'ETOPO absent');
+    } catch (e) {
+        out.error = String(e && e.stack || e);
+    }
+    out.passed = out.checks.filter(c => c.ok).length;
+    out.failed = out.checks.length - out.passed + (out.error ? 1 : 0);
+    document.getElementById('result').textContent = 'RESULT ' + JSON.stringify(out);
+    document.getElementById('app').remove();      // keep the dumped DOM small
+})();
+</script>
+</body>
+</html>

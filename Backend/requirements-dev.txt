@@ -1,0 +1,3 @@
+-r requirements.txt
+websocket-client>=1.6    # scripts/ui_e2e.py (headless browser end-to-end test)
+matplotlib>=3.8          # scripts/validate_scenarios.py (validation graphs; PDF is printed by a local Edge/Chrome)
