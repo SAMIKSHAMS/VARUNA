@@ -1,0 +1,28 @@
+name: Feature request
+description: Propose an improvement to VARUNA's routing, models, data sources, UI or tooling.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: What limitation or need does this address? Link to a "Known limitations" item in the README if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the change. For model changes, cite the formula, dataset or regulation it is based on.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: How would it be validated?
+      description: Tests or validation-suite experiments (E0–E12) that would demonstrate the change.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

@@ -1,0 +1,24 @@
+# Normalise text files to LF in the repository; Git converts on checkout per platform.
+* text=auto
+
+# Windows launcher must keep CRLF line endings.
+*.bat text eol=crlf
+
+# Reference and bundled datasets are kept byte-for-byte identical on every platform
+# (SHA-256 checksums are reported by the validation suite).
+Backend/data/**/*.json -text
+docs/reference_data/** -text
+*.geojson -text
+*.csv -text
+
+# Binary assets
+*.npz binary
+*.pkl binary
+*.png binary
+*.jpg binary
+*.pdf binary
+
+# GitHub language statistics: bundled third-party libraries are not project code.
+Frontend/vendor/** linguist-vendored
+legacy/** linguist-documentation
+docs/archive/** linguist-generated

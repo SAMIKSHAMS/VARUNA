@@ -1,0 +1,51 @@
+# --- secrets --------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# --- Python bytecode / tooling caches ---------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+
+# --- Python packaging / build artifacts --------------------------------------
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# --- virtual environments ---------------------------------------------------
+.venv/
+venv/
+env/
+
+# --- runtime caches and generated artifacts ----------------------------------
+# Forecast / cyclone caches (*.pkl, *.json) and raw validation downloads; all are
+# rebuilt on demand (see docs/TESTING.md). Frozen reference extracts live in docs/reference_data/.
+Backend/data/cache/
+*.tmp
+*.log
+
+# --- editor / OS / local tool state -----------------------------------------
+.claude/
+.vscode/
+.idea/
+*.swp
+*~
+node_modules/
+Thumbs.db
+desktop.ini
+ehthumbs.db
+.DS_Store
+~$*

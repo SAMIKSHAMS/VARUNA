@@ -1,0 +1,75 @@
+name: Bug report
+description: Something in VARUNA behaves incorrectly (routing, voyage model, data providers, UI, API).
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. VARUNA is a decision-support prototype, **not a navigation system** —
+        please do not report safety-of-life issues here. For security vulnerabilities, follow
+        [SECURITY.md](https://github.com/SAMIKSHAMS/VARUNA/blob/main/SECURITY.md) instead of opening a public issue.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: A clear description of the incorrect behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Ports, vessel class, speed, draft, departure time, and the action taken (or the API request body).
+      placeholder: |
+        1. Start the backend with `python main.py` (DEMO_MODE=...)
+        2. Plan Chennai -> Singapore, container ship, 18 kn, 14.5 m draft
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Routing engine / route candidates
+        - Voyage model (ETA, fuel, speed loss)
+        - Weather data (Open-Meteo)
+        - Cyclone data (GDACS)
+        - Bathymetry / draft / UKC
+        - Safety score / advisory
+        - CII / emissions
+        - Voyage simulator / rerouting
+        - Frontend UI
+        - API / configuration / security
+        - Tests / validation suite
+        - Documentation
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Data mode
+      options:
+        - Live data (default)
+        - DEMO_MODE=true
+        - DEMO_CYCLONE_MODE=true
+        - Not applicable
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version (`python --version`), browser, and the output of `GET /health`.
+      placeholder: Windows 11, Python 3.13, Edge 130, {"status":"ok","version":"2.3.0",...}
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / response excerpts
+      description: Relevant server log lines or JSON. **Remove API keys and tokens before pasting.**
+      render: text
