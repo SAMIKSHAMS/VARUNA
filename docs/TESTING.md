@@ -108,6 +108,24 @@ The failing experiments document real limitations of the prototype; they are rep
 experiment validates VARUNA against real voyages (sailed tracks, noon-report fuel, AIS); every fuel or
 exposure "saving" is a model estimate.
 
+### Release verification (2026-12-11)
+
+Executed on a fresh clone of the repository (Windows 11, Python 3.13.15, live providers reachable) before
+publication:
+
+| Check | Result |
+|---|---|
+| `test_regressions` · `test_cii_proper` · `test_voyage_model` | 14/14 · 9/9 · 8/8 pass |
+| `test_data_resilience` · `test_integrations` · `test_rerouting` | 10/10 · 9/9 · 6/6 pass |
+| `test_graph_and_api` (325 port pairs) | pass |
+| `test_api_security` (two server processes) | 26/26 checks pass |
+| `test_routes` (4 live voyages, 100 % of waypoints with live forecast) | pass |
+| `node Frontend/tools/check_dom_ids.js` | no missing ids |
+| `validate_scenarios.py` (full, incl. live E11/E12) | 9 PASS, 4 FAIL (E3, E4, E5, E7 — same findings as above); 94/107 checks; E11 36/36 |
+
+The committed reports in `docs/` remain those of the 2026-12-07 run; the 2026-12-11 re-run reproduced the
+same experiment outcomes.
+
 ## 4. Data used by tests
 
 | Data | Location | Tracked |
