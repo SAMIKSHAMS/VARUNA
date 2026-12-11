@@ -1,0 +1,192 @@
+{
+ "note": "Independent reference datasets used by Backend/scripts/validate_scenarios.py",
+ "datasets": {
+  "ibtracs": {
+   "file": "docs/reference_data/ibtracs_v04r01_NI_amphan_tauktae_biparjoy_michaung.csv",
+   "source_url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.NI.list.v04r01.csv",
+   "dataset": "IBTrACS v04r01, North Indian basin list (NI)",
+   "version": "v04r01",
+   "retrieved_utc": "2026-12-06T19:33:57.794695+00:00",
+   "raw_sha256": "34b6a7ead2fb30c2986eff8274aed498958eceb9664dbaf99ed117b0a70bd97b",
+   "raw_bytes": 27919356,
+   "citation": "Knapp, K. R., Kruk, M. C., Levinson, D. H., Diamond, H. J., Neumann, C. J. (2010). The International Best Track Archive for Climate Stewardship (IBTrACS). Bull. Amer. Meteor. Soc., 91, 363-376. doi:10.1175/2009BAMS2755.1",
+   "licence": "NOAA NCEI public data (cite IBTrACS)",
+   "transformation": "rows with (NAME, SEASON) in [('AMPHAN', '2020'), ('BIPARJOY', '2023'), ('MICHAUNG', '2023'), ('TAUKTAE', '2021')]; 32 columns kept; values unchanged",
+   "rows": 262,
+   "nature": "OBSERVED best-track analyses (post-season reanalysed), not forecasts",
+   "independence": "Independent of VARUNA (VARUNA uses GDACS live advisories, never IBTrACS best tracks for routing)."
+  },
+  "ne_10m_land": {
+   "file": "docs/reference_data/ne_10m_land_indian_ocean.geojson",
+   "source_url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson",
+   "dataset": "Natural Earth 1:10m physical land polygons",
+   "version": "5.2.0-pre",
+   "retrieved_utc": "2026-12-06T19:34:06.482822+00:00",
+   "raw_sha256": "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416",
+   "raw_bytes": 10157965,
+   "licence": "Public domain (naturalearthdata.com/about/terms-of-use)",
+   "transformation": "clipped to lon/lat box (20.0, -30.0, 125.0, 35.0); coordinates unchanged",
+   "features": 10,
+   "independence": "Higher-resolution (1:10m, ~5x more detailed) coastline than VARUNA's bundled 1:50m mask. Same producer (Natural Earth), so it is an independent resolution check, not an independent survey."
+  },
+  "marnet": {
+   "file": "docs/reference_data/marnet_searoute.geojson",
+   "source_url": "https://raw.githubusercontent.com/genthalili/searoute-py/main/searoute/data/marnet_searoute.geojson",
+   "dataset": "MARNET maritime network (Eurostat SeaRoute) as packaged by searoute-py",
+   "version": {
+    "sha": "f7fc29535c7538be63294091baa6c4acbaf578de",
+    "date": "2026-11-28T23:25:00Z"
+   },
+   "retrieved_utc": "2026-12-06T19:34:11.548014+00:00",
+   "raw_sha256": "699bfecdee086c69768324ae98b49ba8d028a44e064df91e0a1728646bf20374",
+   "raw_bytes": 747209,
+   "licence": "searoute-py repository licence: Apache-2.0",
+   "origin": "Eurostat SeaRoute / MARNET (https://github.com/eurostat/searoute), derived from shipping-lane data",
+   "transformation": "none (byte copy)",
+   "independence": "Independently produced maritime network. Shortest paths on it are a MODEL reference (network distance), not official published port-to-port distances."
+  },
+  "malaccamax": {
+   "file": "docs/reference_data/malaccamax_wikipedia_summary.json",
+   "source_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Malaccamax",
+   "dataset": "Wikipedia page summary 'Malaccamax'",
+   "version": "revision 1352363188 (2026-05-03T19:40:13Z)",
+   "retrieved_utc": "2026-12-06T19:34:13.092940+00:00",
+   "raw_sha256": "77598ed3d77110044cf981b98077fc4bfca26d3ddf8f3585fb3179a4fddfb59e",
+   "licence": "CC BY-SA 4.0",
+   "independence": "Secondary encyclopaedic source for the Malacca Strait draught limit (tertiary reference; not a chart)."
+  },
+  "metar": {
+   "file": "docs/reference_data/metar_observations_indian_ocean.csv",
+   "source_url": "https://aviationweather.gov/api/data/metar",
+   "dataset": "METAR surface observations (NOAA AviationWeather.gov Data API)",
+   "version": "hours=168 per station, window ending at retrieval",
+   "retrieved_utc": "2026-12-06T19:36:09.469261+00:00",
+   "raw_sha256": "e382168e47663acbe5a6abddad118837f9ba7d3ec309caa3ddec4bd2e7e4d100",
+   "raw_sha256_per_station": [
+    "1f9836179d9322f5328389983cae4bab679de5925752067b470dc63d282f5ff2",
+    "ffe8e3fa379ce206ab27528ab1120690ea767ee82bff601d928589999e14f32e",
+    "e4954a9b09fea0a2c46e5a325a7e6b452d81982cd29e2f16915bd23be6bbe071",
+    "e5ef184c197553ba19b21b0fa004b9e39de2bfa72ca3ac57bfc2c8ea05651531",
+    "0eea6144eb04d83e89fa82b994f21cd6f2afcc298b05853030cbd704aeb6fd81",
+    "d2bd9ab0848c42029b757e401f7473d6a67e965ffb7ab021c9741d3c3a5e3db5",
+    "452d989165b1667aec0aaf1e69596c5be9598ccd29a59b19e7077b2c78d2a1cc",
+    "e650c6d591c4bf2a9bab8ab6df3bc6c9ad1a40c9ff7016adddb781e55b0e6948",
+    "4346b43399b8b2555cf2a86c2bd89988e6cdcefd3695ae00414ee554c9021937",
+    "27d9fe471fcbd255f7b1d54784d82f4458c6a7d4b5a283cccc0a1526078e16b3",
+    "84c378f45d4fa4082d2c2984c6758cdb3d35ec1c85ed4c63eee3cfa09de91483"
+   ],
+   "stations": {
+    "FJDG": {
+     "lat": -7.313,
+     "lon": 72.411,
+     "name": "Diego Garcia Arpt, BT, IO"
+    },
+    "VRMM": {
+     "lat": 4.192,
+     "lon": 73.529,
+     "name": "Velana Intl, NC, MV"
+    },
+    "VRMG": {
+     "lat": -0.693,
+     "lon": 73.156,
+     "name": "Gan Intl, , MV"
+    },
+    "VRMH": {
+     "lat": 6.744,
+     "lon": 73.171,
+     "name": "Hanimaadhoo Intl, , MV"
+    },
+    "VOPB": {
+     "lat": 11.641,
+     "lon": 92.73,
+     "name": "Port Blair/Veer Savarkar Intl, AN, IN"
+    },
+    "FSIA": {
+     "lat": -4.674,
+     "lon": 55.522,
+     "name": "Seychelles Intl, PL, SC"
+    },
+    "FIMP": {
+     "lat": -20.434,
+     "lon": 57.684,
+     "name": "Mauritius Intl, GP, MU"
+    },
+    "FMEE": {
+     "lat": -20.887,
+     "lon": 55.51,
+     "name": "Reunion/St Denis/Garros Arpt, , RE"
+    },
+    "YPCC": {
+     "lat": -12.189,
+     "lon": 96.834,
+     "name": "Cocos Isl Intl, , CC"
+    },
+    "YPXM": {
+     "lat": -10.453,
+     "lon": 105.688,
+     "name": "Christmas Isl Arpt, CX, CX"
+    },
+    "VCBI": {
+     "lat": 7.181,
+     "lon": 79.884,
+     "name": "Katunayake/Bandaranaike Intl, WE, LK"
+    }
+   },
+   "window_utc": [
+    "2026-11-29",
+    "2026-12-06"
+   ],
+   "licence": "US Government public data",
+   "rows": 2348,
+   "nature": "OBSERVED (airport surface observations on islands / coasts; 10 m wind, QNH / SLP)",
+   "independence": "Independent of Open-Meteo / VARUNA (in-situ instruments, not model output)."
+  },
+  "openmeteo_previous_runs": {
+   "file": "docs/reference_data/openmeteo_previous_runs_at_metar_stations.csv",
+   "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast",
+   "dataset": "Open-Meteo Previous Runs API (archived forecasts at fixed lead days; same provider VARUNA uses)",
+   "version": "best_match (default) model blend",
+   "retrieved_utc": "2026-12-06T19:36:09.469261+00:00",
+   "raw_sha256_per_station": [
+    "b1a0949972618d947761a79cdba000b1db9f88ff6f45a57397f7ee0824298b2c",
+    "8d614d4f77f8bdca93ca15a4b42b75419c8419c5bf8641bc20ec907d7829e703",
+    "3d0dac1aa2c45429b923ad32f2ea2ffaa7a7ac8d7569e85447cfeb7c2c88c910",
+    "6435254e7209afab5dafc1eafc5449942009bb2ab1aa9b1209dc0f2aa896dca9",
+    "04faa8c90f734483027e9e108631a7a725afab45b2c5fe4b4262cb37bbe8ba4d",
+    "11e146954afc1aced37c1daae2a4e70dde04c592d128a120839ea65b65d80ab3",
+    "2c5747455147e1e6454c2695fe50a7faa665a02031aa485504ff5151bc5b7bad",
+    "88be2115c1ff7a7c76f227cbce8ac8fb1344d6d2eac04a83c2f81a7ec086a0a5",
+    "918f677db7979cffca490c8ece43e18cc5aa18bddfc5503e9c5a00e0f4ec3104",
+    "9de7f3d56c631f6b1db59868ea3cce102ac14902e11df21559adab56de1ce6dc",
+    "5af61af37374fa046c2dc3e64566e25d41e12fc3cb434f97a6e99fba75a5c36c"
+   ],
+   "variables": [
+    "wind_speed_10m",
+    "wind_direction_10m",
+    "pressure_msl",
+    "wind_speed_10m_previous_day1",
+    "wind_speed_10m_previous_day2",
+    "wind_speed_10m_previous_day3",
+    "wind_speed_10m_previous_day5",
+    "pressure_msl_previous_day1",
+    "pressure_msl_previous_day2",
+    "pressure_msl_previous_day3",
+    "pressure_msl_previous_day5"
+   ],
+   "licence": "CC BY 4.0 (Open-Meteo)",
+   "rows": 2112,
+   "nature": "MODEL FORECASTS issued before the valid time (lead 0 / 1 / 2 / 3 / 5 days)",
+   "independence": "This is the system under test (VARUNA's weather source), compared with the METAR observations."
+  },
+  "imo_cf": {
+   "file": "docs/reference_data/imo_co2_conversion_factors.json",
+   "source_url": "https://www.imo.org/ (IMO resolution MEPC.364(79), Annex: 2022 Guidelines on the method of calculation of the attained EEDI, para 2.2.1, table of Cf values)",
+   "dataset": "IMO CO2 conversion factors Cf",
+   "version": "MEPC.364(79) (same values as MEPC.308(73))",
+   "retrieved_utc": "2026-12-06T19:34:47.079232+00:00",
+   "provenance": "TRANSCRIBED by the validation author from the IMO guideline table (IMO documents need an IMODOCS login; not downloaded). Treat as a manually entered reference.",
+   "licence": "IMO publication (factual constants)"
+  }
+ },
+ "last_checked_utc": "2026-12-07T01:28:04.950879+00:00"
+}

@@ -1,0 +1,8 @@
+suite,covers,exit_code,seconds,summary,passed_count,pass_lines
+tests/test_regressions.py,"missing coastline/depth data, partial cyclone provider failure, provider failure + secret redaction, stale cache, speed change, dynamic rerouting, renamed modules",0,5.3,ALL 14 REGRESSION TESTS PASSED,14,14
+tests/test_data_resilience.py,"HTTP 429/5xx/timeouts, retries, stale cache, forecast horizon, partial data, demo labels",0,3.9,ALL 10 DATA RESILIENCE TESTS PASSED,10,10
+tests/test_integrations.py,"malformed responses, recovery after outage, cyclone cone, cross-check parsers, config",0,2.1,ALL 9 INTEGRATION TESTS PASSED,9,9
+tests/test_rerouting.py,dynamic rerouting decisions with controlled cyclones,0,7.2,ALL 6 REROUTING TESTS PASSED,6,6
+tests/test_api_security.py,"invalid API inputs, unauthorised admin access, CORS, 503 without coastline (2 live servers)",0,4.8,ALL API SECURITY / INTEGRATION TESTS PASSED,,26
+tests/test_voyage_model.py,speed / ETA / fuel model invariants,0,0.5,ALL 8 VOYAGE MODEL TESTS PASSED,8,8
+tests/test_graph_and_api.py,"graph land safety for all 325 port pairs, API contract",0,94.9,ALL GRAPH & API TESTS PASSED,,6

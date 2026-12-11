@@ -1,0 +1,8 @@
+case,ship_type,fuel_type,fuel_t,cf_imo,co2_independent_t,co2_backend_t,co2_rel_diff,attained_independent,attained_backend,cii_rel_diff,capacity,grade_indicative
+synthetic 3000 km / container,container,hfo,300.0,3.114,934.2,934.2,0.0,5.767128,5.767,2.2e-05,100000.0,B
+synthetic 3000 km / bulk,bulk,hfo,300.0,3.114,934.2,934.2,0.0,7.033083,7.033,1.2e-05,82000.0,E
+synthetic 3000 km / tanker,tanker,hfo,300.0,3.114,934.2,934.2,0.0,5.014894,5.015,2.1e-05,115000.0,E
+synthetic 3000 km / vlcc,vlcc,hfo,300.0,3.114,934.2,934.2,0.0,1.922376,1.922,0.000196,300000.0,B
+synthetic 3000 km / general_cargo,general_cargo,hfo,300.0,3.114,934.2,934.2,0.0,48.0594,48.059,8e-06,12000.0,E
+synthetic 3000 km / lng_carrier,lng_carrier,lng,300.0,2.75,825.0,825.0,0.0,5.991765,5.992,3.9e-05,85000.0,A
+synthetic 3000 km / lpg_carrier,lpg_carrier,hfo,300.0,3.114,934.2,934.2,0.0,10.485687,10.486,3e-05,55000.0,E

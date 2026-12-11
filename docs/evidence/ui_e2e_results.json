@@ -1,0 +1,57 @@
+[
+ {
+  "check": "app loads and computes the default voyage",
+  "result": "PASS",
+  "evidence": "Data LIVE"
+ },
+ {
+  "check": "Chennai -> Singapore computed from the backend",
+  "result": "PASS",
+  "evidence": "{\"dist\":2937.9,\"eta\":91.5,\"fuel\":358.5,\"n\":3}"
+ },
+ {
+  "check": "tray shows backend distance / ETA / fuel",
+  "result": "PASS",
+  "evidence": "2,938 km | 92 hrs (3.8 d) | 359 t | 86.6/100 | 7.037 (D)"
+ },
+ {
+  "check": "directions tab filled from the plan legs",
+  "result": "PASS",
+  "evidence": "5 legs; 5 legs \u2022 1,586 NM"
+ },
+ {
+  "check": "provider status table filled from /api/providers",
+  "result": "PASS",
+  "evidence": "Open-Meteo Marine API=LIVE, Open-Meteo Forecast API=LIVE, GDACS tropical cyclones (JTWC/NOAA advisories)=LIVE, JTWC warning feed (RSS)=LIVE, NOAA IBTrACS ACTIVE (provisional best tracks)=LIVE"
+ },
+ {
+  "check": "simulator uses the dashboard plan (same arrival)",
+  "result": "PASS",
+  "evidence": "59 h \u2192 2026-10-15 13:54 UTC"
+ },
+ {
+  "check": "severe cyclone -> monitor reroutes in the UI",
+  "result": "PASS",
+  "evidence": "Severe hazard: current route reaches cyclone risk 100.0/100 (20.06 h in the gale field). 're-plan: fastest' cuts exposure by 50% (max risk 57.2) for +25.2% remaining ETA. \u2022 max cyclone risk 100 \u2192 57.2 \u2022 gale exposure 20.06 \u2192 0 h \u2022 ETA 97 \u2192 113 h \u2022 fuel 371 \u2192 441 t \u2022 decided in 4124 ms"
+ },
+ {
+  "check": "tray ETA / fuel refreshed after the reroute",
+  "result": "PASS",
+  "evidence": "92 hrs (3.8 d) / 359 t -> 113 hrs (4.7 d) / 441 t"
+ },
+ {
+  "check": "directions replaced by the rerouted legs",
+  "result": "PASS",
+  "evidence": "6 legs \u2022 1,358 NM \u2022 already sailed 598 NM on the original plan; new legs from 2026-10-13 05:28 UTC"
+ },
+ {
+  "check": "cyclone drawn as red cyclone symbol with wind radii",
+  "result": "PASS",
+  "evidence": "Controlled Cyclone (severe) \u00b7 110 kt"
+ },
+ {
+  "check": "tile host blocked -> automatic offline coastline basemap",
+  "result": "PASS",
+  "evidence": "Basemap: offline coastline (esri tiles failed to load)."
+ }
+]

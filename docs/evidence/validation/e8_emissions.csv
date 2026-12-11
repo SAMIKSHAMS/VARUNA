@@ -1,0 +1,26 @@
+case,ship_type,fuel_type,fuel_t,cf_imo,co2_independent_t,co2_backend_t,co2_rel_diff,attained_independent,attained_backend,cii_rel_diff,capacity,grade_indicative
+mumbai->singapore / shortest,container,hfo,533.0,3.114,1659.762,1659.9,8.3e-05,6.74052,6.741,7.1e-05,100000.0,C
+mumbai->singapore / weather_aware,container,hfo,576.7,3.114,1795.8438,1795.8,2.4e-05,6.772215,6.772,3.2e-05,100000.0,C
+mumbai->singapore / fuel_optimised,container,hfo,545.6,3.114,1698.9984,1698.9,5.8e-05,6.749491,6.749,7.3e-05,100000.0,C
+chennai->singapore / shortest,container,hfo,340.0,3.114,1058.76,1058.8,3.8e-05,6.674235,6.674,3.5e-05,100000.0,C
+chennai->singapore / weather_aware,container,hfo,346.4,3.114,1078.6896,1078.8,0.000102,6.691677,6.692,4.8e-05,100000.0,C
+chennai->singapore / fuel_optimised,container,hfo,346.1,3.114,1077.7554,1077.9,0.000134,6.691036,6.692,0.000144,100000.0,C
+mumbai->colombo / shortest,container,hfo,204.0,3.114,635.256,635.2,8.8e-05,7.005443,7.005,6.3e-05,100000.0,D
+mumbai->colombo / weather_aware,container,hfo,235.6,3.114,733.6584,733.7,5.7e-05,7.03935,7.04,9.2e-05,100000.0,D
+mumbai->colombo / fuel_optimised,container,hfo,210.5,3.114,655.497,655.4,0.000148,7.016011,7.015,0.000144,100000.0,D
+dubai->mumbai / shortest,container,hfo,247.1,3.114,769.4694,769.4,9e-05,6.709309,6.709,4.6e-05,100000.0,C
+dubai->mumbai / weather_aware,container,hfo,256.2,3.114,797.8068,797.8,9e-06,6.727397,6.727,5.9e-05,100000.0,C
+dubai->mumbai / fuel_optimised,container,hfo,253.0,3.114,787.842,787.8,5.3e-05,6.719861,6.719,0.000128,100000.0,C
+salalah->colombo / shortest,container,hfo,349.9,3.114,1089.5886,1089.5,8.1e-05,6.680078,6.679,0.000161,100000.0,C
+salalah->colombo / weather_aware,container,hfo,349.9,3.114,1089.5886,1089.5,8.1e-05,6.680078,6.679,0.000161,100000.0,C
+salalah->colombo / fuel_optimised,container,hfo,349.9,3.114,1089.5886,1089.5,8.1e-05,6.680078,6.679,0.000161,100000.0,C
+colombo->singapore / shortest,container,hfo,340.7,3.114,1060.9398,1060.9,3.8e-05,6.606572,6.607,6.5e-05,100000.0,C
+colombo->singapore / weather_aware,container,hfo,355.7,3.114,1107.6498,1107.6,4.5e-05,6.625222,6.625,3.3e-05,100000.0,C
+colombo->singapore / fuel_optimised,container,hfo,342.1,3.114,1065.2994,1065.4,9.4e-05,6.608389,6.609,9.2e-05,100000.0,C
+synthetic 3000 km / container,container,hfo,300.0,3.114,934.2,934.2,0.0,5.767128,5.767,2.2e-05,100000.0,B
+synthetic 3000 km / bulk,bulk,hfo,300.0,3.114,934.2,934.2,0.0,7.033083,7.033,1.2e-05,82000.0,E
+synthetic 3000 km / tanker,tanker,hfo,300.0,3.114,934.2,934.2,0.0,5.014894,5.015,2.1e-05,115000.0,E
+synthetic 3000 km / vlcc,vlcc,hfo,300.0,3.114,934.2,934.2,0.0,1.922376,1.922,0.000196,300000.0,B
+synthetic 3000 km / general_cargo,general_cargo,hfo,300.0,3.114,934.2,934.2,0.0,48.0594,48.059,8e-06,12000.0,E
+synthetic 3000 km / lng_carrier,lng_carrier,lng,300.0,2.75,825.0,825.0,0.0,5.991765,5.992,3.9e-05,85000.0,A
+synthetic 3000 km / lpg_carrier,lpg_carrier,hfo,300.0,3.114,934.2,934.2,0.0,10.485687,10.486,3e-05,55000.0,E

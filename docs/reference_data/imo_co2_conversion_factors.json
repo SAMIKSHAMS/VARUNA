@@ -1,0 +1,14 @@
+{
+ "unit": "t CO2 / t fuel",
+ "factors": {
+  "diesel_gas_oil": 3.206,
+  "lfo": 3.151,
+  "hfo": 3.114,
+  "lpg_propane": 3.0,
+  "lpg_butane": 3.03,
+  "ethane": 2.927,
+  "lng": 2.75,
+  "methanol": 1.375,
+  "ethanol": 1.913
+ }
+}

@@ -1,0 +1,5577 @@
+{
+ "schema_version": 2,
+ "generated_at_utc": "2026-12-07T01:25:53.392408+00:00",
+ "command": "python Backend/scripts/validate_scenarios.py",
+ "classification": "Maritime decision-support prototype - not a certified navigation system",
+ "environment": {
+  "python": "3.13.15",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+   "fastapi": "0.142.4",
+   "pydantic": "2.13.5",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "shapely": "2.2.0",
+   "matplotlib": "3.11.2",
+   "requests": "2.34.2",
+   "networkx": "3.7"
+  },
+  "git": "HEAD"
+ },
+ "seed": 20261207,
+ "fixed_departure": "2026-12-01T00:00:00+00:00",
+ "reference_status": {
+  "ibtracs": "frozen copy from 2026-12-06T19:33 UTC",
+  "ne_10m_land": "frozen copy from 2026-12-06T19:34 UTC",
+  "marnet": "frozen copy from 2026-12-06T19:34 UTC",
+  "malaccamax": "frozen copy from 2026-12-06T19:34 UTC",
+  "metar": "frozen copy from 2026-12-06T19:36 UTC",
+  "imo_cf": "frozen copy from 2026-12-06T19:34 UTC"
+ },
+ "provenance": {
+  "note": "Independent reference datasets used by Backend/scripts/validate_scenarios.py",
+  "datasets": {
+   "ibtracs": {
+    "file": "docs/reference_data/ibtracs_v04r01_NI_amphan_tauktae_biparjoy_michaung.csv",
+    "source_url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.NI.list.v04r01.csv",
+    "dataset": "IBTrACS v04r01, North Indian basin list (NI)",
+    "version": "v04r01",
+    "retrieved_utc": "2026-12-06T19:33:57.794695+00:00",
+    "raw_sha256": "34b6a7ead2fb30c2986eff8274aed498958eceb9664dbaf99ed117b0a70bd97b",
+    "raw_bytes": 27919356,
+    "citation": "Knapp, K. R., Kruk, M. C., Levinson, D. H., Diamond, H. J., Neumann, C. J. (2010). The International Best Track Archive for Climate Stewardship (IBTrACS). Bull. Amer. Meteor. Soc., 91, 363-376. doi:10.1175/2009BAMS2755.1",
+    "licence": "NOAA NCEI public data (cite IBTrACS)",
+    "transformation": "rows with (NAME, SEASON) in [('AMPHAN', '2020'), ('BIPARJOY', '2023'), ('MICHAUNG', '2023'), ('TAUKTAE', '2021')]; 32 columns kept; values unchanged",
+    "rows": 262,
+    "nature": "OBSERVED best-track analyses (post-season reanalysed), not forecasts",
+    "independence": "Independent of VARUNA (VARUNA uses GDACS live advisories, never IBTrACS best tracks for routing)."
+   },
+   "ne_10m_land": {
+    "file": "docs/reference_data/ne_10m_land_indian_ocean.geojson",
+    "source_url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson",
+    "dataset": "Natural Earth 1:10m physical land polygons",
+    "version": "5.2.0-pre",
+    "retrieved_utc": "2026-12-06T19:34:06.482822+00:00",
+    "raw_sha256": "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416",
+    "raw_bytes": 10157965,
+    "licence": "Public domain (naturalearthdata.com/about/terms-of-use)",
+    "transformation": "clipped to lon/lat box (20.0, -30.0, 125.0, 35.0); coordinates unchanged",
+    "features": 10,
+    "independence": "Higher-resolution (1:10m, ~5x more detailed) coastline than VARUNA's bundled 1:50m mask. Same producer (Natural Earth), so it is an independent resolution check, not an independent survey."
+   },
+   "marnet": {
+    "file": "docs/reference_data/marnet_searoute.geojson",
+    "source_url": "https://raw.githubusercontent.com/genthalili/searoute-py/main/searoute/data/marnet_searoute.geojson",
+    "dataset": "MARNET maritime network (Eurostat SeaRoute) as packaged by searoute-py",
+    "version": {
+     "sha": "f7fc29535c7538be63294091baa6c4acbaf578de",
+     "date": "2026-11-28T23:25:00Z"
+    },
+    "retrieved_utc": "2026-12-06T19:34:11.548014+00:00",
+    "raw_sha256": "699bfecdee086c69768324ae98b49ba8d028a44e064df91e0a1728646bf20374",
+    "raw_bytes": 747209,
+    "licence": "searoute-py repository licence: Apache-2.0",
+    "origin": "Eurostat SeaRoute / MARNET (https://github.com/eurostat/searoute), derived from shipping-lane data",
+    "transformation": "none (byte copy)",
+    "independence": "Independently produced maritime network. Shortest paths on it are a MODEL reference (network distance), not official published port-to-port distances."
+   },
+   "malaccamax": {
+    "file": "docs/reference_data/malaccamax_wikipedia_summary.json",
+    "source_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Malaccamax",
+    "dataset": "Wikipedia page summary 'Malaccamax'",
+    "version": "revision 1352363188 (2026-05-03T19:40:13Z)",
+    "retrieved_utc": "2026-12-06T19:34:13.092940+00:00",
+    "raw_sha256": "77598ed3d77110044cf981b98077fc4bfca26d3ddf8f3585fb3179a4fddfb59e",
+    "licence": "CC BY-SA 4.0",
+    "independence": "Secondary encyclopaedic source for the Malacca Strait draught limit (tertiary reference; not a chart)."
+   },
+   "metar": {
+    "file": "docs/reference_data/metar_observations_indian_ocean.csv",
+    "source_url": "https://aviationweather.gov/api/data/metar",
+    "dataset": "METAR surface observations (NOAA AviationWeather.gov Data API)",
+    "version": "hours=168 per station, window ending at retrieval",
+    "retrieved_utc": "2026-12-06T19:36:09.469261+00:00",
+    "raw_sha256": "e382168e47663acbe5a6abddad118837f9ba7d3ec309caa3ddec4bd2e7e4d100",
+    "raw_sha256_per_station": [
+     "1f9836179d9322f5328389983cae4bab679de5925752067b470dc63d282f5ff2",
+     "ffe8e3fa379ce206ab27528ab1120690ea767ee82bff601d928589999e14f32e",
+     "e4954a9b09fea0a2c46e5a325a7e6b452d81982cd29e2f16915bd23be6bbe071",
+     "e5ef184c197553ba19b21b0fa004b9e39de2bfa72ca3ac57bfc2c8ea05651531",
+     "0eea6144eb04d83e89fa82b994f21cd6f2afcc298b05853030cbd704aeb6fd81",
+     "d2bd9ab0848c42029b757e401f7473d6a67e965ffb7ab021c9741d3c3a5e3db5",
+     "452d989165b1667aec0aaf1e69596c5be9598ccd29a59b19e7077b2c78d2a1cc",
+     "e650c6d591c4bf2a9bab8ab6df3bc6c9ad1a40c9ff7016adddb781e55b0e6948",
+     "4346b43399b8b2555cf2a86c2bd89988e6cdcefd3695ae00414ee554c9021937",
+     "27d9fe471fcbd255f7b1d54784d82f4458c6a7d4b5a283cccc0a1526078e16b3",
+     "84c378f45d4fa4082d2c2984c6758cdb3d35ec1c85ed4c63eee3cfa09de91483"
+    ],
+    "stations": {
+     "FJDG": {
+      "lat": -7.313,
+      "lon": 72.411,
+      "name": "Diego Garcia Arpt, BT, IO"
+     },
+     "VRMM": {
+      "lat": 4.192,
+      "lon": 73.529,
+      "name": "Velana Intl, NC, MV"
+     },
+     "VRMG": {
+      "lat": -0.693,
+      "lon": 73.156,
+      "name": "Gan Intl, , MV"
+     },
+     "VRMH": {
+      "lat": 6.744,
+      "lon": 73.171,
+      "name": "Hanimaadhoo Intl, , MV"
+     },
+     "VOPB": {
+      "lat": 11.641,
+      "lon": 92.73,
+      "name": "Port Blair/Veer Savarkar Intl, AN, IN"
+     },
+     "FSIA": {
+      "lat": -4.674,
+      "lon": 55.522,
+      "name": "Seychelles Intl, PL, SC"
+     },
+     "FIMP": {
+      "lat": -20.434,
+      "lon": 57.684,
+      "name": "Mauritius Intl, GP, MU"
+     },
+     "FMEE": {
+      "lat": -20.887,
+      "lon": 55.51,
+      "name": "Reunion/St Denis/Garros Arpt, , RE"
+     },
+     "YPCC": {
+      "lat": -12.189,
+      "lon": 96.834,
+      "name": "Cocos Isl Intl, , CC"
+     },
+     "YPXM": {
+      "lat": -10.453,
+      "lon": 105.688,
+      "name": "Christmas Isl Arpt, CX, CX"
+     },
+     "VCBI": {
+      "lat": 7.181,
+      "lon": 79.884,
+      "name": "Katunayake/Bandaranaike Intl, WE, LK"
+     }
+    },
+    "window_utc": [
+     "2026-11-29",
+     "2026-12-06"
+    ],
+    "licence": "US Government public data",
+    "rows": 2348,
+    "nature": "OBSERVED (airport surface observations on islands / coasts; 10 m wind, QNH / SLP)",
+    "independence": "Independent of Open-Meteo / VARUNA (in-situ instruments, not model output)."
+   },
+   "openmeteo_previous_runs": {
+    "file": "docs/reference_data/openmeteo_previous_runs_at_metar_stations.csv",
+    "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast",
+    "dataset": "Open-Meteo Previous Runs API (archived forecasts at fixed lead days; same provider VARUNA uses)",
+    "version": "best_match (default) model blend",
+    "retrieved_utc": "2026-12-06T19:36:09.469261+00:00",
+    "raw_sha256_per_station": [
+     "b1a0949972618d947761a79cdba000b1db9f88ff6f45a57397f7ee0824298b2c",
+     "8d614d4f77f8bdca93ca15a4b42b75419c8419c5bf8641bc20ec907d7829e703",
+     "3d0dac1aa2c45429b923ad32f2ea2ffaa7a7ac8d7569e85447cfeb7c2c88c910",
+     "6435254e7209afab5dafc1eafc5449942009bb2ab1aa9b1209dc0f2aa896dca9",
+     "04faa8c90f734483027e9e108631a7a725afab45b2c5fe4b4262cb37bbe8ba4d",
+     "11e146954afc1aced37c1daae2a4e70dde04c592d128a120839ea65b65d80ab3",
+     "2c5747455147e1e6454c2695fe50a7faa665a02031aa485504ff5151bc5b7bad",
+     "88be2115c1ff7a7c76f227cbce8ac8fb1344d6d2eac04a83c2f81a7ec086a0a5",
+     "918f677db7979cffca490c8ece43e18cc5aa18bddfc5503e9c5a00e0f4ec3104",
+     "9de7f3d56c631f6b1db59868ea3cce102ac14902e11df21559adab56de1ce6dc",
+     "5af61af37374fa046c2dc3e64566e25d41e12fc3cb434f97a6e99fba75a5c36c"
+    ],
+    "variables": [
+     "wind_speed_10m",
+     "wind_direction_10m",
+     "pressure_msl",
+     "wind_speed_10m_previous_day1",
+     "wind_speed_10m_previous_day2",
+     "wind_speed_10m_previous_day3",
+     "wind_speed_10m_previous_day5",
+     "pressure_msl_previous_day1",
+     "pressure_msl_previous_day2",
+     "pressure_msl_previous_day3",
+     "pressure_msl_previous_day5"
+    ],
+    "licence": "CC BY 4.0 (Open-Meteo)",
+    "rows": 2112,
+    "nature": "MODEL FORECASTS issued before the valid time (lead 0 / 1 / 2 / 3 / 5 days)",
+    "independence": "This is the system under test (VARUNA's weather source), compared with the METAR observations."
+   },
+   "imo_cf": {
+    "file": "docs/reference_data/imo_co2_conversion_factors.json",
+    "source_url": "https://www.imo.org/ (IMO resolution MEPC.364(79), Annex: 2022 Guidelines on the method of calculation of the attained EEDI, para 2.2.1, table of Cf values)",
+    "dataset": "IMO CO2 conversion factors Cf",
+    "version": "MEPC.364(79) (same values as MEPC.308(73))",
+    "retrieved_utc": "2026-12-06T19:34:47.079232+00:00",
+    "provenance": "TRANSCRIBED by the validation author from the IMO guideline table (IMO documents need an IMODOCS login; not downloaded). Treat as a manually entered reference.",
+    "licence": "IMO publication (factual constants)"
+   }
+  },
+  "last_checked_utc": "2026-12-07T01:06:37.613916+00:00"
+ },
+ "archived_previous": "docs/archive/validation_20261207T010548",
+ "summary": {
+  "PASS": 8,
+  "FAIL": 4,
+  "NOT VALIDATED": 1,
+  "checks_total": 103,
+  "checks_pass": 89,
+  "checks_fail": 5,
+  "checks_nv": 9
+ },
+ "experiments": [
+  {
+   "id": "E0",
+   "title": "Formula verification and classification",
+   "category": "algorithm",
+   "category_label": "Algorithm correctness",
+   "objective": "List every formula the prototype uses, classify it and verify its implementation numerically.",
+   "hypothesis": "Each implementation reproduces its stated formula; established formulas agree with independent references.",
+   "functions": [
+    "see the formula table"
+   ],
+   "formulas": [
+    "see docs/FORMULA_VALIDATION.md"
+   ],
+   "references": [
+    {
+     "name": "Vincenty (1975) Direct and inverse solutions of geodesics on the ellipsoid, Survey Review 23(176)",
+     "url": "https://doi.org/10.1179/sre.1975.23.176.88",
+     "version": "-",
+     "provenance": "independent WGS84 reference implementation in common.py"
+    }
+   ],
+   "inputs": {
+    "points": "VARUNA port registry (26 ports) and the E1 pairs"
+   },
+   "controlled_variables": [
+    "pure functions, no network"
+   ],
+   "methodology": "Compare each implementation with an independent re-implementation or a published value; formulas that are self-designed scoring models are verified for internal properties only and marked as such.",
+   "acceptance_criteria": [
+    "haversine == independent haversine (rel. diff <= 0.01 %; radius 6371.0 vs 6371.0088 km)",
+    "spherical vs WGS84 distance difference reported (expected <= 0.6 %); bearings within 0.5 deg",
+    "documented anchor values reproduced exactly (wave penalty, 1-2-3 buffer, Rankine anchors, cost arithmetic)",
+    "self-designed models: NOT VALIDATED externally (internal properties only)"
+   ],
+   "acceptance_defined_at_utc": "2026-12-07T01:09:40.804629+00:00",
+   "checks": [
+    {
+     "check": "haversine = independent haversine",
+     "status": "PASS",
+     "expected": "<= 0.01 %",
+     "actual": "max 0.00014 % over 325 port pairs; engine/route_plan copies identical",
+     "detail": ""
+    },
+    {
+     "check": "spherical vs WGS84 (Vincenty) distance",
+     "status": "PASS",
+     "expected": "<= 0.6 %",
+     "actual": "max 0.526 %",
+     "detail": ""
+    },
+    {
+     "check": "initial bearing vs WGS84 azimuth",
+     "status": "PASS",
+     "expected": "<= 0.5 deg",
+     "actual": "max 0.189 deg",
+     "detail": ""
+    },
+    {
+     "check": "wave penalty anchors (4 m head 1.48, following 1.16)",
+     "status": "PASS",
+     "expected": "1.48 / 1.16",
+     "actual": "1.4800 / 1.1600",
+     "detail": ""
+    },
+    {
+     "check": "constant-power speed loss STW = v m^(-1/3)",
+     "status": "PASS",
+     "expected": "16.443 kn",
+     "actual": "16.44 kn",
+     "detail": ""
+    },
+    {
+     "check": "1-2-3 rule buffer (100/200/300 NM at 24/48/72 h)",
+     "status": "PASS",
+     "expected": "185.2 / 370.4 / 555.6 km",
+     "actual": "185.2 / 370.4 / 555.6",
+     "detail": ""
+    },
+    {
+     "check": "Rankine vortex anchors (vmax at RMW, 34 kt at R34)",
+     "status": "PASS",
+     "expected": "100 kt / 34 kt",
+     "actual": "99.9 / 34.0 kt",
+     "detail": ""
+    },
+    {
+     "check": "cyclone risk score non-increasing with distance",
+     "status": "PASS",
+     "expected": "monotonic",
+     "actual": "100.0 -> 0.0",
+     "detail": ""
+    },
+    {
+     "check": "voyage cost arithmetic",
+     "status": "PASS",
+     "expected": "122000",
+     "actual": "122000",
+     "detail": ""
+    },
+    {
+     "check": "self-designed scoring models validated externally",
+     "status": "NOT VALIDATED",
+     "expected": "calibration data",
+     "actual": "5 self-designed models; no calibration data",
+     "detail": ""
+    }
+   ],
+   "metrics": {
+    "formulas": 17,
+    "by_classification": {
+     "established formula": 5,
+     "published constant": 2,
+     "engineering approximation": 5,
+     "self-designed model": 5
+    },
+    "by_status": {
+     "PASS": 14,
+     "FAIL": 0,
+     "NOT VALIDATED": 3
+    }
+   },
+   "evidence": [
+    "docs/evidence/validation/e0_formulas.csv"
+   ],
+   "graphs": [],
+   "limitations": [
+    "Passing a formula check proves the implementation matches the stated formula, not that the formula describes real ships or storms (see E6 / E7 for what could be checked externally)."
+   ],
+   "findings": [],
+   "interpretation": "17 formulas: 5 established formula, 2 published constant, 5 engineering approximation, 5 self-designed model.",
+   "status": "PASS",
+   "runtime_s": 0.0,
+   "formula_table": [
+    {
+     "formula": "Great-circle distance (haversine)",
+     "implementation": "services/route_plan.haversine_km, routing_engine/engine.haversine_km",
+     "expression": "d = 2R asin(sqrt(sin^2(dphi/2) + cos phi1 cos phi2 sin^2(dlambda/2))), R = 6371 km",
+     "classification": "established formula",
+     "source": "Sinnott (1984) Sky & Telescope 68(2):159; spherical Earth",
+     "assumptions": "sphere instead of WGS84 ellipsoid",
+     "validation": "independent re-implementation + WGS84 Vincenty",
+     "status": "PASS",
+     "evidence": "max rel. diff vs independent 0.00014 %; spherical vs WGS84 up to 0.526 %"
+    },
+    {
+     "formula": "Initial great-circle bearing",
+     "implementation": "services/route_plan.bearing_deg",
+     "expression": "theta = atan2(sin dl cos phi2, cos phi1 sin phi2 - sin phi1 cos phi2 cos dl)",
+     "classification": "established formula",
+     "source": "standard spherical trigonometry",
+     "assumptions": "sphere",
+     "validation": "vs Vincenty forward azimuth",
+     "status": "PASS",
+     "evidence": "max 0.189 deg"
+    },
+    {
+     "formula": "Wave added-resistance multiplier",
+     "implementation": "routing_engine/weather_penalty.compute_weather_penalty",
+     "expression": "m = 1 + (0.02 + 0.04 w) Hs^1.5, w = (1 + cos(rel))/2",
+     "classification": "self-designed model",
+     "source": "prototype; inspired by added resistance growing with wave height and being largest in head seas (no calibration source)",
+     "assumptions": "uncalibrated coefficients 0.02 / 0.04, exponent 1.5",
+     "validation": "documented anchor values reproduced",
+     "status": "PASS",
+     "evidence": "head 4 m 1.480, following 4 m 1.160; external calibration NOT VALIDATED"
+    },
+    {
+     "formula": "Involuntary speed loss at constant power",
+     "implementation": "services/voyage_model.segment_performance",
+     "expression": "P ~ m v^3 => STW = v m^(-1/3)",
+     "classification": "engineering approximation",
+     "source": "propeller-law / cube-law assumption (P ~ v^3)",
+     "assumptions": "constant power, no propulsive-efficiency change",
+     "validation": "closed form vs implementation",
+     "status": "PASS",
+     "evidence": "Hs 3 m head: 16.44 kn"
+    },
+    {
+     "formula": "Main-engine fuel vs speed (cube law)",
+     "implementation": "services/voyage_model.me_fuel_tpd",
+     "expression": "ME = ME_ref (v / v_ref)^3",
+     "classification": "engineering approximation",
+     "source": "Admiralty / cube law as used in IMO GHG Study bottom-up models",
+     "assumptions": "valid near service speed",
+     "validation": "log-log slope (E7)",
+     "status": "PASS",
+     "evidence": "slope 3.0"
+    },
+    {
+     "formula": "Fuel vs draft (Admiralty 2/3 law)",
+     "implementation": "services/voyage_model.me_fuel_tpd",
+     "expression": "ME ~ (T / T_design)^(2/3)",
+     "classification": "engineering approximation",
+     "source": "Admiralty coefficient (displacement^(2/3)); displacement ~ draft assumed",
+     "assumptions": "wall-sided hull (overstates the effect at ballast)",
+     "validation": "log-log slope (E7)",
+     "status": "PASS",
+     "evidence": "slope 0.6667"
+    },
+    {
+     "formula": "Voluntary speed reduction",
+     "implementation": "services/voyage_model.segment_performance",
+     "expression": "STW = 0.75 v when Hs >= Hs_lim or wind >= wind_lim",
+     "classification": "self-designed model",
+     "source": "configurable assumption (VARUNA_HEAVY_WEATHER_SPEED_FACTOR)",
+     "assumptions": "single step rule",
+     "validation": "internal (E7 wave sensitivity)",
+     "status": "NOT VALIDATED",
+     "evidence": "no master-behaviour data"
+    },
+    {
+     "formula": "Cyclone avoidance buffer (mariner's 1-2-3 rule)",
+     "implementation": "services/cyclone_service.avoidance_buffer_km",
+     "expression": "R34 + 100 / 200 / 300 NM at 24 / 48 / 72 h lead",
+     "classification": "established formula",
+     "source": "traditional mariner's 1-2-3 rule (NOAA National Hurricane Center marine guidance)",
+     "assumptions": "linear interpolation, 50 NM at 0 h",
+     "validation": "anchor values",
+     "status": "PASS",
+     "evidence": "185.2 km / 370.4 km / 555.6 km"
+    },
+    {
+     "formula": "Cyclone wind field (modified Rankine vortex)",
+     "implementation": "services/cyclone_service.wind_model_kt",
+     "expression": "V = Vmax (r / RMW) inside; V = Vmax (RMW / r)^b outside, b fitted so V(R34) = 34 kt",
+     "classification": "established formula",
+     "source": "Rankine-vortex parametric profile (Depperman 1947 family)",
+     "assumptions": "RMW fixed at 40 km; symmetric storm",
+     "validation": "anchor values",
+     "status": "PASS",
+     "evidence": "V(RMW) 99.9 kt, V(R34) 34.0 kt"
+    },
+    {
+     "formula": "Cyclone risk score (100/88/72 inside R64/R50/R34, 60->15 in buffer)",
+     "implementation": "services/cyclone_service.risk_at",
+     "expression": "piecewise score x intensity factor x probability",
+     "classification": "self-designed model",
+     "source": "VARUNA design choice",
+     "assumptions": "scores are ordinal, not probabilities",
+     "validation": "monotonicity only; external NOT VALIDATED",
+     "status": "PASS",
+     "evidence": "monotonic with distance"
+    },
+    {
+     "formula": "Waypoint safety score",
+     "implementation": "safety_engine/safety_risk.assess_route",
+     "expression": "max(weighted mean, 0.85 x worst of wave/wind/cyclone/depth)",
+     "classification": "self-designed model",
+     "source": "VARUNA design choice (weights in safety_risk.WEIGHTS)",
+     "assumptions": "not a probability of loss",
+     "validation": "range checks in test suites only",
+     "status": "NOT VALIDATED",
+     "evidence": "no incident data to calibrate against"
+    },
+    {
+     "formula": "Recommended-route score J",
+     "implementation": "services/routing_service.select_routes",
+     "expression": "J = w_t (T/Tmin - 1) 100 + w_c (C/Cmin - 1) 100 + w_r (R - Rmin) + w_cy (E - Emin)",
+     "classification": "self-designed model",
+     "source": "policy weights (config SCORE_W_*)",
+     "assumptions": "linear trade-off",
+     "validation": "policy, not a measurable quantity",
+     "status": "NOT VALIDATED",
+     "evidence": "policy choice"
+    },
+    {
+     "formula": "Required depth / UKC",
+     "implementation": "services/bathymetry.required_depth_m",
+     "expression": "T + max(2 m, 0.20 T) [+ >= 3.5 m in Malacca/Singapore]",
+     "classification": "engineering approximation",
+     "source": "20 % of draft: open-sea rule of thumb; 3.5 m: IMO-adopted Straits of Malacca & Singapore UKC",
+     "assumptions": "no squat / tide",
+     "validation": "independent implementation (E4)",
+     "status": "PASS",
+     "evidence": "see E4"
+    },
+    {
+     "formula": "CO2 = fuel x Cf",
+     "implementation": "routing_engine/cii_calculator.co2_tonnes",
+     "expression": "CO2 = sum fuel_j x Cf_j",
+     "classification": "published constant",
+     "source": "IMO MEPC.364(79) Cf table",
+     "assumptions": "tank-to-wake",
+     "validation": "independent recomputation (E8)",
+     "status": "PASS",
+     "evidence": "see E8"
+    },
+    {
+     "formula": "Attained / reference / required CII",
+     "implementation": "routing_engine/cii_calculator",
+     "expression": "CII = CO2 g / (DWT nm); ref = a Cap^-c; req = (1-Z) ref",
+     "classification": "published constant",
+     "source": "IMO MEPC.352/353/354(78), MEPC.338(76)",
+     "assumptions": "single voyage (indicative)",
+     "validation": "independent recomputation (E8)",
+     "status": "PASS",
+     "evidence": "see E8"
+    },
+    {
+     "formula": "Voyage cost",
+     "implementation": "services/route_plan.voyage_cost",
+     "expression": "fuel t x price + hours / 24 x daily hire",
+     "classification": "engineering approximation",
+     "source": "indicative prices (config), not market quotes",
+     "assumptions": "constant prices",
+     "validation": "arithmetic check",
+     "status": "PASS",
+     "evidence": "122000 USD"
+    },
+    {
+     "formula": "A* heuristic",
+     "implementation": "routing_engine/engine.heuristic_factor",
+     "expression": "h = (1 - flow_w 0.4) x great-circle distance",
+     "classification": "established formula",
+     "source": "Hart, Nilsson & Raphael (1968): admissible + consistent heuristic => optimal A*",
+     "assumptions": "static costs",
+     "validation": "exhaustive h vs h* and edge checks (E2)",
+     "status": "PASS",
+     "evidence": "see E2"
+    }
+   ],
+   "validated_scope": [
+    "1-2-3 rule buffer (100/200/300 NM at 24/48/72 h)",
+    "Rankine vortex anchors (vmax at RMW, 34 kt at R34)",
+    "constant-power speed loss STW = v m^(-1/3)",
+    "cyclone risk score non-increasing with distance",
+    "haversine = independent haversine",
+    "initial bearing vs WGS84 azimuth",
+    "spherical vs WGS84 (Vincenty) distance",
+    "voyage cost arithmetic",
+    "wave penalty anchors (4 m head 1.48, following 1.16)"
+   ],
+   "not_validated_scope": [
+    "self-designed scoring models validated externally"
+   ]
+  },
+  {
+   "id": "E1",
+   "title": "Route accuracy against an independent maritime network",
+   "category": "external",
+   "category_label": "Independent external benchmarking",
+   "objective": "Quantify how far VARUNA's shortest feasible route distance departs from an independently built maritime routing network between the same endpoints.",
+   "hypothesis": "VARUNA's shortest-distance ('fastest', no weather) route length is within 10 % (MAPE) of the MARNET network shortest path between identical endpoints.",
+   "functions": [
+    "routing_engine.engine.plan_route_variants(profiles=['fastest'], weather=None, hazard=None)",
+    "routing_engine.engine.snap_to_water",
+    "services.route_plan.build_plan (haversine segment sum)"
+   ],
+   "formulas": [
+    "d = sum over segments of 2R asin(sqrt(sin^2(dphi/2) + cos phi1 cos phi2 sin^2(dlambda/2)))",
+    "abs error = |D_varuna - D_ref|; % error = (D_varuna - D_ref) / D_ref x 100; MAPE = mean |% error|"
+   ],
+   "references": [
+    {
+     "name": "MARNET / Eurostat SeaRoute network (searoute-py packaging)",
+     "url": "https://raw.githubusercontent.com/genthalili/searoute-py/main/searoute/data/marnet_searoute.geojson",
+     "version": {
+      "sha": "f7fc29535c7538be63294091baa6c4acbaf578de",
+      "date": "2026-11-28T23:25:00Z"
+     },
+     "provenance": "docs/reference_data/marnet_searoute.geojson (frozen copy, SHA-256 in PROVENANCE.json)"
+    }
+   ],
+   "inputs": {
+    "pairs": [
+     "mumbai->singapore",
+     "chennai->singapore",
+     "mumbai->colombo",
+     "colombo->singapore",
+     "dubai->mumbai",
+     "salalah->colombo",
+     "cochin->chennai",
+     "vizag->port_blair",
+     "kandla->dubai",
+     "chennai->chittagong",
+     "jnpt->salalah",
+     "tuticorin->colombo",
+     "paradip->singapore",
+     "mormugao->cochin"
+    ],
+    "speed_kn": 18.0,
+    "profile": "fastest (pure distance cost)"
+   },
+   "controlled_variables": [
+    "identical endpoints: VARUNA's water-snapped port points are used as both routes' endpoints",
+    "identical domain: MARNET restricted to lon 30-125 E, lat 40 S-35 N (VARUNA's region)",
+    "no weather, no cyclones, no draft limit (pure geometric shortest feasible route)",
+    "both distances on the same sphere (independent haversine, R = 6371.0088 km)"
+   ],
+   "methodology": "Reference distance = great-circle leg from the VARUNA start point to the nearest MARNET node + Dijkstra shortest path on MARNET (independent implementation) + leg from the nearest MARNET node to the VARUNA end point. VARUNA distance = production plan total. Errors per pair, MAPE overall.",
+   "acceptance_criteria": [
+    "MAPE <= 10 % (planning-grade agreement; VARUNA keeps coastal clearance lanes 8-160 km offshore while MARNET follows traffic lanes, so a few % systematic excess is expected)",
+    "every pair |% error| <= 20 %"
+   ],
+   "acceptance_defined_at_utc": "2026-12-07T01:06:37.614512+00:00",
+   "checks": [
+    {
+     "check": "MAPE <= 10 %",
+     "status": "PASS",
+     "expected": "<= 10 %",
+     "actual": "6.03 % over 14 pairs",
+     "detail": ""
+    },
+    {
+     "check": "every pair |% error| <= 20 %",
+     "status": "PASS",
+     "expected": "<= 20 %",
+     "actual": "max 13.90 %",
+     "detail": ""
+    },
+    {
+     "check": "production distance equals independent haversine sum",
+     "status": "PASS",
+     "expected": "< 0.5 km",
+     "actual": "0.0 km",
+     "detail": ""
+    },
+    {
+     "check": "comparison with OFFICIAL published distance tables (e.g. NGA Pub. 151)",
+     "status": "NOT VALIDATED",
+     "expected": "official table values",
+     "actual": "not retrieved: no machine-readable official table was accessible; MARNET is a model reference",
+     "detail": ""
+    }
+   ],
+   "metrics": {
+    "pairs": 14,
+    "mape_pct": 6.03,
+    "mean_signed_pct": -6.03,
+    "max_abs_pct": 13.9,
+    "mean_abs_error_km": 119.6,
+    "marnet_edges_in_domain": 1958,
+    "max_snap_km": 178.7,
+    "haversine_consistency_max_km": 0.0,
+    "mape_pct_snap_le_50km": 4.95,
+    "pairs_snap_le_50km": 11
+   },
+   "evidence": [
+    "docs/evidence/validation/e1_route_accuracy.csv"
+   ],
+   "graphs": [
+    "docs/evidence/graphs/e1_route_accuracy.png"
+   ],
+   "limitations": [
+    "MARNET is an independent network MODEL; agreement shows consistency with another routing model, not with sailed distances.",
+    "Differences have both signs by construction: VARUNA keeps clearance lanes off the coast (longer); MARNET is a coarse polyline network and its reference adds straight snap legs from the endpoints to the nearest MARNET node (longer).",
+    "Pairs whose endpoint is > 50 km from the MARNET network carry a long straight snap leg; a sensitivity MAPE without them is reported.",
+    "Official port-to-port distance tables (NGA Pub. 151) were not available in machine-readable form: NOT VALIDATED."
+   ],
+   "findings": [],
+   "interpretation": "Mean absolute percentage error 6.0 % (signed mean -6.0 %; 4.95 % on the 11 pairs whose endpoints are within 50 km of MARNET). The pre-registered expectation of a POSITIVE bias was not observed: VARUNA's string-pulled tracks are on average shorter than the coarser MARNET polylines plus snap legs.",
+   "status": "PASS",
+   "runtime_s": 1.2,
+   "validated_scope": [
+    "MAPE <= 10 %",
+    "every pair |% error| <= 20 %",
+    "production distance equals independent haversine sum"
+   ],
+   "not_validated_scope": [
+    "comparison with OFFICIAL published distance tables (e.g. NGA Pub. 151)"
+   ]
+  },
+  {
+   "id": "E2",
+   "title": "Algorithm validation: production A* vs independent Dijkstra",
+   "category": "algorithm",
+   "category_label": "Algorithm correctness",
+   "objective": "Verify that the production A* returns minimum-cost paths and that its heuristic is admissible and consistent.",
+   "hypothesis": "On identical graphs, costs and constraints the production A* path cost equals the independent Dijkstra optimum in every case, with fewer node expansions.",
+   "functions": [
+    "routing_engine.engine._search (production A*)",
+    "routing_engine.engine._edge_cost",
+    "routing_engine.engine.heuristic_factor",
+    "services.bathymetry.edge_blocked"
+   ],
+   "formulas": [
+    "edge cost c(u,v) = d (1 + hazard_w H + piracy_w P + storm_w S) x flow factor",
+    "h(n) = (1 - flow_w (1 - 0.6)) x greatcircle(n, destination)",
+    "admissible: h(n) <= h*(n) (exact cost-to-go); consistent: h(u) <= c(u,v) + h(v)"
+   ],
+   "references": [
+    {
+     "name": "Hart, Nilsson, Raphael (1968) A formal basis for the heuristic determination of minimum cost paths, IEEE Trans. SSC 4(2):100-107",
+     "url": "https://doi.org/10.1109/TSSC.1968.300136",
+     "version": "-",
+     "provenance": "standard algorithm reference (optimality of A* with a consistent heuristic)"
+    },
+    {
+     "name": "Dijkstra (1959) A note on two problems in connexion with graphs, Numer. Math. 1:269-271",
+     "url": "https://doi.org/10.1007/BF01386390",
+     "version": "-",
+     "provenance": "standard algorithm reference"
+    }
+   ],
+   "inputs": {
+    "pairs": 14,
+    "profiles": [
+     "fastest",
+     "fuel_efficient",
+     "recommended",
+     "safest"
+    ],
+    "weather": [
+     "none",
+     "DEMO synthetic node field"
+    ],
+    "vessel": "container",
+    "draft_m": 14.5,
+    "speed_kn": 18.0
+   },
+   "controlled_variables": [
+    "identical inputs captured from the production planner (spy on engine._search, restored afterwards)",
+    "identical edge-cost function and draft constraint",
+    "static costs (no cyclones: time-dependent costs break the optimality guarantee of both algorithms)",
+    "fixed departure, deterministic DEMO weather"
+   ],
+   "methodology": "For every pair x profile x weather case: run production A* and the independent Dijkstra (median of 3 runs for time; tracemalloc peak for memory; heap pops counted the same way). Recompute the A* path cost with the shared cost function. Compute exact cost-to-go h* by reverse Dijkstra and test h <= h* on every reachable node and h(u) <= c(u,v) + h(v) on every edge.",
+   "acceptance_criteria": [
+    "A* cost == Dijkstra cost (relative difference <= 1e-9) in 100 % of cases",
+    "zero admissibility and zero consistency violations (tolerance 1e-9)",
+    "A* expands no more nodes than Dijkstra on average"
+   ],
+   "acceptance_defined_at_utc": "2026-12-07T01:06:38.847607+00:00",
+   "checks": [
+    {
+     "check": "A* cost equals Dijkstra optimum",
+     "status": "PASS",
+     "expected": "100 % of cases",
+     "actual": "112/112 (max rel. diff 3.35e-16)",
+     "detail": ""
+    },
+    {
+     "check": "heuristic admissible (h <= h*)",
+     "status": "PASS",
+     "expected": "0 violations",
+     "actual": "0 violations on 39648 node checks",
+     "detail": ""
+    },
+    {
+     "check": "heuristic consistent (h(u) <= c(u,v) + h(v))",
+     "status": "PASS",
+     "expected": "0 violations",
+     "actual": "0 violations on 343784 edge checks",
+     "detail": ""
+    },
+    {
+     "check": "A* expands fewer nodes than Dijkstra (mean)",
+     "status": "PASS",
+     "expected": "A* <= Dijkstra",
+     "actual": "137 vs 262 heap pops",
+     "detail": ""
+    }
+   ],
+   "metrics": {
+    "cases": 112,
+    "cases_with_both_paths": 112,
+    "equal_cost_cases": 112,
+    "max_relative_difference": 3.3511098304574705e-16,
+    "identical_paths": 112,
+    "mean_astar_expanded": 137.375,
+    "mean_dijkstra_pops": 262.35714285714283,
+    "mean_astar_ms": 9.296799107200318,
+    "mean_dijkstra_ms": 16.578067857316064,
+    "mean_astar_peak_kib": 16.109444754464285,
+    "mean_dijkstra_peak_kib": 27.147600446428573,
+    "admissibility_nodes_checked": 39648,
+    "admissibility_violations": 0,
+    "consistency_edges_checked": 343784,
+    "consistency_violations": 0,
+    "graph_nodes": 354,
+    "graph_undirected_edges": 1533
+   },
+   "evidence": [
+    "docs/evidence/validation/e2_astar_vs_dijkstra.csv"
+   ],
+   "graphs": [
+    "docs/evidence/graphs/e2_astar_vs_dijkstra.png"
+   ],
+   "limitations": [
+    "Optimality is proven for static costs only; with moving cyclones the edge cost depends on arrival time and neither algorithm guarantees optimality (time-dependent shortest path).",
+    "The candidate path is post-processed (string pulling, densification) after the search; this experiment validates the search, not the post-processing."
+   ],
+   "findings": [],
+   "interpretation": "Production A* reached the Dijkstra optimum in 112/112 cases with 137 vs 262 mean expansions.",
+   "status": "PASS",
+   "runtime_s": 28.7,
+   "validated_scope": [
+    "A* cost equals Dijkstra optimum",
+    "A* expands fewer nodes than Dijkstra (mean)",
+    "heuristic admissible (h <= h*)",
+    "heuristic consistent (h(u) <= c(u,v) + h(v))"
+   ],
+   "not_validated_scope": []
+  },
+  {
+   "id": "E3",
+   "title": "Geographical validation against an independent higher-resolution coastline",
+   "category": "external",
+   "category_label": "Independent external benchmarking",
+   "objective": "Check every route segment for land crossings and measure coastline clearance and dataset coverage.",
+   "hypothesis": "No VARUNA route (all four labels, 14 pairs) touches land in the Natural Earth 1:10m coastline outside the port approach zones.",
+   "functions": [
+    "routing_engine.land_mask.validate_route_land_safety (1:50m, production)",
+    "routing_engine.engine.plan_route_variants",
+    "services.bathymetry.depth_m (coverage)"
+   ],
+   "formulas": [
+    "sample every 2 km along each segment; clearance = distance to the nearest 1:10m coastline segment (local equirectangular projection at the sample latitude)"
+   ],
+   "references": [
+    {
+     "name": "Natural Earth 1:10m land",
+     "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson",
+     "version": "5.2.0-pre",
+     "provenance": "docs/reference_data/ne_10m_land_indian_ocean.geojson (clipped, frozen)"
+    }
+   ],
+   "inputs": {
+    "pairs": 14,
+    "labels": [
+     "fastest",
+     "fuel_efficient",
+     "recommended",
+     "safest"
+    ],
+    "port_zone_km": 40.0,
+    "sample_step_km": 2.0
+   },
+   "controlled_variables": [
+    "DEMO synthetic node weather (deterministic)",
+    "no cyclones",
+    "container, draft 14.5 m, 18 kn"
+   ],
+   "methodology": "Generate the four candidate tracks per pair with the production planner; re-check them with the production 1:50m mask; then test 2-km samples and every segment against the independent 1:10m land polygons; report samples on land, clearance statistics outside port approach zones and GEBCO coverage.",
+   "acceptance_criteria": [
+    "0 land crossings with the production 1:50m mask",
+    "0 samples on 1:10m land outside the 40-km port approach zones",
+    "hydrographic (ENC / charted) verification is reported NOT VALIDATED unless a chart source is available"
+   ],
+   "acceptance_defined_at_utc": "2026-12-07T01:07:07.523278+00:00",
+   "checks": [
+    {
+     "check": "0 crossings with the production 1:50m mask",
+     "status": "PASS",
+     "expected": "0",
+     "actual": "0",
+     "detail": ""
+    },
+    {
+     "check": "0 samples on independent 1:10m land outside port zones",
+     "status": "FAIL",
+     "expected": "0",
+     "actual": "2 samples (3.98 km)",
+     "detail": ""
+    },
+    {
+     "check": "verification against official hydrographic charts (ENC)",
+     "status": "NOT VALIDATED",
+     "expected": "ENC / charted data",
+     "actual": "no ENC or charted data accessible; GEBCO is a grid, not a chart",
+     "detail": ""
+    }
+   ],
+   "metrics": {
+    "routes_checked": 42,
+    "labels_checked": 56,
+    "crossings_50m": 0,
+    "samples_on_10m_land_outside_port_zones": 2,
+    "km_on_10m_land_outside_port_zones": 3.98,
+    "segments_crossing_10m_land_open_water": 0,
+    "samples_on_10m_land_inside_port_zones": 40,
+    "min_clearance_km": 0.01,
+    "p5_clearance_km": 20.7,
+    "median_clearance_km": 123.0,
+    "mean_gebco_coverage": 1.0
+   },
+   "evidence": [
+    "docs/evidence/validation/e3_geography.csv"
+   ],
+   "graphs": [
+    "docs/evidence/graphs/e3_geography.png"
+   ],
+   "limitations": [
+    "Natural Earth 1:10m and 1:50m share a producer; agreement is a resolution check, not an independent hydrographic survey.",
+    "Port approach zones (40 km) are excluded because both datasets end at generalised coastlines where ports sit; the samples on land there are reported separately.",
+    "Clearance is computed in a local equirectangular projection (error < 1 % below 35 deg latitude)."
+   ],
+   "findings": [
+    "paradip->singapore (fastest): 2 samples (3.98 km) on Natural Earth 1:10m land outside port zones at 1.338N 103.420E; 1.329N 103.435E - land present at 1:10m but not in the 1:50m mask used for routing."
+   ],
+   "interpretation": "42 distinct tracks; 2 open-water samples on 1:10m land; median clearance 123.0 km, minimum 0.01 km.",
+   "status": "FAIL",
+   "runtime_s": 5.6,
+   "validated_scope": [
+    "0 crossings with the production 1:50m mask"
+   ],
+   "not_validated_scope": [
+    "verification against official hydrographic charts (ENC)"
+   ]
+  },
+  {
+   "id": "E4",
+   "title": "Depth validation: draft, under-keel clearance and unknown depth",
+   "category": "internal",
+   "category_label": "Internal model consistency",
+   "objective": "Verify the draft / UKC rules, shallow-water rejection on real gridded depths, and that unknown or missing depth is never reported as safe; compare the implied Malacca draught limit with a published value.",
+   "hypothesis": "Required depth follows the documented rule; real shallow open water is rejected; missing data yields UNVERIFIED; drafts above the published Malaccamax draught are not reported as verified-safe in the strait.",
+   "functions": [
+    "services.bathymetry.required_depth_m",
+    "services.bathymetry.classify",
+    "services.bathymetry.route_draft_check",
+    "services.bathymetry.edge_blocked",
+    "routing_engine.engine.plan_route_variants(draft_m=...)"
+   ],
+   "formulas": [
+    "required depth = T + max(UKC_min, f x T) (open sea; UKC_min = 2 m, f = 0.20)",
+    "inside the Straits of Malacca & Singapore: T + max(2 m, 0.20 T, 3.5 m)",
+    "conflict only if the deepest cell of the 3x3 neighbourhood < required over >= 20 km"
+   ],
+   "references": [
+    {
+     "name": "GEBCO Compilation Group (2020) GEBCO 2020 Grid (bundled subset)",
+     "url": "https://doi.org/10.5285/a29c5465-b138-234d-e053-6c86abc040b9",
+     "version": "2020",
+     "provenance": "Backend/data/bathymetry/gebco2020_indian_ocean.npz (production data, not independent)"
+    },
+    {
+     "name": "Malaccamax (draught 20.5 m; strait 25 m deep)",
+     "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Malaccamax",
+     "version": "revision 1352363188 (2026-05-03T19:40:13Z)",
+     "provenance": "docs/reference_data/malaccamax_wikipedia_summary.json (tertiary source)"
+    }
+   ],
+   "inputs": {
+    "drafts_m": [
+     4,
+     6,
+     8,
+     10,
+     12,
+     14.5,
+     16,
+     18,
+     20.5,
+     22,
+     24
+    ],
+    "shallow_search": "lat 5-23 N, lon 66-95 E, 0.1 deg",
+    "malacca_case": "VLCC Dubai -> Singapore, drafts 20.5 m and 21.5 m"
+   },
+   "controlled_variables": [
+    "real GEBCO grid (no synthetic depths) except the explicit missing-data fixture",
+    "port approach zones excluded where noted",
+    "fixtures restored after use"
+   ],
+   "methodology": "(a) independent re-implementation of the UKC rule; (b) deterministic scan of GEBCO for a 30 km open-water segment < 12 m deep, checked with drafts that must fail / pass; (c) graph edges removed vs draft must be monotonic; (d) narrow-water route and a missing-dataset fixture must give UNVERIFIED; (e) samples inside the Malacca box classified 'ok' for a draft above the published Malaccamax draught.",
+   "acceptance_criteria": [
+    "UKC rule matches the independent implementation for every draft (|diff| < 1e-6 m)",
+    "shallow real segment: CONFLICT for draft 14.5 m and PASS_OPEN_WATER for a draft whose required depth fits",
+    "edges blocked by draft are non-decreasing in draft",
+    "missing / unverifiable depth is never PASS ('ok')",
+    "no Malacca-box sample is 'ok' for a draft > 20.5 m (published Malaccamax draught)"
+   ],
+   "acceptance_defined_at_utc": "2026-12-07T01:07:13.106815+00:00",
+   "checks": [
+    {
+     "check": "UKC rule = independent implementation",
+     "status": "PASS",
+     "expected": "< 1e-6 m (2-dp rounding allowed: 0.005)",
+     "actual": "max |diff| 0.0000 m over 22 cases",
+     "detail": ""
+    },
+    {
+     "check": "real shallow segment rejected for draft 14.5 m",
+     "status": "PASS",
+     "expected": "CONFLICT",
+     "actual": "CONFLICT (21.10N 88.70E, GEBCO 4-11 m)",
+     "detail": ""
+    },
+    {
+     "check": "same segment accepted for a shallow draft",
+     "status": "PASS",
+     "expected": "PASS_OPEN_WATER",
+     "actual": "PASS_OPEN_WATER at draft 1.5 m",
+     "detail": ""
+    },
+    {
+     "check": "edges blocked non-decreasing with draft",
+     "status": "PASS",
+     "expected": "monotonic",
+     "actual": "{4: 0, 6: 2, 8: 2, 10: 2, 12: 7, 14.5: 7, 16: 9, 18: 9, 20.5: 10, 22: 12, 24: 21}",
+     "detail": ""
+    },
+    {
+     "check": "unverifiable (narrow water) route is not a pass",
+     "status": "PASS",
+     "expected": "UNVERIFIED",
+     "actual": "UNVERIFIED",
+     "detail": ""
+    },
+    {
+     "check": "missing bathymetry -> UNVERIFIED, never 'ok'",
+     "status": "PASS",
+     "expected": "unverified / UNVERIFIED",
+     "actual": "unverified / UNVERIFIED",
+     "detail": ""
+    },
+    {
+     "check": "draft above published Malaccamax (20.5 m) not verified-safe in Malacca",
+     "status": "FAIL",
+     "expected": "0 km 'ok' for 21.5 m",
+     "actual": "1120 km 'ok'; min gridded depth there 26.0 m; implied max draft 21.7 m",
+     "detail": ""
+    },
+    {
+     "check": "GEBCO depths vs charted depths (ENC)",
+     "status": "NOT VALIDATED",
+     "expected": "charted soundings",
+     "actual": "no chart data accessible",
+     "detail": ""
+    }
+   ],
+   "metrics": {
+    "edges_blocked_by_draft": {
+     "4": 0,
+     "6": 2,
+     "8": 2,
+     "10": 2,
+     "12": 7,
+     "14.5": 7,
+     "16": 9,
+     "18": 9,
+     "20.5": 10,
+     "22": 12,
+     "24": 21
+    },
+    "shallow_segment": {
+     "test": "shallow_segment",
+     "from": "21.10N 88.70E",
+     "to": "21.37N 88.70E",
+     "grid_depth_min_m": 4.0,
+     "grid_depth_max_m": 11.0,
+     "draft_14.5_status": "CONFLICT",
+     "shallow_draft_m": 1.5,
+     "shallow_draft_status": "PASS_OPEN_WATER"
+    },
+    "malacca": [
+     {
+      "test": "malacca_draught",
+      "draft_m": 20.5,
+      "route_draft_status": "CONFLICT",
+      "malacca_km_classified_ok": 1120,
+      "min_ok_grid_depth_m": 26.0,
+      "implied_max_draft_m": 21.7,
+      "route_conflicts_at": "25.39N 55.09E (gridded depth 24 m < required 24.6 m); 25.57N 55.19E (gridded depth 21 m < required 24.6 m)"
+     },
+     {
+      "test": "malacca_draught",
+      "draft_m": 21.5,
+      "route_draft_status": "CONFLICT",
+      "malacca_km_classified_ok": 1120,
+      "min_ok_grid_depth_m": 26.0,
+      "implied_max_draft_m": 21.7,
+      "route_conflicts_at": "25.39N 55.09E (gridded depth 24 m < required 25.8 m); 25.57N 55.19E (gridded depth 21 m < required 25.8 m)"
+     }
+    ]
+   },
+   "evidence": [
+    "docs/evidence/validation/e4_depth.csv"
+   ],
+   "graphs": [
+    "docs/evidence/graphs/e4_depth.png"
+   ],
+   "limitations": [
+    "All positive results are internal: the only depth data are GEBCO grids; charted depths (ENC) were not available.",
+    "Tides, squat and heel are not modelled; UKC fractions are engineering rules.",
+    "Malaccamax is a tertiary (encyclopaedic) reference; it is used as an order-of-magnitude bound."
+   ],
+   "findings": [
+    "PRODUCTION LIMITATION: for a 21.5 m draught VARUNA classifies 1120 km of the Malacca transit as depth-'ok' (shallowest 'ok' GEBCO cell 26.0 m), i.e. it would allow drafts up to ~21.7 m, whereas the published Malaccamax draught is 20.5 m (strait ~25 m). The 2-arc-minute / 30-arc-second GEBCO grid does not resolve the charted shoals; a hard draught limit for the Straits is missing. (The whole route was still flagged CONFLICT because of other stretches: 25.39N 55.09E (gridded depth 24 m < required 25.8 m); 25.57N 55.19E (gridded depth 21 m < required 25.8 m).) Reported, not fixed."
+   ],
+   "interpretation": "Rule logic and unknown-depth handling behave as specified; see findings for the Malacca draught limit.",
+   "status": "FAIL",
+   "runtime_s": 0.8,
+   "validated_scope": [
+    "UKC rule = independent implementation",
+    "edges blocked non-decreasing with draft",
+    "missing bathymetry -> UNVERIFIED, never 'ok'",
+    "real shallow segment rejected for draft 14.5 m",
+    "same segment accepted for a shallow draft",
+    "unverifiable (narrow water) route is not a pass"
+   ],
+   "not_validated_scope": [
+    "GEBCO depths vs charted depths (ENC)"
+   ]
+  },
+  {
+   "id": "E5",
+   "title": "Historical cyclone replay against IBTrACS best tracks",
+   "category": "external",
+   "category_label": "Independent external benchmarking",
+   "objective": "Replay four North Indian Ocean cyclones and compare a cyclone-unaware route with VARUNA's cyclone-aware routes, scoring both against the OBSERVED storm tracks.",
+   "hypothesis": "Planning with only the information available at departure, VARUNA's cyclone-aware recommended route reduces observed gale-force exposure relative to the cyclone-unaware baseline, at <= 35 % extra distance.",
+   "functions": [
+    "routing_engine.engine.plan_route_variants(hazard={'cyclones': [forecast]})",
+    "services.cyclone_service.make_track / position_at / risk_at",
+    "services.route_plan.build_plan"
+   ],
+   "formulas": [
+    "forecast at T0: persistence of the 12-h motion from fixes with t <= T0 (no future data)",
+    "gale exposure = hours with distance(vessel(t), observed centre(t)) <= observed R34(t) (max quadrant)",
+    "risk-hours = sum risk_at(observed track, lead 0) x dt / 100"
+   ],
+   "references": [
+    {
+     "name": "IBTrACS v04r01 (NOAA NCEI)",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.NI.list.v04r01.csv",
+     "version": "v04r01",
+     "provenance": "docs/reference_data/ibtracs_v04r01_NI_amphan_tauktae_biparjoy_michaung.csv (frozen extract; raw SHA-256 in PROVENANCE.json); citation Knapp et al. (2010) BAMS 91:363-376"
+    }
+   ],
+   "inputs": {
+    "scenarios": [
+     "AMPHAN 2020: port_blair -> vizag",
+     "TAUKTAE 2021: cochin -> salalah",
+     "BIPARJOY 2023: mumbai -> salalah",
+     "MICHAUNG 2023: colombo -> vizag"
+    ],
+    "vessel": "container",
+    "speed_kn": 18.0,
+    "draft_m": 12.0,
+    "radii": "USA (JTWC) R34/R50/R64, max of 4 quadrants, nm -> km"
+   },
+   "controlled_variables": [
+    "same vessel, speed, draft and calm-water timing for baseline and optimised routes",
+    "planning information restricted to fixes at or before T0 (asserted)",
+    "decision time T0 chosen by a fixed rule: the synoptic fix (USA wind >= 34 kt, R34 known, origin outside R34 + 100 km) that maximises the BASELINE's observed gale exposure (worst-case encounter)"
+   ],
+   "methodology": "Baseline = VARUNA 'recommended' route without cyclone information. Optimised = 'recommended' and 'safest' routes planned with the persistence forecast at T0. Both are timed at the ordered speed from T0 (no historical weather) and scored against the observed best track every 15 min.",
+   "acceptance_criteria": [
+    "encounter = baseline gale exposure > 0 h or closest approach < 300 km; otherwise NOT VALIDATED",
+    "PASS per storm: optimised recommended gale hours < baseline gale hours (or, if both 0, larger closest approach) AND extra distance <= 35%",
+    "the scenario-selection rule uses observed tracks only to create an encounter; routing never does"
+   ],
+   "acceptance_defined_at_utc": "2026-12-07T01:07:13.874877+00:00",
+   "checks": [
+    {
+     "check": "AMPHAN 2020 (port_blair -> vizag)",
+     "status": "FAIL",
+     "expected": "optimised gale h < baseline gale h, extra <= 35%",
+     "actual": "gale h 20.0 -> 0.0; closest 51 -> 492 km; extra +37.6 % distance, +14.6 h",
+     "detail": ""
+    },
+    {
+     "check": "TAUKTAE 2021 (cochin -> salalah)",
+     "status": "PASS",
+     "expected": "optimised gale h < baseline gale h, extra <= 35%",
+     "actual": "gale h 6.2 -> 0.0; closest 136 -> 384 km; extra +9.3 % distance, +7.0 h",
+     "detail": ""
+    },
+    {
+     "check": "BIPARJOY 2023 (mumbai -> salalah)",
+     "status": "PASS",
+     "expected": "optimised gale h < baseline gale h, extra <= 35%",
+     "actual": "gale h 16.5 -> 0.0; closest 67 -> 450 km; extra +20.4 % distance, +12.5 h",
+     "detail": ""
+    },
+    {
+     "check": "MICHAUNG 2023 (colombo -> vizag)",
+     "status": "FAIL",
+     "expected": "optimised gale h < baseline gale h, extra <= 35%",
+     "actual": "gale h 0.0 -> 0.0; closest 252 -> 251 km; extra -0.6 % distance, -0.4 h",
+     "detail": ""
+    },
+    {
+     "check": "no future observation used for planning",
+     "status": "PASS",
+     "expected": "forecast fixes <= T0",
+     "actual": "asserted in persistence_forecast for every scenario",
+     "detail": ""
+    }
+   ],
+   "metrics": {
+    "storms_replayed": 4,
+    "baseline_gale_h_total": 42.75,
+    "recommended_gale_h_total": 0.0,
+    "mean_extra_distance_pct": 16.67,
+    "mean_extra_eta_h": 8.45
+   },
+   "evidence": [
+    "docs/evidence/validation/e5_cyclone_replay.csv"
+   ],
+   "graphs": [
+    "docs/evidence/graphs/e5_cyclone_replay.png"
+   ],
+   "limitations": [
+    "Persistence forecast instead of the official JTWC / IMD forecast that was available at T0 (not archived in machine-readable form here); real advisories would usually be better.",
+    "Best tracks are post-season reanalyses; the real-time positions at T0 differed slightly.",
+    "Calm-water timing (no archived weather for these dates); radii = maximum quadrant (conservative).",
+    "T0 is chosen with knowledge of the observed track to guarantee an encounter (scenario design, not prediction); results are four case studies, not a statistical sample."
+   ],
+   "findings": [],
+   "interpretation": "Observed gale-force hours, baseline vs recommended (sum of 4 storms): 42.8 h -> 0.0 h; mean extra distance 16.67 %.",
+   "status": "FAIL",
+   "runtime_s": 4.7,
+   "validated_scope": [
+    "BIPARJOY 2023 (mumbai -> salalah)",
+    "TAUKTAE 2021 (cochin -> salalah)",
+    "no future observation used for planning"
+   ],
+   "not_validated_scope": []
+  },
+  {
+   "id": "E6",
+   "title": "Weather validation: archived forecasts vs observations",
+   "category": "real_world",
+   "category_label": "Real-world validation (observations)",
+   "objective": "Measure the error of the weather data VARUNA consumes (Open-Meteo forecasts) against independent, time- and location-matched surface observations.",
+   "hypothesis": "Day-0 10 m wind speed MAE <= 5 kt with |bias| <= 3 kt, and day-0 MSL pressure MAE <= 2 hPa, at Indian Ocean island / coastal stations; errors grow with lead time.",
+   "functions": [
+    "services.weather_service (consumes the same Open-Meteo forecast API; 'best_match' model blend)"
+   ],
+   "formulas": [
+    "error e = forecast - observation; MAE = mean|e|; RMSE = sqrt(mean e^2); bias = mean e",
+    "wind direction error = ((f - o + 180) mod 360) - 180 (only when observed speed >= 5 kt)",
+    "coverage = matched station-hours / station-hours with an observed value"
+   ],
+   "references": [
+    {
+     "name": "METAR via NOAA AviationWeather.gov Data API",
+     "url": "https://aviationweather.gov/api/data/metar",
+     "version": "hours=168 per station, window ending at retrieval",
+     "provenance": "docs/reference_data/metar_observations_indian_ocean.csv (frozen)"
+    },
+    {
+     "name": "Open-Meteo Previous Runs API (archived forecasts by lead day)",
+     "url": "https://previous-runs-api.open-meteo.com/v1/forecast",
+     "version": "best_match",
+     "provenance": "docs/reference_data/openmeteo_previous_runs_at_metar_stations.csv (frozen)"
+    }
+   ],
+   "inputs": {
+    "stations": [
+     "FIMP",
+     "FJDG",
+     "FMEE",
+     "FSIA",
+     "VCBI",
+     "VOPB",
+     "VRMG",
+     "VRMH",
+     "VRMM",
+     "YPCC",
+     "YPXM"
+    ],
+    "window_utc": [
+     "2026-11-29",
+     "2026-12-06"
+    ],
+    "leads_days": [
+     0,
+     1,
+     2,
+     3,
+     5
+    ],
+    "match_tolerance_min": 30
+   },
+   "controlled_variables": [
+    "forecasts were issued BEFORE the valid time (lead >= 0 days)",
+    "each observation matched to the nearest forecast hour (|dt| <= 30 min), one observation per station-hour (closest to the hour)",
+    "pressure: METAR SLP when reported, else QNH (altimeter setting)"
+   ],
+   "methodology": "Pair every METAR with the forecast for the same hour at the station coordinates; compute MAE / RMSE / bias per variable and lead; report coverage. Waves and currents have no independent observations here.",
+   "acceptance_criteria": [
+    "day-0 wind speed: MAE <= 5 kt and |bias| <= 3 kt (typical global-NWP 10 m wind errors are ~2-3 m/s; island airports add representativeness error)",
+    "day-0 MSL pressure: MAE <= 2 hPa",
+    "waves / currents: NOT VALIDATED without independent observations"
+   ],
+   "acceptance_defined_at_utc": "2026-12-07T01:07:18.533055+00:00",
+   "checks": [
+    {
+     "check": "day-0 wind speed MAE <= 5 kt and |bias| <= 3 kt",
+     "status": "PASS",
+     "expected": "MAE <= 5, |bias| <= 3",
+     "actual": "MAE 2.68 kt, RMSE 3.37 kt, bias +0.34 kt, n=1715",
+     "detail": ""
+    },
+    {
+     "check": "day-0 MSL pressure MAE <= 2 hPa",
+     "status": "PASS",
+     "expected": "MAE <= 2",
+     "actual": "MAE 0.69 hPa, bias +0.38 hPa, n=1715",
+     "detail": ""
+    },
+    {
+     "check": "wind error does not decrease with lead (day 0 -> day 5 RMSE)",
+     "status": "PASS",
+     "expected": "RMSE(d5) >= RMSE(d0)",
+     "actual": "d0: 3.37 / d1: 3.66 / d2: 3.80 / d3: 3.96 / d5: 4.38",
+     "detail": ""
+    },
+    {
+     "check": "significant wave height vs observations",
+     "status": "NOT VALIDATED",
+     "expected": "buoy / altimeter Hs",
+     "actual": "no reachable independent wave observations (NDBC realtime Indian Ocean buoys offline; ERDDAP hosts unreachable)",
+     "detail": ""
+    },
+    {
+     "check": "ocean currents vs observations",
+     "status": "NOT VALIDATED",
+     "expected": "drifter / ADCP currents",
+     "actual": "no independent observations retrieved",
+     "detail": ""
+    }
+   ],
+   "metrics": {
+    "pressure_hpa_d0": {
+     "n": 1715,
+     "mae": 0.691,
+     "rmse": 0.828,
+     "bias": 0.382,
+     "coverage_of_observations": 1.0
+    },
+    "pressure_hpa_d1": {
+     "n": 1715,
+     "mae": 0.834,
+     "rmse": 0.996,
+     "bias": 0.454,
+     "coverage_of_observations": 1.0
+    },
+    "pressure_hpa_d2": {
+     "n": 1715,
+     "mae": 0.721,
+     "rmse": 0.906,
+     "bias": 0.242,
+     "coverage_of_observations": 1.0
+    },
+    "pressure_hpa_d3": {
+     "n": 1715,
+     "mae": 0.686,
+     "rmse": 0.88,
+     "bias": 0.203,
+     "coverage_of_observations": 1.0
+    },
+    "pressure_hpa_d5": {
+     "n": 1715,
+     "mae": 0.656,
+     "rmse": 0.879,
+     "bias": -0.236,
+     "coverage_of_observations": 1.0
+    },
+    "wind_dir_deg_d0": {
+     "n": 1310,
+     "mae": 21.431,
+     "rmse": 34.435,
+     "bias": -2.932,
+     "coverage_of_observations": 0.764
+    },
+    "wind_speed_kt_d0": {
+     "n": 1715,
+     "mae": 2.677,
+     "rmse": 3.373,
+     "bias": 0.336,
+     "coverage_of_observations": 1.0
+    },
+    "wind_speed_kt_d1": {
+     "n": 1715,
+     "mae": 2.897,
+     "rmse": 3.659,
+     "bias": 0.162,
+     "coverage_of_observations": 1.0
+    },
+    "wind_speed_kt_d2": {
+     "n": 1715,
+     "mae": 2.994,
+     "rmse": 3.799,
+     "bias": 0.149,
+     "coverage_of_observations": 1.0
+    },
+    "wind_speed_kt_d3": {
+     "n": 1715,
+     "mae": 3.119,
+     "rmse": 3.955,
+     "bias": -0.016,
+     "coverage_of_observations": 1.0
+    },
+    "wind_speed_kt_d5": {
+     "n": 1715,
+     "mae": 3.437,
+     "rmse": 4.381,
+     "bias": 0.22,
+     "coverage_of_observations": 1.0
+    },
+    "stations_matched": 11
+   },
+   "evidence": [
+    "docs/evidence/validation/e6_weather_pairs.csv",
+    "docs/evidence/validation/e6_weather_scores.csv"
+   ],
+   "graphs": [
+    "docs/evidence/graphs/e6_weather.png"
+   ],
+   "limitations": [
+    "Seven-day window and 11 island / coastal stations: a small sample from one season.",
+    "Airport anemometers on islands are affected by land and siting; model cells are 0.1-0.25 deg; part of the error is representativeness, not forecast error.",
+    "Archived forecasts come from Open-Meteo's best_match blend, which VARUNA also uses; the archive may not reproduce byte-for-byte what VARUNA received at run time.",
+    "Waves and currents - the variables that drive VARUNA's speed-loss model - are NOT VALIDATED."
+   ],
+   "findings": [],
+   "interpretation": "Day-0 wind MAE 2.68 kt (bias +0.34) over 1715 matched hours",
+   "status": "PASS",
+   "runtime_s": 0.6,
+   "validated_scope": [
+    "day-0 MSL pressure MAE <= 2 hPa",
+    "day-0 wind speed MAE <= 5 kt and |bias| <= 3 kt",
+    "wind error does not decrease with lead (day 0 -> day 5 RMSE)"
+   ],
+   "not_validated_scope": [
+    "ocean currents vs observations",
+    "significant wave height vs observations"
+   ]
+  },
+  {
+   "id": "E7",
+   "title": "Fuel validation: route comparison and sensitivity",
+   "category": "simulation",
+   "category_label": "Simulation-based validation",
+   "objective": "Compare shortest-distance, weather-aware and fuel-optimised routes under identical conditions and verify the sensitivity of the fuel model to speed, draft, waves and currents.",
+   "hypothesis": "Under identical (synthetic) conditions the fuel-optimised route never burns more than the shortest route (+1 % tolerance); the fuel model follows its stated laws (ME power ~ v^3, ~ T^(2/3)) and responds monotonically to waves and currents.",
+   "functions": [
+    "routing_engine.engine.plan_route_variants",
+    "services.routing_service.analyze_route",
+    "services.voyage_model.segment_performance",
+    "services.voyage_model.me_fuel_tpd"
+   ],
+   "formulas": [
+    "ME fuel/day = ME_ref (v/v_ref)^3 (T/T_design)^(2/3) [x m when slowed voluntarily]",
+    "STW = v (1 + (0.02 + 0.04 w) Hs^1.5)^(-1/3); SOG = STW + current along track",
+    "voyage fuel = sum (hours_i / 24) (ME_i + AUX)"
+   ],
+   "references": [
+    {
+     "name": "Admiralty-coefficient / cube-law approximation as used in the Third IMO GHG Study 2014 (P = P_ref (T/T_ref)^0.66 (V/V_ref)^3)",
+     "url": "https://www.imo.org/en/OurWork/Environment/Pages/Greenhouse-Gas-Studies-2014.aspx",
+     "version": "2014",
+     "provenance": "formula family reference (engineering approximation); not a data benchmark"
+    }
+   ],
+   "inputs": {
+    "pairs": [
+     "mumbai->singapore",
+     "chennai->singapore",
+     "mumbai->colombo",
+     "dubai->mumbai",
+     "salalah->colombo",
+     "colombo->singapore"
+    ],
+    "vessel": "container",
+    "speed_kn": 18.0,
+    "draft_m": 14.5,
+    "environment": "DEMO deterministic synthetic weather field (identical for every route)",
+    "departure": "2026-12-01T00:00Z (fixed)"
+   },
+   "controlled_variables": [
+    "same vessel, speed, draft, departure and environment for all three route types",
+    "no cyclones",
+    "sensitivity: one factor varied at a time around 18 kn / 14.5 m / calm water"
+   ],
+   "methodology": "Shortest = 'fastest' profile without weather (pure distance cost); weather-aware = 'recommended' with node weather; fuel-optimised = 'fuel_efficient' with node weather. All three analysed by the production voyage model in the same synthetic environment. Sensitivity: log-log slopes and monotonicity.",
+   "acceptance_criteria": [
+    "fuel-optimised fuel <= shortest fuel x 1.01 in every pair",
+    "ME fuel vs speed log-log slope = 3.00 +- 0.01; ME fuel vs draft slope = 0.667 +- 0.01",
+    "fuel per nm increases with head-sea Hs, decreases with favourable current; head seas >= following seas",
+    "comparison with measured vessel performance data: NOT VALIDATED unless such data are available"
+   ],
+   "acceptance_defined_at_utc": "2026-12-07T01:07:19.115271+00:00",
+   "checks": [
+    {
+     "check": "fuel-optimised <= shortest + 1 % (every pair)",
+     "status": "FAIL",
+     "expected": "no violation",
+     "actual": "mean +1.69 %, range +0.00 .. +3.19 %; violations: mumbai->singapore (+2.4 %), chennai->singapore (+1.8 %), mumbai->colombo (+3.2 %), dubai->mumbai (+2.4 %)",
+     "detail": ""
+    },
+    {
+     "check": "ME fuel ~ v^3 (log-log slope)",
+     "status": "PASS",
+     "expected": "3.00 +- 0.01",
+     "actual": "3.0000",
+     "detail": ""
+    },
+    {
+     "check": "ME fuel ~ T^(2/3) (log-log slope)",
+     "status": "PASS",
+     "expected": "0.667 +- 0.01",
+     "actual": "0.6667",
+     "detail": ""
+    },
+    {
+     "check": "fuel/nm rises with head-sea Hs (below the vessel limit)",
+     "status": "PASS",
+     "expected": "monotonic",
+     "actual": "0.2176 -> 0.2530 t/nm (Hs 0 -> 4.5 m)",
+     "detail": ""
+    },
+    {
+     "check": "head seas cost at least as much as following seas",
+     "status": "PASS",
+     "expected": "head >= following",
+     "actual": "at 4 m: head 0.2480 vs following 0.2286 t/nm",
+     "detail": ""
+    },
+    {
+     "check": "fuel/nm falls with favourable current",
+     "status": "PASS",
+     "expected": "monotonic decreasing",
+     "actual": "0.2448 (-2 kn) -> 0.1958 (+2 kn) t/nm",
+     "detail": ""
+    },
+    {
+     "check": "fuel model vs measured vessel performance (noon reports / sea trials)",
+     "status": "NOT VALIDATED",
+     "expected": "measured consumption",
+     "actual": "no published speed-consumption data for these representative vessels were available",
+     "detail": ""
+    }
+   ],
+   "metrics": {
+    "speed_slope_me": 3.0,
+    "speed_slope_fuel_per_nm": 1.7816,
+    "draft_slope_me": 0.6667,
+    "fuel_opt_vs_shortest_pct": [
+     2.36,
+     1.79,
+     3.19,
+     2.39,
+     0.0,
+     0.41
+    ],
+    "mean_fuel_opt_vs_shortest_pct": 1.69
+   },
+   "evidence": [
+    "docs/evidence/validation/e7_fuel_routes.csv",
+    "docs/evidence/validation/e7_fuel_sensitivity.csv"
+   ],
+   "graphs": [
+    "docs/evidence/graphs/e7_fuel.png"
+   ],
+   "limitations": [
+    "All fuel numbers are MODEL ESTIMATES in a synthetic environment; no real-world savings are claimed.",
+    "The cube law and the wave added-resistance model are uncalibrated engineering approximations.",
+    "The voluntary speed reduction step makes fuel/nm non-monotonic at the vessel's Hs limit (by design)."
+   ],
+   "findings": [
+    "The 'fuel_efficient' search profile is a weighted heuristic (distance x weather / current / wave terms evaluated at node ETAs), not a fuel minimiser: in mumbai->singapore (+2.4 %), chennai->singapore (+1.8 %), mumbai->colombo (+3.2 %), dubai->mumbai (+2.4 %) its route burns more than the shortest route when evaluated by the voyage model."
+   ],
+   "interpretation": "Estimated fuel of the fuel-optimised route vs the shortest route: mean +1.69 % (estimated, synthetic environment).",
+   "status": "FAIL",
+   "runtime_s": 2.4,
+   "validated_scope": [
+    "ME fuel ~ T^(2/3) (log-log slope)",
+    "ME fuel ~ v^3 (log-log slope)",
+    "fuel/nm falls with favourable current",
+    "fuel/nm rises with head-sea Hs (below the vessel limit)",
+    "head seas cost at least as much as following seas"
+   ],
+   "not_validated_scope": [
+    "fuel model vs measured vessel performance (noon reports / sea trials)"
+   ]
+  },
+  {
+   "id": "E8",
+   "title": "Emissions validation: CO2 and indicative CII cross-check",
+   "category": "external",
+   "category_label": "Independent external benchmarking",
+   "objective": "Independently recompute CO2 and the indicative voyage CII from IMO factors and compare with the backend.",
+   "hypothesis": "Backend CO2 = fuel x Cf(IMO) and attained CII = CO2 / (capacity x distance) to rounding precision; the CII reference line equals MEPC.353(78).",
+   "functions": [
+    "routing_engine.cii_calculator.compute_voyage_cii_estimate",
+    "routing_engine.cii_calculator.reference_cii",
+    "routing_engine.imo_cii_constants.CARBON_FACTORS"
+   ],
+   "formulas": [
+    "CO2 [t] = fuel [t] x Cf",
+    "attained CII = CO2 [g] / (capacity [DWT] x distance [nm])",
+    "CII_ref = a x capacity^-c; required = (1 - Z/100) CII_ref"
+   ],
+   "references": [
+    {
+     "name": "IMO MEPC.364(79) Cf table (transcribed)",
+     "url": "https://www.imo.org/ (IMO resolution MEPC.364(79), Annex: 2022 Guidelines on the method of calculation of the attained EEDI, para 2.2.1, table of Cf values)",
+     "version": "MEPC.364(79)",
+     "provenance": "docs/reference_data/imo_co2_conversion_factors.json (manually transcribed)"
+    },
+    {
+     "name": "IMO MEPC.353(78) / MEPC.354(78) / MEPC.338(76) (a, c, d-vectors, Z 2023-2026), transcribed",
+     "url": "https://www.imo.org/",
+     "version": "2022",
+     "provenance": "values typed into exp_fuel.py (transcribed)"
+    }
+   ],
+   "inputs": {
+    "route_evaluations": "the 18 E7 route evaluations + 7 vessel classes on one 3,000 km voyage"
+   },
+   "controlled_variables": [
+    "identical fuel and distance passed to the backend and to the independent calculation"
+   ],
+   "methodology": "Compare every backend Cf with the IMO table; recompute CO2 and attained CII independently; compare the reference and required CII lines; run the existing IMO worked-example test (tests/test_cii_proper.py).",
+   "acceptance_criteria": [
+    "every backend Cf equals the IMO value",
+    "CO2 relative difference <= 0.1 %; attained CII relative difference <= 0.5 % (backend rounds to 3 decimals)",
+    "reference CII equals a x DWT^-c within 0.1 %",
+    "existing IMO worked-example test passes",
+    "official ANNUAL CII rating: NOT VALIDATED (needs IMO DCS annual data)"
+   ],
+   "acceptance_defined_at_utc": "2026-12-07T01:07:21.546091+00:00",
+   "checks": [
+    {
+     "check": "backend Cf equals IMO table",
+     "status": "PASS",
+     "expected": "all equal",
+     "actual": "9/9 equal",
+     "detail": ""
+    },
+    {
+     "check": "CO2 = fuel x Cf (independent)",
+     "status": "PASS",
+     "expected": "<= 0.1 %",
+     "actual": "max 0.0148 % over 25 cases",
+     "detail": ""
+    },
+    {
+     "check": "attained CII = CO2 / (capacity x nm) (independent)",
+     "status": "PASS",
+     "expected": "<= 0.5 %",
+     "actual": "max 0.0196 %",
+     "detail": ""
+    },
+    {
+     "check": "reference / required CII lines = MEPC.353(78) & Z(2026) = 11 %",
+     "status": "PASS",
+     "expected": "<= 0.1 %",
+     "actual": "max 0.0000 %",
+     "detail": ""
+    },
+    {
+     "check": "existing IMO worked-example test (tests/test_cii_proper.py)",
+     "status": "PASS",
+     "expected": "exit 0",
+     "actual": "ALL 9 CII TESTS PASSED",
+     "detail": ""
+    },
+    {
+     "check": "official annual CII rating",
+     "status": "NOT VALIDATED",
+     "expected": "IMO DCS annual data",
+     "actual": "VARUNA computes an indicative single-voyage figure only (no port / idle time, no G5 correction factors)",
+     "detail": ""
+    }
+   ],
+   "metrics": {
+    "cases": 25,
+    "max_co2_rel_diff": 0.00014797931950867816,
+    "max_cii_rel_diff": 0.00019559128911302053,
+    "max_reference_line_rel_diff": 0.0
+   },
+   "evidence": [
+    "docs/evidence/validation/e8_emissions.csv",
+    "docs/evidence/validation/e8_cii_reference_lines.csv"
+   ],
+   "graphs": [
+    "docs/evidence/graphs/e8_emissions.png"
+   ],
+   "limitations": [
+    "Cf and CII constants are transcribed by the validation author, not downloaded from IMO.",
+    "Tank-to-wake CO2 only (no methane slip, no well-to-wake).",
+    "The voyage figure is indicative; the regulatory CII is an annual DCS-based rating."
+   ],
+   "findings": [],
+   "interpretation": "Emission arithmetic and constants agree with the IMO factors to rounding precision.",
+   "status": "PASS",
+   "runtime_s": 0.2,
+   "validated_scope": [
+    "CO2 = fuel x Cf (independent)",
+    "attained CII = CO2 / (capacity x nm) (independent)",
+    "backend Cf equals IMO table",
+    "existing IMO worked-example test (tests/test_cii_proper.py)",
+    "reference / required CII lines = MEPC.353(78) & Z(2026) = 11 %"
+   ],
+   "not_validated_scope": [
+    "official annual CII rating"
+   ]
+  },
+  {
+   "id": "E9",
+   "title": "Reliability: failure handling, invalid input, rerouting",
+   "category": "internal",
+   "category_label": "Internal model consistency",
+   "objective": "Confirm graceful degradation under provider failures, partial cyclone data, missing datasets, stale caches, invalid inputs, speed changes and dynamic rerouting.",
+   "hypothesis": "Every existing reliability suite passes on the current code.",
+   "functions": [
+    "services.net / weather_service / cyclone_service / voyage_monitor / routes.* (through the suites)"
+   ],
+   "formulas": [
+    "n/a (behavioural tests with mocks, fixtures and real server processes)"
+   ],
+   "references": [
+    {
+     "name": "VARUNA test suites (Backend/tests)",
+     "url": "Backend/tests/",
+     "version": "repository state at run time",
+     "provenance": "re-used unchanged; executed as subprocesses"
+    }
+   ],
+   "inputs": {
+    "suites": [
+     "tests/test_regressions.py",
+     "tests/test_data_resilience.py",
+     "tests/test_integrations.py",
+     "tests/test_rerouting.py",
+     "tests/test_api_security.py",
+     "tests/test_voyage_model.py",
+     "tests/test_graph_and_api.py"
+    ]
+   },
+   "controlled_variables": [
+    "each suite runs in a fresh process; mocks never reach production caches"
+   ],
+   "methodology": "Run each suite as `python <suite>` from Backend/, record exit code, duration and the final summary line.",
+   "acceptance_criteria": [
+    "every suite exits with code 0"
+   ],
+   "acceptance_defined_at_utc": "2026-12-07T01:07:21.788806+00:00",
+   "checks": [
+    {
+     "check": "tests/test_regressions.py",
+     "status": "PASS",
+     "expected": "exit 0",
+     "actual": "ALL 14 REGRESSION TESTS PASSED (5.3 s)",
+     "detail": ""
+    },
+    {
+     "check": "tests/test_data_resilience.py",
+     "status": "PASS",
+     "expected": "exit 0",
+     "actual": "ALL 10 DATA RESILIENCE TESTS PASSED (3.9 s)",
+     "detail": ""
+    },
+    {
+     "check": "tests/test_integrations.py",
+     "status": "PASS",
+     "expected": "exit 0",
+     "actual": "ALL 9 INTEGRATION TESTS PASSED (2.1 s)",
+     "detail": ""
+    },
+    {
+     "check": "tests/test_rerouting.py",
+     "status": "PASS",
+     "expected": "exit 0",
+     "actual": "ALL 6 REROUTING TESTS PASSED (7.2 s)",
+     "detail": ""
+    },
+    {
+     "check": "tests/test_api_security.py",
+     "status": "PASS",
+     "expected": "exit 0",
+     "actual": "ALL API SECURITY / INTEGRATION TESTS PASSED (4.8 s)",
+     "detail": ""
+    },
+    {
+     "check": "tests/test_voyage_model.py",
+     "status": "PASS",
+     "expected": "exit 0",
+     "actual": "ALL 8 VOYAGE MODEL TESTS PASSED (0.5 s)",
+     "detail": ""
+    },
+    {
+     "check": "tests/test_graph_and_api.py",
+     "status": "PASS",
+     "expected": "exit 0",
+     "actual": "ALL GRAPH & API TESTS PASSED (94.9 s)",
+     "detail": ""
+    }
+   ],
+   "metrics": {
+    "suites": 7,
+    "suites_passed": 7,
+    "assertion_lines_passed": 79
+   },
+   "evidence": [
+    "docs/evidence/validation/e9_reliability.csv"
+   ],
+   "graphs": [],
+   "limitations": [
+    "Failure modes are simulated with mocks / fixtures; no chaos testing against real provider outages.",
+    "test_graph_and_api and test_api_security use real data / real server processes."
+   ],
+   "findings": [],
+   "interpretation": "7/7 suites passed.",
+   "status": "PASS",
+   "runtime_s": 118.6,
+   "validated_scope": [
+    "tests/test_api_security.py",
+    "tests/test_data_resilience.py",
+    "tests/test_graph_and_api.py",
+    "tests/test_integrations.py",
+    "tests/test_regressions.py",
+    "tests/test_rerouting.py",
+    "tests/test_voyage_model.py"
+   ],
+   "not_validated_scope": []
+  },
+  {
+   "id": "E10",
+   "title": "E10 (crashed)",
+   "category": "internal",
+   "category_label": "Internal model consistency",
+   "objective": "-",
+   "hypothesis": "-",
+   "functions": [],
+   "formulas": [],
+   "references": [],
+   "inputs": {},
+   "controlled_variables": [],
+   "methodology": "-",
+   "acceptance_criteria": [
+    "experiment completes"
+   ],
+   "acceptance_defined_at_utc": "2026-12-07T01:09:40.804094+00:00",
+   "checks": [
+    {
+     "check": "experiment executed",
+     "status": "NOT VALIDATED",
+     "expected": "completes",
+     "actual": "script error: TypeError: Axes.boxplot() got an unexpected keyword argument 'labels'. Did you mean 'label'?",
+     "detail": ""
+    }
+   ],
+   "metrics": {},
+   "evidence": [],
+   "graphs": [],
+   "limitations": [],
+   "findings": [],
+   "interpretation": "",
+   "status": "NOT VALIDATED",
+   "runtime_s": 20.4,
+   "error": "TypeError: Axes.boxplot() got an unexpected keyword argument 'labels'. Did you mean 'label'?",
+   "validated_scope": [],
+   "not_validated_scope": [
+    "experiment executed"
+   ]
+  },
+  {
+   "id": "E11",
+   "title": "Live scenario matrix: directional consistency with live data",
+   "category": "internal",
+   "category_label": "Internal model consistency",
+   "objective": "Check that live-data results respond to speed, draft, ship type and departure time in the directions the model defines, that invalid inputs are rejected and that no label crosses land.",
+   "hypothesis": "All directional checks hold on four reference voyages with live Open-Meteo / GDACS data.",
+   "functions": [
+    "services.routing_service.calculate_route (end to end, live providers)"
+   ],
+   "formulas": [
+    "directional assertions, e.g. ETA(12 kn) > ETA(18 kn) > ETA(24 kn) on the same track"
+   ],
+   "references": [
+    {
+     "name": "live Open-Meteo + GDACS at run time",
+     "url": "see docs/API_AUDIT.md section 7",
+     "version": "2026-12-07T01:06:37.555829+00:00",
+     "provenance": "live, not frozen"
+    }
+   ],
+   "inputs": {
+    "routes": [
+     "Chennai->Singapore",
+     "Mumbai->Singapore",
+     "Mumbai->Colombo",
+     "Singapore->Colombo"
+    ],
+    "cases_per_route": 16
+   },
+   "controlled_variables": [
+    "same route set and cases as the 2026-10-11 run (historical results archived)"
+   ],
+   "methodology": "The original scenario matrix of this script, unchanged.",
+   "acceptance_criteria": [
+    "every directional check PASS",
+    "zero land crossings",
+    "invalid speed / draft rejected"
+   ],
+   "acceptance_defined_at_utc": "2026-12-07T01:25:53.361592+00:00",
+   "checks": [
+    {
+     "check": "Chennai -> Singapore: zero land crossings (all labels, all runs)",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "PASS",
+     "detail": ""
+    },
+    {
+     "check": "Chennai -> Singapore: speed 12->18->24 kn lowers ETA",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(138.8 / 91.4 / 68.3 h)",
+     "detail": ""
+    },
+    {
+     "check": "Chennai -> Singapore: speed 12->18->24 kn raises voyage fuel",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(177.3 / 358.1 / 618.4 t)",
+     "detail": ""
+    },
+    {
+     "check": "Chennai -> Singapore: draft 10 -> 14.5 m raises fuel (same track)",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(282.9 / 358.1 t)",
+     "detail": ""
+    },
+    {
+     "check": "Chennai -> Singapore: ship type changes fuel and CO2",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "PASS",
+     "detail": ""
+    },
+    {
+     "check": "Chennai -> Singapore: CII uses each type's own reference line",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "PASS",
+     "detail": ""
+    },
+    {
+     "check": "Chennai -> Singapore: departure shift changes forecast-at-ETA conditions",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(weather fuel effect now/+3d/+7d: 12.9 / 13.8 / 9.6 t; beyond-horizon points: 0 / 0 / 18)",
+     "detail": ""
+    },
+    {
+     "check": "Chennai -> Singapore: >= 2 distinct candidate tracks",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(3)",
+     "detail": ""
+    },
+    {
+     "check": "Chennai -> Singapore: impossible speed / draft rejected (HTTP 422)",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "PASS",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Singapore: zero land crossings (all labels, all runs)",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "PASS",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Singapore: speed change re-planned the track (ETA still ordered)",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "PASS",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Singapore: draft 10 -> 14.5 m raises fuel (same track)",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(432.7 / 548.3 t)",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Singapore: ship type changes fuel and CO2",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "PASS",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Singapore: CII uses each type's own reference line",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "PASS",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Singapore: departure shift changes forecast-at-ETA conditions",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(weather fuel effect now/+3d/+7d: 12.5 / 16.9 / 4.4 t; beyond-horizon points: 0 / 0 / 32)",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Singapore: >= 2 distinct candidate tracks",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(4)",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Singapore: impossible speed / draft rejected (HTTP 422)",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "PASS",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Colombo: zero land crossings (all labels, all runs)",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "PASS",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Colombo: speed 12->18->24 kn lowers ETA",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(76.7 / 50.7 / 37.9 h)",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Colombo: speed 12->18->24 kn raises voyage fuel",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(98.1 / 198.5 / 343.3 t)",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Colombo: draft 10 -> 14.5 m raises fuel (same track)",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(156.8 / 198.5 t)",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Colombo: ship type changes fuel and CO2",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "PASS",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Colombo: CII uses each type's own reference line",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "PASS",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Colombo: departure shift changes forecast-at-ETA conditions",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(weather fuel effect now/+3d/+7d: 1.2 / 0.6 / 4.4 t; beyond-horizon points: 0 / 0 / 1)",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Colombo: >= 2 distinct candidate tracks",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(4)",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Colombo: impossible speed / draft rejected (HTTP 422)",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "PASS",
+     "detail": ""
+    },
+    {
+     "check": "Singapore -> Colombo: zero land crossings (all labels, all runs)",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "PASS",
+     "detail": ""
+    },
+    {
+     "check": "Singapore -> Colombo: speed 12->18->24 kn lowers ETA",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(132.5 / 88.4 / 66.3 h)",
+     "detail": ""
+    },
+    {
+     "check": "Singapore -> Colombo: speed 12->18->24 kn raises voyage fuel",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(169.3 / 346.3 / 600.8 t)",
+     "detail": ""
+    },
+    {
+     "check": "Singapore -> Colombo: draft 10 -> 14.5 m raises fuel (same track)",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(273.6 / 346.3 t)",
+     "detail": ""
+    },
+    {
+     "check": "Singapore -> Colombo: ship type changes fuel and CO2",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "PASS",
+     "detail": ""
+    },
+    {
+     "check": "Singapore -> Colombo: CII uses each type's own reference line",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "PASS",
+     "detail": ""
+    },
+    {
+     "check": "Singapore -> Colombo: departure shift changes forecast-at-ETA conditions",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(weather fuel effect now/+3d/+7d: -2.9 / 0.6 / -2.1 t; beyond-horizon points: 0 / 0 / 8)",
+     "detail": ""
+    },
+    {
+     "check": "Singapore -> Colombo: >= 2 distinct candidate tracks",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(4)",
+     "detail": ""
+    },
+    {
+     "check": "Singapore -> Colombo: impossible speed / draft rejected (HTTP 422)",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "PASS",
+     "detail": ""
+    }
+   ],
+   "metrics": {
+    "runs": 60,
+    "rejected_runs": 8,
+    "weather_mode_end": "LIVE",
+    "errors": 0
+   },
+   "evidence": [
+    "docs/evidence/validation/e11_live_matrix.csv"
+   ],
+   "graphs": [],
+   "limitations": [
+    "Live data: results depend on the forecast and cyclone situation at run time (not bit-reproducible).",
+    "Directional checks validate internal consistency, not accuracy."
+   ],
+   "findings": [],
+   "interpretation": "35/35 directional checks passed.",
+   "status": "PASS",
+   "runtime_s": 886.1,
+   "validated_scope": [
+    "Chennai -> Singapore: >= 2 distinct candidate tracks",
+    "Chennai -> Singapore: CII uses each type's own reference line",
+    "Chennai -> Singapore: departure shift changes forecast-at-ETA conditions",
+    "Chennai -> Singapore: draft 10 -> 14.5 m raises fuel (same track)",
+    "Chennai -> Singapore: impossible speed / draft rejected (HTTP 422)",
+    "Chennai -> Singapore: ship type changes fuel and CO2",
+    "Chennai -> Singapore: speed 12->18->24 kn lowers ETA",
+    "Chennai -> Singapore: speed 12->18->24 kn raises voyage fuel",
+    "Chennai -> Singapore: zero land crossings (all labels, all runs)",
+    "Mumbai -> Colombo: >= 2 distinct candidate tracks",
+    "Mumbai -> Colombo: CII uses each type's own reference line",
+    "Mumbai -> Colombo: departure shift changes forecast-at-ETA conditions",
+    "Mumbai -> Colombo: draft 10 -> 14.5 m raises fuel (same track)",
+    "Mumbai -> Colombo: impossible speed / draft rejected (HTTP 422)",
+    "Mumbai -> Colombo: ship type changes fuel and CO2",
+    "Mumbai -> Colombo: speed 12->18->24 kn lowers ETA",
+    "Mumbai -> Colombo: speed 12->18->24 kn raises voyage fuel",
+    "Mumbai -> Colombo: zero land crossings (all labels, all runs)",
+    "Mumbai -> Singapore: >= 2 distinct candidate tracks",
+    "Mumbai -> Singapore: CII uses each type's own reference line",
+    "Mumbai -> Singapore: departure shift changes forecast-at-ETA conditions",
+    "Mumbai -> Singapore: draft 10 -> 14.5 m raises fuel (same track)",
+    "Mumbai -> Singapore: impossible speed / draft rejected (HTTP 422)",
+    "Mumbai -> Singapore: ship type changes fuel and CO2",
+    "Mumbai -> Singapore: speed change re-planned the track (ETA still ordered)",
+    "Mumbai -> Singapore: zero land crossings (all labels, all runs)",
+    "Singapore -> Colombo: >= 2 distinct candidate tracks",
+    "Singapore -> Colombo: CII uses each type's own reference line",
+    "Singapore -> Colombo: departure shift changes forecast-at-ETA conditions",
+    "Singapore -> Colombo: draft 10 -> 14.5 m raises fuel (same track)",
+    "Singapore -> Colombo: impossible speed / draft rejected (HTTP 422)",
+    "Singapore -> Colombo: ship type changes fuel and CO2",
+    "Singapore -> Colombo: speed 12->18->24 kn lowers ETA",
+    "Singapore -> Colombo: speed 12->18->24 kn raises voyage fuel",
+    "Singapore -> Colombo: zero land crossings (all labels, all runs)"
+   ],
+   "not_validated_scope": []
+  },
+  {
+   "id": "E12",
+   "title": "Controlled-cyclone baseline: static route vs VARUNA",
+   "category": "simulation",
+   "category_label": "Simulation-based validation",
+   "objective": "Compare a static shortest route with VARUNA's cyclone-aware route under controlled synthetic cyclones.",
+   "hypothesis": "With a severe controlled cyclone VARUNA keeps max risk below the severe threshold while the static route does not; without a cyclone VARUNA adds no detour > 5 %.",
+   "functions": [
+    "services.routing_service.calculate_route",
+    "services.voyage_monitor.monitor_voyage",
+    "services.cyclone_service.add_controlled"
+   ],
+   "formulas": [
+    "max cyclone risk vs REROUTE_SEVERE_RISK (60)",
+    "distance ratio <= 1.05 without a cyclone"
+   ],
+   "references": [
+    {
+     "name": "controlled (synthetic) cyclones",
+     "url": "-",
+     "version": "presets none / mild / severe",
+     "provenance": "synthetic scenario, labelled 'controlled'"
+    }
+   ],
+   "inputs": {
+    "routes": [
+     "Chennai->Singapore",
+     "Mumbai->Singapore",
+     "Mumbai->Colombo",
+     "Singapore->Colombo"
+    ],
+    "scenarios": [
+     "none",
+     "mild",
+     "severe"
+    ]
+   },
+   "controlled_variables": [
+    "same scenario for both routes",
+    "live weather"
+   ],
+   "methodology": "The original baseline experiment, unchanged.",
+   "acceptance_criteria": [
+    "severe: VARUNA max risk < 60 <= static max risk",
+    "none: VARUNA distance <= 1.05 x static"
+   ],
+   "acceptance_defined_at_utc": "2026-12-07T01:25:53.361618+00:00",
+   "checks": [
+    {
+     "check": "Chennai -> Singapore: no cyclone - no unnecessary detour (<= 5% longer than static)",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(2937.9 vs 2937.9 km)",
+     "detail": ""
+    },
+    {
+     "check": "Chennai -> Singapore: severe cyclone - Varuna max risk below severe threshold, static at/above it",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(static 100.0, varuna 22.6)",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Singapore: no cyclone - no unnecessary detour (<= 5% longer than static)",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(4560.3 vs 4560.3 km)",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Singapore: severe cyclone - Varuna max risk below severe threshold, static at/above it",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(static 100.0, varuna 0.0)",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Colombo: no cyclone - no unnecessary detour (<= 5% longer than static)",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(1679.4 vs 1679.4 km)",
+     "detail": ""
+    },
+    {
+     "check": "Mumbai -> Colombo: severe cyclone - Varuna max risk below severe threshold, static at/above it",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(static 100.0, varuna 22.3)",
+     "detail": ""
+    },
+    {
+     "check": "Singapore -> Colombo: no cyclone - no unnecessary detour (<= 5% longer than static)",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(2972.5 vs 2972.5 km)",
+     "detail": ""
+    },
+    {
+     "check": "Singapore -> Colombo: severe cyclone - Varuna max risk below severe threshold, static at/above it",
+     "status": "PASS",
+     "expected": "assertion holds",
+     "actual": "(static 100.0, varuna 15.9)",
+     "detail": ""
+    }
+   ],
+   "metrics": {
+    "scenarios": 12
+   },
+   "evidence": [
+    "docs/evidence/validation/e12_controlled_baseline.csv"
+   ],
+   "graphs": [],
+   "limitations": [
+    "Live data: results depend on the forecast and cyclone situation at run time (not bit-reproducible).",
+    "Directional checks validate internal consistency, not accuracy."
+   ],
+   "findings": [],
+   "interpretation": "8/8 baseline checks passed.",
+   "status": "PASS",
+   "runtime_s": 86.5,
+   "validated_scope": [
+    "Chennai -> Singapore: no cyclone - no unnecessary detour (<= 5% longer than static)",
+    "Chennai -> Singapore: severe cyclone - Varuna max risk below severe threshold, static at/above it",
+    "Mumbai -> Colombo: no cyclone - no unnecessary detour (<= 5% longer than static)",
+    "Mumbai -> Colombo: severe cyclone - Varuna max risk below severe threshold, static at/above it",
+    "Mumbai -> Singapore: no cyclone - no unnecessary detour (<= 5% longer than static)",
+    "Mumbai -> Singapore: severe cyclone - Varuna max risk below severe threshold, static at/above it",
+    "Singapore -> Colombo: no cyclone - no unnecessary detour (<= 5% longer than static)",
+    "Singapore -> Colombo: severe cyclone - Varuna max risk below severe threshold, static at/above it"
+   ],
+   "not_validated_scope": []
+  }
+ ],
+ "findings": [
+  {
+   "experiment": "E3",
+   "text": "paradip->singapore (fastest): 2 samples (3.98 km) on Natural Earth 1:10m land outside port zones at 1.338N 103.420E; 1.329N 103.435E - land present at 1:10m but not in the 1:50m mask used for routing."
+  },
+  {
+   "experiment": "E4",
+   "text": "PRODUCTION LIMITATION: for a 21.5 m draught VARUNA classifies 1120 km of the Malacca transit as depth-'ok' (shallowest 'ok' GEBCO cell 26.0 m), i.e. it would allow drafts up to ~21.7 m, whereas the published Malaccamax draught is 20.5 m (strait ~25 m). The 2-arc-minute / 30-arc-second GEBCO grid does not resolve the charted shoals; a hard draught limit for the Straits is missing. (The whole route was still flagged CONFLICT because of other stretches: 25.39N 55.09E (gridded depth 24 m < required 25.8 m); 25.57N 55.19E (gridded depth 21 m < required 25.8 m).) Reported, not fixed."
+  },
+  {
+   "experiment": "E7",
+   "text": "The 'fuel_efficient' search profile is a weighted heuristic (distance x weather / current / wave terms evaluated at node ETAs), not a fuel minimiser: in mumbai->singapore (+2.4 %), chennai->singapore (+1.8 %), mumbai->colombo (+3.2 %), dubai->mumbai (+2.4 %) its route burns more than the shortest route when evaluated by the voyage model."
+  }
+ ],
+ "script_errors": [
+  "E10"
+ ],
+ "legacy_matrix_runs": [
+  {
+   "route": "Chennai -> Singapore",
+   "case": "container @ service speed, design draft",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 91.4,
+   "fuel_t": 358.1,
+   "cost_usd": 336328,
+   "co2_t": 1115.2,
+   "safety_score": 86.5,
+   "route_risk": 13.5,
+   "mean_sog_kn": 17.35,
+   "weather_effect_h": 3.3,
+   "weather_effect_fuel_t": 12.9,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.963,
+   "port_depth_exceeded": [],
+   "cii_attained": 7.03,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 3,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.7,
+   "eta_forecast_mismatch_h": 0.53
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "bulk @ service speed, design draft",
+   "inputs": {
+    "ship_type": "bulk",
+    "speed": 13.0,
+    "draft": 14.45
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 126.9,
+   "fuel_t": 158.6,
+   "cost_usd": 177643,
+   "co2_t": 493.9,
+   "safety_score": 86.7,
+   "route_risk": 13.3,
+   "mean_sog_kn": 12.5,
+   "weather_effect_h": 4.9,
+   "weather_effect_fuel_t": 6.1,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.963,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.797,
+   "cii_required": 3.709,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 1.5,
+   "eta_forecast_mismatch_h": 1.04
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "tanker @ service speed, design draft",
+   "inputs": {
+    "ship_type": "tanker",
+    "speed": 13.5,
+    "draft": 15.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 123.4,
+   "fuel_t": 210.7,
+   "cost_usd": 310541,
+   "co2_t": 656.2,
+   "safety_score": 86.7,
+   "route_risk": 13.3,
+   "mean_sog_kn": 12.86,
+   "weather_effect_h": 5.8,
+   "weather_effect_fuel_t": 10.0,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.597,
+   "cii_required": 3.822,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.9,
+   "eta_forecast_mismatch_h": 0.85
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "vlcc @ service speed, design draft",
+   "inputs": {
+    "ship_type": "vlcc",
+    "speed": 13.0,
+    "draft": 22.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 126.9,
+   "fuel_t": 338.4,
+   "cost_usd": 447701,
+   "co2_t": 1053.7,
+   "safety_score": 84.6,
+   "route_risk": 15.4,
+   "mean_sog_kn": 12.5,
+   "weather_effect_h": 4.9,
+   "weather_effect_fuel_t": 13.0,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.95,
+   "port_depth_exceeded": [
+    "Chennai Port",
+    "Port of Singapore"
+   ],
+   "cii_attained": 2.214,
+   "cii_required": 2.129,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.8,
+   "eta_forecast_mismatch_h": 1.04
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "general_cargo @ service speed, design draft",
+   "inputs": {
+    "ship_type": "general_cargo",
+    "speed": 13.0,
+    "draft": 8.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 126.9,
+   "fuel_t": 92.5,
+   "cost_usd": 110234,
+   "co2_t": 288.1,
+   "safety_score": 86.7,
+   "route_risk": 13.3,
+   "mean_sog_kn": 12.5,
+   "weather_effect_h": 4.9,
+   "weather_effect_fuel_t": 3.5,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.965,
+   "port_depth_exceeded": [],
+   "cii_attained": 15.135,
+   "cii_required": 13.615,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.8,
+   "eta_forecast_mismatch_h": 1.01
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "lng_carrier @ service speed, design draft",
+   "inputs": {
+    "ship_type": "lng_carrier",
+    "speed": 17.0,
+    "draft": 11.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 97.4,
+   "fuel_t": 304.4,
+   "cost_usd": 400847,
+   "co2_t": 837.2,
+   "safety_score": 86.6,
+   "route_risk": 13.4,
+   "mean_sog_kn": 16.28,
+   "weather_effect_h": 4.1,
+   "weather_effect_fuel_t": 12.8,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.965,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.209,
+   "cii_required": 8.586,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.8,
+   "eta_forecast_mismatch_h": 0.38
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "lpg_carrier @ service speed, design draft",
+   "inputs": {
+    "ship_type": "lpg_carrier",
+    "speed": 15.0,
+    "draft": 12.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 111.1,
+   "fuel_t": 175.9,
+   "cost_usd": 294181,
+   "co2_t": 547.7,
+   "safety_score": 86.5,
+   "route_risk": 13.5,
+   "mean_sog_kn": 14.28,
+   "weather_effect_h": 5.3,
+   "weather_effect_fuel_t": 8.4,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.965,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.277,
+   "cii_required": 6.745,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.8,
+   "eta_forecast_mismatch_h": 1.4
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "container 12 kn",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 12.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 138.8,
+   "fuel_t": 177.3,
+   "cost_usd": 283373,
+   "co2_t": 552.1,
+   "safety_score": 86.5,
+   "route_risk": 13.5,
+   "mean_sog_kn": 11.43,
+   "weather_effect_h": 6.6,
+   "weather_effect_fuel_t": 8.4,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.963,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.48,
+   "cii_required": 6.338,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.8,
+   "eta_forecast_mismatch_h": 1.16
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "container 24 kn",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 24.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 68.3,
+   "fuel_t": 618.4,
+   "cost_usd": 468808,
+   "co2_t": 1925.9,
+   "safety_score": 86.5,
+   "route_risk": 13.5,
+   "mean_sog_kn": 23.23,
+   "weather_effect_h": 2.2,
+   "weather_effect_fuel_t": 19.9,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.963,
+   "port_depth_exceeded": [],
+   "cii_attained": 12.14,
+   "cii_required": 6.338,
+   "cii_band": "E",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.8,
+   "eta_forecast_mismatch_h": 0.32
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "container draft 10 m",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 10.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 91.4,
+   "fuel_t": 282.9,
+   "cost_usd": 289684,
+   "co2_t": 880.9,
+   "safety_score": 86.5,
+   "route_risk": 13.5,
+   "mean_sog_kn": 17.35,
+   "weather_effect_h": 3.3,
+   "weather_effect_fuel_t": 10.2,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.965,
+   "port_depth_exceeded": [],
+   "cii_attained": 5.553,
+   "cii_required": 6.338,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 3,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.7,
+   "eta_forecast_mismatch_h": 0.53
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "vlcc draft 12 m (ballast)",
+   "inputs": {
+    "ship_type": "vlcc",
+    "speed": 13.0,
+    "draft": 12.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 126.9,
+   "fuel_t": 232.9,
+   "cost_usd": 382324,
+   "co2_t": 725.3,
+   "safety_score": 86.7,
+   "route_risk": 13.3,
+   "mean_sog_kn": 12.5,
+   "weather_effect_h": 4.9,
+   "weather_effect_fuel_t": 8.9,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.965,
+   "port_depth_exceeded": [],
+   "cii_attained": 1.524,
+   "cii_required": 2.129,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.8,
+   "eta_forecast_mismatch_h": 1.01
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "container depart +3 d",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5,
+    "departure_time": "2026-12-10T01:06:37.555829+00:00"
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 91.6,
+   "fuel_t": 358.9,
+   "cost_usd": 337102,
+   "co2_t": 1117.8,
+   "safety_score": 86.6,
+   "route_risk": 13.4,
+   "mean_sog_kn": 17.31,
+   "weather_effect_h": 3.5,
+   "weather_effect_fuel_t": 13.8,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.963,
+   "port_depth_exceeded": [],
+   "cii_attained": 7.046,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 3,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.7,
+   "eta_forecast_mismatch_h": 0.56
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "container depart +7 d",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5,
+    "departure_time": "2026-12-14T01:06:37.555829+00:00"
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 90.6,
+   "fuel_t": 354.8,
+   "cost_usd": 333186,
+   "co2_t": 1104.8,
+   "safety_score": 79.2,
+   "route_risk": 20.8,
+   "mean_sog_kn": 17.51,
+   "weather_effect_h": 2.5,
+   "weather_effect_fuel_t": 9.6,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.963,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.964,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.722,
+   "beyond_horizon_points": 18,
+   "weather_sources": {
+    "forecast": 18,
+    "beyond_horizon": 18
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 3,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.9,
+   "eta_forecast_mismatch_h": 0.12
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "INVALID bulk @ 18 kn",
+   "inputs": {
+    "ship_type": "bulk",
+    "speed": 18.0,
+    "draft": 14.0
+   },
+   "rejected": "Operating speed 18 kn is outside the Bulk carrier (Kamsarmax ~82,000 DWT) range 7-15 kn"
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "INVALID container draft 16 m",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 16.0
+   },
+   "rejected": "Draft 16 m is outside the Container ship (~8,500 TEU) range 9 m (ballast) - 14.5 m (summer draft)"
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "container @ service speed, design draft",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 140.0,
+   "fuel_t": 548.3,
+   "cost_usd": 514893,
+   "co2_t": 1707.3,
+   "safety_score": 77.6,
+   "route_risk": 22.4,
+   "mean_sog_kn": 17.59,
+   "weather_effect_h": 3.2,
+   "weather_effect_fuel_t": 12.5,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.974,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.933,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 51
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 267.0,
+   "eta_forecast_mismatch_h": 0.7
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "bulk @ service speed, design draft",
+   "inputs": {
+    "ship_type": "bulk",
+    "speed": 13.0,
+    "draft": 14.45
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 196.4,
+   "fuel_t": 245.5,
+   "cost_usd": 274950,
+   "co2_t": 764.5,
+   "safety_score": 77.3,
+   "route_risk": 22.7,
+   "mean_sog_kn": 12.54,
+   "weather_effect_h": 7.0,
+   "weather_effect_fuel_t": 8.7,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.974,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.786,
+   "cii_required": 3.709,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 51
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 2.3,
+   "eta_forecast_mismatch_h": 0.88
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "tanker @ service speed, design draft",
+   "inputs": {
+    "ship_type": "tanker",
+    "speed": 13.5,
+    "draft": 15.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 189.2,
+   "fuel_t": 323.1,
+   "cost_usd": 476196,
+   "co2_t": 1006.3,
+   "safety_score": 77.8,
+   "route_risk": 22.2,
+   "mean_sog_kn": 13.02,
+   "weather_effect_h": 6.8,
+   "weather_effect_fuel_t": 11.5,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.973,
+   "port_depth_exceeded": [
+    "Mumbai Port"
+   ],
+   "cii_attained": 3.554,
+   "cii_required": 3.822,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 51
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 564.7,
+   "eta_forecast_mismatch_h": 0.8
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "vlcc @ service speed, design draft",
+   "inputs": {
+    "ship_type": "vlcc",
+    "speed": 13.0,
+    "draft": 22.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4669.1,
+   "eta_hours": 199.0,
+   "fuel_t": 530.7,
+   "cost_usd": 702126,
+   "co2_t": 1652.5,
+   "safety_score": 76.7,
+   "route_risk": 23.3,
+   "mean_sog_kn": 12.67,
+   "weather_effect_h": 5.1,
+   "weather_effect_fuel_t": 13.5,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.965,
+   "port_depth_exceeded": [
+    "Mumbai Port",
+    "Port of Singapore"
+   ],
+   "cii_attained": 2.185,
+   "cii_required": 2.129,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.63,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 34,
+    "unavailable": 20
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fuel_efficient"
+   ],
+   "compute_s": 1.3,
+   "eta_forecast_mismatch_h": 0.85
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "general_cargo @ service speed, design draft",
+   "inputs": {
+    "ship_type": "general_cargo",
+    "speed": 13.0,
+    "draft": 8.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4561.8,
+   "eta_hours": 197.0,
+   "fuel_t": 143.6,
+   "cost_usd": 171140,
+   "co2_t": 447.3,
+   "safety_score": 76.3,
+   "route_risk": 23.7,
+   "mean_sog_kn": 12.5,
+   "weather_effect_h": 7.5,
+   "weather_effect_fuel_t": 5.5,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.976,
+   "port_depth_exceeded": [],
+   "cii_attained": 15.133,
+   "cii_required": 13.615,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.811,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 43,
+    "unavailable": 10
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 1.0,
+   "eta_forecast_mismatch_h": 0.33
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "lng_carrier @ service speed, design draft",
+   "inputs": {
+    "ship_type": "lng_carrier",
+    "speed": 17.0,
+    "draft": 11.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 148.6,
+   "fuel_t": 464.4,
+   "cost_usd": 611501,
+   "co2_t": 1277.2,
+   "safety_score": 77.5,
+   "route_risk": 22.5,
+   "mean_sog_kn": 16.57,
+   "weather_effect_h": 3.8,
+   "weather_effect_fuel_t": 11.8,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.976,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.102,
+   "cii_required": 8.586,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 51
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 1.9,
+   "eta_forecast_mismatch_h": 0.36
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "lpg_carrier @ service speed, design draft",
+   "inputs": {
+    "ship_type": "lpg_carrier",
+    "speed": 15.0,
+    "draft": 12.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 169.9,
+   "fuel_t": 269.0,
+   "cost_usd": 449894,
+   "co2_t": 837.6,
+   "safety_score": 77.3,
+   "route_risk": 22.7,
+   "mean_sog_kn": 14.49,
+   "weather_effect_h": 5.7,
+   "weather_effect_fuel_t": 9.1,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.976,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.185,
+   "cii_required": 6.745,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 51
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 2.2,
+   "eta_forecast_mismatch_h": 0.72
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "container 12 kn",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 12.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4626.2,
+   "eta_hours": 213.2,
+   "fuel_t": 272.4,
+   "cost_usd": 435374,
+   "co2_t": 848.3,
+   "safety_score": 77.4,
+   "route_risk": 22.6,
+   "mean_sog_kn": 11.72,
+   "weather_effect_h": 5.0,
+   "weather_effect_fuel_t": 6.4,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.97,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.396,
+   "cii_required": 6.338,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.604,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 32,
+    "unavailable": 21
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fuel_efficient"
+   ],
+   "compute_s": 2.6,
+   "eta_forecast_mismatch_h": 0.67
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "container 24 kn",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 24.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 104.9,
+   "fuel_t": 950.1,
+   "cost_usd": 720175,
+   "co2_t": 2958.5,
+   "safety_score": 78.2,
+   "route_risk": 21.8,
+   "mean_sog_kn": 23.47,
+   "weather_effect_h": 2.3,
+   "weather_effect_fuel_t": 21.0,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.974,
+   "port_depth_exceeded": [],
+   "cii_attained": 12.015,
+   "cii_required": 6.338,
+   "cii_band": "E",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 51
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 2.2,
+   "eta_forecast_mismatch_h": 0.36
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "container draft 10 m",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 10.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 139.9,
+   "fuel_t": 432.7,
+   "cost_usd": 443120,
+   "co2_t": 1347.5,
+   "safety_score": 77.6,
+   "route_risk": 22.4,
+   "mean_sog_kn": 17.61,
+   "weather_effect_h": 3.1,
+   "weather_effect_fuel_t": 9.5,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.976,
+   "port_depth_exceeded": [],
+   "cii_attained": 5.472,
+   "cii_required": 6.338,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 51
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 2.5,
+   "eta_forecast_mismatch_h": 0.7
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "vlcc draft 12 m (ballast)",
+   "inputs": {
+    "ship_type": "vlcc",
+    "speed": 13.0,
+    "draft": 12.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 196.7,
+   "fuel_t": 361.1,
+   "cost_usd": 592755,
+   "co2_t": 1124.5,
+   "safety_score": 77.8,
+   "route_risk": 22.2,
+   "mean_sog_kn": 12.52,
+   "weather_effect_h": 7.3,
+   "weather_effect_fuel_t": 13.4,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.976,
+   "port_depth_exceeded": [],
+   "cii_attained": 1.522,
+   "cii_required": 2.129,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 51
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 2.3,
+   "eta_forecast_mismatch_h": 0.5
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "container depart +3 d",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5,
+    "departure_time": "2026-12-10T01:06:37.555829+00:00"
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4561.8,
+   "eta_hours": 141.2,
+   "fuel_t": 552.9,
+   "cost_usd": 519221,
+   "co2_t": 1721.6,
+   "safety_score": 77.3,
+   "route_risk": 22.7,
+   "mean_sog_kn": 17.45,
+   "weather_effect_h": 4.3,
+   "weather_effect_fuel_t": 16.9,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.974,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.989,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.811,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 43,
+    "unavailable": 10
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 2.4,
+   "eta_forecast_mismatch_h": 0.77
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "container depart +7 d",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5,
+    "departure_time": "2026-12-14T01:06:37.555829+00:00"
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 137.9,
+   "fuel_t": 540.2,
+   "cost_usd": 507364,
+   "co2_t": 1682.3,
+   "safety_score": 70.7,
+   "route_risk": 29.3,
+   "mean_sog_kn": 17.85,
+   "weather_effect_h": 1.1,
+   "weather_effect_fuel_t": 4.4,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.974,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.832,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.471,
+   "beyond_horizon_points": 32,
+   "weather_sources": {
+    "cached_forecast": 24,
+    "beyond_horizon": 27
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 2.4,
+   "eta_forecast_mismatch_h": 0.05
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "INVALID bulk @ 18 kn",
+   "inputs": {
+    "ship_type": "bulk",
+    "speed": 18.0,
+    "draft": 14.0
+   },
+   "rejected": "Operating speed 18 kn is outside the Bulk carrier (Kamsarmax ~82,000 DWT) range 7-15 kn"
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "INVALID container draft 16 m",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 16.0
+   },
+   "rejected": "Draft 16 m is outside the Container ship (~8,500 TEU) range 9 m (ballast) - 14.5 m (summer draft)"
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "container @ service speed, design draft",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 50.7,
+   "fuel_t": 198.5,
+   "cost_usd": 186408,
+   "co2_t": 618.1,
+   "safety_score": 72.9,
+   "route_risk": 27.1,
+   "mean_sog_kn": 17.89,
+   "weather_effect_h": 0.3,
+   "weather_effect_fuel_t": 1.2,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.947,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.816,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.889,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 16,
+    "unavailable": 2
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.5,
+   "eta_forecast_mismatch_h": 0.03
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "bulk @ service speed, design draft",
+   "inputs": {
+    "ship_type": "bulk",
+    "speed": 13.0,
+    "draft": 14.45
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 70.5,
+   "fuel_t": 88.1,
+   "cost_usd": 98674,
+   "co2_t": 274.4,
+   "safety_score": 72.9,
+   "route_risk": 27.1,
+   "mean_sog_kn": 12.87,
+   "weather_effect_h": 0.7,
+   "weather_effect_fuel_t": 0.9,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.947,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.69,
+   "cii_required": 3.709,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.889,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 16,
+    "unavailable": 2
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.6,
+   "eta_forecast_mismatch_h": 0.01
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "tanker @ service speed, design draft",
+   "inputs": {
+    "ship_type": "tanker",
+    "speed": 13.5,
+    "draft": 15.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 67.7,
+   "fuel_t": 115.6,
+   "cost_usd": 170342,
+   "co2_t": 359.9,
+   "safety_score": 72.9,
+   "route_risk": 27.1,
+   "mean_sog_kn": 13.4,
+   "weather_effect_h": 0.5,
+   "weather_effect_fuel_t": 0.8,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.947,
+   "port_depth_exceeded": [
+    "Mumbai Port"
+   ],
+   "cii_attained": 3.452,
+   "cii_required": 3.822,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.889,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 16,
+    "unavailable": 2
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.5,
+   "eta_forecast_mismatch_h": 0.0
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "vlcc @ service speed, design draft",
+   "inputs": {
+    "ship_type": "vlcc",
+    "speed": 13.0,
+    "draft": 22.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1722.3,
+   "eta_hours": 72.4,
+   "fuel_t": 193.0,
+   "cost_usd": 255395,
+   "co2_t": 601.1,
+   "safety_score": 70.1,
+   "route_risk": 29.9,
+   "mean_sog_kn": 12.85,
+   "weather_effect_h": 0.8,
+   "weather_effect_fuel_t": 2.3,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.954,
+   "port_depth_exceeded": [
+    "Mumbai Port",
+    "Port of Colombo"
+   ],
+   "cii_attained": 2.155,
+   "cii_required": 2.129,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.5,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 10,
+    "unavailable": 10
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.5,
+   "eta_forecast_mismatch_h": 0.02
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "general_cargo @ service speed, design draft",
+   "inputs": {
+    "ship_type": "general_cargo",
+    "speed": 13.0,
+    "draft": 8.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1673.4,
+   "eta_hours": 69.5,
+   "fuel_t": 50.7,
+   "cost_usd": 60412,
+   "co2_t": 157.9,
+   "safety_score": 70.2,
+   "route_risk": 29.8,
+   "mean_sog_kn": 12.99,
+   "weather_effect_h": 0.0,
+   "weather_effect_fuel_t": 0.0,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.95,
+   "port_depth_exceeded": [],
+   "cii_attained": 14.562,
+   "cii_required": 13.615,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.368,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 7,
+    "unavailable": 12
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.5,
+   "eta_forecast_mismatch_h": 0.0
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "lng_carrier @ service speed, design draft",
+   "inputs": {
+    "ship_type": "lng_carrier",
+    "speed": 17.0,
+    "draft": 11.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 53.7,
+   "fuel_t": 167.8,
+   "cost_usd": 220929,
+   "co2_t": 461.4,
+   "safety_score": 72.9,
+   "route_risk": 27.1,
+   "mean_sog_kn": 16.89,
+   "weather_effect_h": 0.4,
+   "weather_effect_fuel_t": 1.1,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.95,
+   "port_depth_exceeded": [],
+   "cii_attained": 5.986,
+   "cii_required": 8.586,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.889,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 16,
+    "unavailable": 2
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.6,
+   "eta_forecast_mismatch_h": 0.01
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "lpg_carrier @ service speed, design draft",
+   "inputs": {
+    "ship_type": "lpg_carrier",
+    "speed": 15.0,
+    "draft": 12.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 60.9,
+   "fuel_t": 96.4,
+   "cost_usd": 161318,
+   "co2_t": 300.3,
+   "safety_score": 72.9,
+   "route_risk": 27.1,
+   "mean_sog_kn": 14.89,
+   "weather_effect_h": 0.5,
+   "weather_effect_fuel_t": 0.7,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.95,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.022,
+   "cii_required": 6.745,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.889,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 16,
+    "unavailable": 2
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.6,
+   "eta_forecast_mismatch_h": 0.0
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "container 12 kn",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 12.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 76.7,
+   "fuel_t": 98.1,
+   "cost_usd": 156737,
+   "co2_t": 305.4,
+   "safety_score": 72.9,
+   "route_risk": 27.1,
+   "mean_sog_kn": 11.82,
+   "weather_effect_h": 1.2,
+   "weather_effect_fuel_t": 1.5,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.947,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.368,
+   "cii_required": 6.338,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.889,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 16,
+    "unavailable": 2
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.6,
+   "eta_forecast_mismatch_h": 0.05
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "container 24 kn",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 24.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 37.9,
+   "fuel_t": 343.3,
+   "cost_usd": 260246,
+   "co2_t": 1069.1,
+   "safety_score": 73.9,
+   "route_risk": 26.1,
+   "mean_sog_kn": 23.92,
+   "weather_effect_h": 0.1,
+   "weather_effect_fuel_t": 1.2,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.947,
+   "port_depth_exceeded": [],
+   "cii_attained": 11.789,
+   "cii_required": 6.338,
+   "cii_band": "E",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.889,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 16,
+    "unavailable": 2
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.6,
+   "eta_forecast_mismatch_h": 0.0
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "container draft 10 m",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 10.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 50.7,
+   "fuel_t": 156.8,
+   "cost_usd": 160556,
+   "co2_t": 488.2,
+   "safety_score": 72.9,
+   "route_risk": 27.1,
+   "mean_sog_kn": 17.89,
+   "weather_effect_h": 0.3,
+   "weather_effect_fuel_t": 0.9,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.95,
+   "port_depth_exceeded": [],
+   "cii_attained": 5.384,
+   "cii_required": 6.338,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.889,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 16,
+    "unavailable": 2
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.6,
+   "eta_forecast_mismatch_h": 0.03
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "vlcc draft 12 m (ballast)",
+   "inputs": {
+    "ship_type": "vlcc",
+    "speed": 13.0,
+    "draft": 12.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 70.5,
+   "fuel_t": 129.4,
+   "cost_usd": 212367,
+   "co2_t": 402.9,
+   "safety_score": 72.9,
+   "route_risk": 27.1,
+   "mean_sog_kn": 12.87,
+   "weather_effect_h": 0.7,
+   "weather_effect_fuel_t": 1.3,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.95,
+   "port_depth_exceeded": [],
+   "cii_attained": 1.481,
+   "cii_required": 2.129,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.889,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 16,
+    "unavailable": 2
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.5,
+   "eta_forecast_mismatch_h": 0.01
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "container depart +3 d",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5,
+    "departure_time": "2026-12-10T01:06:37.555829+00:00"
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1673.4,
+   "eta_hours": 50.4,
+   "fuel_t": 197.2,
+   "cost_usd": 185225,
+   "co2_t": 614.2,
+   "safety_score": 70.2,
+   "route_risk": 29.8,
+   "mean_sog_kn": 17.94,
+   "weather_effect_h": 0.2,
+   "weather_effect_fuel_t": 0.6,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.947,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.797,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.368,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 7,
+    "unavailable": 12
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.6,
+   "eta_forecast_mismatch_h": 0.0
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "container depart +7 d",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5,
+    "departure_time": "2026-12-14T01:06:37.555829+00:00"
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 51.5,
+   "fuel_t": 201.7,
+   "cost_usd": 189396,
+   "co2_t": 628.0,
+   "safety_score": 73.6,
+   "route_risk": 26.4,
+   "mean_sog_kn": 17.61,
+   "weather_effect_h": 1.1,
+   "weather_effect_fuel_t": 4.4,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.947,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.925,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.889,
+   "beyond_horizon_points": 1,
+   "weather_sources": {
+    "cached_forecast": 16,
+    "unavailable": 2
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.6,
+   "eta_forecast_mismatch_h": 0.05
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "INVALID bulk @ 18 kn",
+   "inputs": {
+    "ship_type": "bulk",
+    "speed": 18.0,
+    "draft": 14.0
+   },
+   "rejected": "Operating speed 18 kn is outside the Bulk carrier (Kamsarmax ~82,000 DWT) range 7-15 kn"
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "INVALID container draft 16 m",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 16.0
+   },
+   "rejected": "Draft 16 m is outside the Container ship (~8,500 TEU) range 9 m (ballast) - 14.5 m (summer draft)"
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "container @ service speed, design draft",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 88.4,
+   "fuel_t": 346.3,
+   "cost_usd": 325263,
+   "co2_t": 1078.5,
+   "safety_score": 79.5,
+   "route_risk": 20.5,
+   "mean_sog_kn": 18.15,
+   "weather_effect_h": -0.7,
+   "weather_effect_fuel_t": -2.9,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.719,
+   "cii_required": 6.338,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.8,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 28,
+    "unavailable": 7
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 1.0,
+   "eta_forecast_mismatch_h": 0.02
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "bulk @ service speed, design draft",
+   "inputs": {
+    "ship_type": "bulk",
+    "speed": 13.0,
+    "draft": 14.45
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 122.3,
+   "fuel_t": 152.9,
+   "cost_usd": 171246,
+   "co2_t": 476.1,
+   "safety_score": 79.9,
+   "route_risk": 20.1,
+   "mean_sog_kn": 13.12,
+   "weather_effect_h": -1.1,
+   "weather_effect_fuel_t": -1.4,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.618,
+   "cii_required": 3.709,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.8,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 28,
+    "unavailable": 7
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 1.0,
+   "eta_forecast_mismatch_h": 0.04
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "tanker @ service speed, design draft",
+   "inputs": {
+    "ship_type": "tanker",
+    "speed": 13.5,
+    "draft": 15.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 117.6,
+   "fuel_t": 200.9,
+   "cost_usd": 296009,
+   "co2_t": 625.5,
+   "safety_score": 79.9,
+   "route_risk": 20.1,
+   "mean_sog_kn": 13.65,
+   "weather_effect_h": -1.3,
+   "weather_effect_fuel_t": -2.2,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.389,
+   "cii_required": 3.822,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.8,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 28,
+    "unavailable": 7
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.9,
+   "eta_forecast_mismatch_h": 0.15
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "vlcc @ service speed, design draft",
+   "inputs": {
+    "ship_type": "vlcc",
+    "speed": 13.0,
+    "draft": 22.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 122.3,
+   "fuel_t": 326.2,
+   "cost_usd": 431580,
+   "co2_t": 1015.7,
+   "safety_score": 78.4,
+   "route_risk": 21.6,
+   "mean_sog_kn": 13.12,
+   "weather_effect_h": -1.1,
+   "weather_effect_fuel_t": -3.1,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.95,
+   "port_depth_exceeded": [
+    "Port of Singapore",
+    "Port of Colombo"
+   ],
+   "cii_attained": 2.109,
+   "cii_required": 2.129,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.8,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 28,
+    "unavailable": 7
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 1.0,
+   "eta_forecast_mismatch_h": 0.04
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "general_cargo @ service speed, design draft",
+   "inputs": {
+    "ship_type": "general_cargo",
+    "speed": 13.0,
+    "draft": 8.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 122.3,
+   "fuel_t": 89.2,
+   "cost_usd": 106264,
+   "co2_t": 277.7,
+   "safety_score": 78.8,
+   "route_risk": 21.2,
+   "mean_sog_kn": 13.12,
+   "weather_effect_h": -1.1,
+   "weather_effect_fuel_t": -0.8,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.963,
+   "port_depth_exceeded": [],
+   "cii_attained": 14.42,
+   "cii_required": 13.615,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.8,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 28,
+    "unavailable": 7
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 1.0,
+   "eta_forecast_mismatch_h": 0.04
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "lng_carrier @ service speed, design draft",
+   "inputs": {
+    "ship_type": "lng_carrier",
+    "speed": 17.0,
+    "draft": 11.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 93.4,
+   "fuel_t": 291.8,
+   "cost_usd": 384261,
+   "co2_t": 802.6,
+   "safety_score": 79.5,
+   "route_risk": 20.5,
+   "mean_sog_kn": 17.19,
+   "weather_effect_h": -1.0,
+   "weather_effect_fuel_t": -3.2,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 5.883,
+   "cii_required": 8.586,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.8,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 28,
+    "unavailable": 7
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 1.0,
+   "eta_forecast_mismatch_h": 0.01
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "lpg_carrier @ service speed, design draft",
+   "inputs": {
+    "ship_type": "lpg_carrier",
+    "speed": 15.0,
+    "draft": 12.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 105.4,
+   "fuel_t": 166.9,
+   "cost_usd": 279243,
+   "co2_t": 519.9,
+   "safety_score": 79.9,
+   "route_risk": 20.1,
+   "mean_sog_kn": 15.22,
+   "weather_effect_h": -1.6,
+   "weather_effect_fuel_t": -2.5,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 5.889,
+   "cii_required": 6.745,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.8,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 28,
+    "unavailable": 7
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.9,
+   "eta_forecast_mismatch_h": 0.08
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "container 12 kn",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 12.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 132.5,
+   "fuel_t": 169.3,
+   "cost_usd": 270514,
+   "co2_t": 527.1,
+   "safety_score": 79.9,
+   "route_risk": 20.1,
+   "mean_sog_kn": 12.12,
+   "weather_effect_h": -1.3,
+   "weather_effect_fuel_t": -1.6,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.284,
+   "cii_required": 6.338,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.8,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 28,
+    "unavailable": 7
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 1.0,
+   "eta_forecast_mismatch_h": 0.11
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "container 24 kn",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 24.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 66.3,
+   "fuel_t": 600.8,
+   "cost_usd": 455408,
+   "co2_t": 1870.8,
+   "safety_score": 79.0,
+   "route_risk": 21.0,
+   "mean_sog_kn": 24.19,
+   "weather_effect_h": -0.5,
+   "weather_effect_fuel_t": -4.8,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 11.656,
+   "cii_required": 6.338,
+   "cii_band": "E",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.8,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 28,
+    "unavailable": 7
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 1.0,
+   "eta_forecast_mismatch_h": 0.01
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "container draft 10 m",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 10.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 88.4,
+   "fuel_t": 273.6,
+   "cost_usd": 280153,
+   "co2_t": 851.9,
+   "safety_score": 79.5,
+   "route_risk": 20.5,
+   "mean_sog_kn": 18.15,
+   "weather_effect_h": -0.7,
+   "weather_effect_fuel_t": -2.3,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.963,
+   "port_depth_exceeded": [],
+   "cii_attained": 5.308,
+   "cii_required": 6.338,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.8,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 28,
+    "unavailable": 7
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.9,
+   "eta_forecast_mismatch_h": 0.02
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "vlcc draft 12 m (ballast)",
+   "inputs": {
+    "ship_type": "vlcc",
+    "speed": 13.0,
+    "draft": 12.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 122.3,
+   "fuel_t": 224.5,
+   "cost_usd": 368557,
+   "co2_t": 699.2,
+   "safety_score": 79.9,
+   "route_risk": 20.1,
+   "mean_sog_kn": 13.12,
+   "weather_effect_h": -1.1,
+   "weather_effect_fuel_t": -2.1,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 1.452,
+   "cii_required": 2.129,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.8,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 28,
+    "unavailable": 7
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 1.0,
+   "eta_forecast_mismatch_h": 0.04
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "container depart +3 d",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5,
+    "departure_time": "2026-12-10T01:06:37.555829+00:00"
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 89.3,
+   "fuel_t": 349.8,
+   "cost_usd": 328539,
+   "co2_t": 1089.4,
+   "safety_score": 79.8,
+   "route_risk": 20.2,
+   "mean_sog_kn": 17.97,
+   "weather_effect_h": 0.1,
+   "weather_effect_fuel_t": 0.6,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.787,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.8,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "cached_forecast": 28,
+    "unavailable": 7
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 1.1,
+   "eta_forecast_mismatch_h": 0.16
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "container depart +7 d",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5,
+    "departure_time": "2026-12-14T01:06:37.555829+00:00"
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 88.6,
+   "fuel_t": 347.1,
+   "cost_usd": 325995,
+   "co2_t": 1080.9,
+   "safety_score": 75.8,
+   "route_risk": 24.2,
+   "mean_sog_kn": 18.11,
+   "weather_effect_h": -0.5,
+   "weather_effect_fuel_t": -2.1,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.735,
+   "cii_required": 6.338,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "DEGRADED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.657,
+   "beyond_horizon_points": 8,
+   "weather_sources": {
+    "cached_forecast": 23,
+    "unavailable": 7,
+    "beyond_horizon": 5
+   },
+   "marine_horizon_end_utc": "2026-12-15T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 1,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 1.1,
+   "eta_forecast_mismatch_h": 0.13
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "INVALID bulk @ 18 kn",
+   "inputs": {
+    "ship_type": "bulk",
+    "speed": 18.0,
+    "draft": 14.0
+   },
+   "rejected": "Operating speed 18 kn is outside the Bulk carrier (Kamsarmax ~82,000 DWT) range 7-15 kn"
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "INVALID container draft 16 m",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 16.0
+   },
+   "rejected": "Draft 16 m is outside the Container ship (~8,500 TEU) range 9 m (ballast) - 14.5 m (summer draft)"
+  }
+ ],
+ "legacy_baseline": [
+  {
+   "route": "Chennai -> Singapore",
+   "scenario": "none",
+   "static": {
+    "distance_km": 2937.9,
+    "eta_hours": 91.4,
+    "fuel_tons": 358.1,
+    "safety_score": 86.5,
+    "max_cyclone_risk": 0.0,
+    "hazard_exposure_risk_hours": 0.0,
+    "gale_exposure_hours": 0.0
+   },
+   "varuna": {
+    "distance_km": 2937.9,
+    "eta_hours": 91.4,
+    "fuel_tons": 358.1,
+    "safety_score": 86.5,
+    "max_cyclone_risk": 0.0,
+    "hazard_exposure_risk_hours": 0.0,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 1.3
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "scenario": "mild",
+   "static": {
+    "distance_km": 2937.9,
+    "eta_hours": 91.4,
+    "fuel_tons": 358.1,
+    "safety_score": 82.0,
+    "max_cyclone_risk": 44.0,
+    "hazard_exposure_risk_hours": 8.7,
+    "gale_exposure_hours": 0.0
+   },
+   "varuna": {
+    "distance_km": 3002.2,
+    "eta_hours": 93.4,
+    "fuel_tons": 365.7,
+    "safety_score": 85.5,
+    "max_cyclone_risk": 25.0,
+    "hazard_exposure_risk_hours": 4.89,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 2.7,
+   "reroute": {
+    "action": "REROUTE",
+    "response_s": 3.2,
+    "after": {
+     "distance_km": [
+      2937.9,
+      3074.2
+     ],
+     "eta_hours": [
+      91.4,
+      95.3
+     ],
+     "fuel_tons": [
+      358.1,
+      373.2
+     ],
+     "cost_usd": [
+      336305,
+      350501
+     ],
+     "safety_score": [
+      82.5,
+      81.0
+     ],
+     "max_cyclone_risk": [
+      43.2,
+      21.6
+     ],
+     "hazard_exposure_risk_hours": [
+      7.81,
+      2.99
+     ],
+     "gale_exposure_hours": [
+      0.0,
+      0.0
+     ],
+     "co2_emissions_tons": [
+      1115.1,
+      1162.2
+     ],
+     "attained_cii": [
+      7.029,
+      7.001
+     ],
+     "weather_limit_exceedance_hours": [
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "scenario": "severe",
+   "static": {
+    "distance_km": 2937.9,
+    "eta_hours": 97.1,
+    "fuel_tons": 378.7,
+    "safety_score": 69.8,
+    "max_cyclone_risk": 100.0,
+    "hazard_exposure_risk_hours": 27.27,
+    "gale_exposure_hours": 21.61
+   },
+   "varuna": {
+    "distance_km": 4345.9,
+    "eta_hours": 132.5,
+    "fuel_tons": 519.0,
+    "safety_score": 76.5,
+    "max_cyclone_risk": 22.6,
+    "hazard_exposure_risk_hours": 4.9,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 3.3,
+   "reroute": {
+    "action": "REROUTE",
+    "response_s": 4.1,
+    "after": {
+     "distance_km": [
+      2937.9,
+      3941.8
+     ],
+     "eta_hours": [
+      97.1,
+      120.2
+     ],
+     "fuel_tons": [
+      378.7,
+      470.7
+     ],
+     "cost_usd": [
+      356219,
+      442019
+     ],
+     "safety_score": [
+      69.5,
+      74.6
+     ],
+     "max_cyclone_risk": [
+      100.0,
+      41.3
+     ],
+     "hazard_exposure_risk_hours": [
+      26.75,
+      8.85
+     ],
+     "gale_exposure_hours": [
+      21.61,
+      0.0
+     ],
+     "co2_emissions_tons": [
+      1179.2,
+      1465.6
+     ],
+     "attained_cii": [
+      7.434,
+      6.886
+     ],
+     "weather_limit_exceedance_hours": [
+      18.67,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "scenario": "none",
+   "static": {
+    "distance_km": 4560.3,
+    "eta_hours": 139.9,
+    "fuel_tons": 547.8,
+    "safety_score": 77.6,
+    "max_cyclone_risk": 0.0,
+    "hazard_exposure_risk_hours": 0.0,
+    "gale_exposure_hours": 0.0
+   },
+   "varuna": {
+    "distance_km": 4560.3,
+    "eta_hours": 139.9,
+    "fuel_tons": 547.8,
+    "safety_score": 77.6,
+    "max_cyclone_risk": 0.0,
+    "hazard_exposure_risk_hours": 0.0,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 2.3
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "scenario": "mild",
+   "static": {
+    "distance_km": 4560.3,
+    "eta_hours": 140.9,
+    "fuel_tons": 551.9,
+    "safety_score": 81.8,
+    "max_cyclone_risk": 46.7,
+    "hazard_exposure_risk_hours": 10.85,
+    "gale_exposure_hours": 0.0
+   },
+   "varuna": {
+    "distance_km": 5208.9,
+    "eta_hours": 163.2,
+    "fuel_tons": 639.3,
+    "safety_score": 86.5,
+    "max_cyclone_risk": 16.4,
+    "hazard_exposure_risk_hours": 2.92,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 17.5,
+   "reroute": {
+    "action": "ADVISE",
+    "response_s": 7.7,
+    "after": null
+   }
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "scenario": "severe",
+   "static": {
+    "distance_km": 4560.3,
+    "eta_hours": 146.4,
+    "fuel_tons": 571.1,
+    "safety_score": 73.5,
+    "max_cyclone_risk": 100.0,
+    "hazard_exposure_risk_hours": 28.61,
+    "gale_exposure_hours": 21.51
+   },
+   "varuna": {
+    "distance_km": 5520.9,
+    "eta_hours": 167.2,
+    "fuel_tons": 649.4,
+    "safety_score": 84.7,
+    "max_cyclone_risk": 0.0,
+    "hazard_exposure_risk_hours": 0.0,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 5.6,
+   "reroute": {
+    "action": "REROUTE",
+    "response_s": 6.1,
+    "after": {
+     "distance_km": [
+      4560.3,
+      5500.1
+     ],
+     "eta_hours": [
+      146.4,
+      166.1
+     ],
+     "fuel_tons": [
+      570.8,
+      650.4
+     ],
+     "cost_usd": [
+      536866,
+      610811
+     ],
+     "safety_score": [
+      73.5,
+      83.9
+     ],
+     "max_cyclone_risk": [
+      100.0,
+      0.0
+     ],
+     "hazard_exposure_risk_hours": [
+      27.85,
+      0.0
+     ],
+     "gale_exposure_hours": [
+      21.51,
+      0.0
+     ],
+     "co2_emissions_tons": [
+      1777.5,
+      2025.3
+     ],
+     "attained_cii": [
+      7.219,
+      6.82
+     ],
+     "weather_limit_exceedance_hours": [
+      18.61,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "scenario": "none",
+   "static": {
+    "distance_km": 1679.4,
+    "eta_hours": 51.0,
+    "fuel_tons": 199.8,
+    "safety_score": 85.6,
+    "max_cyclone_risk": 0.0,
+    "hazard_exposure_risk_hours": 0.0,
+    "gale_exposure_hours": 0.0
+   },
+   "varuna": {
+    "distance_km": 1679.4,
+    "eta_hours": 51.0,
+    "fuel_tons": 199.8,
+    "safety_score": 85.6,
+    "max_cyclone_risk": 0.0,
+    "hazard_exposure_risk_hours": 0.0,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 1.4
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "scenario": "mild",
+   "static": {
+    "distance_km": 1679.4,
+    "eta_hours": 51.0,
+    "fuel_tons": 199.8,
+    "safety_score": 81.3,
+    "max_cyclone_risk": 37.7,
+    "hazard_exposure_risk_hours": 4.41,
+    "gale_exposure_hours": 0.0
+   },
+   "varuna": {
+    "distance_km": 1679.4,
+    "eta_hours": 51.0,
+    "fuel_tons": 199.8,
+    "safety_score": 81.3,
+    "max_cyclone_risk": 37.7,
+    "hazard_exposure_risk_hours": 4.41,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 2.5,
+   "reroute": {
+    "action": "ADVISE",
+    "response_s": 1.5,
+    "after": null
+   }
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "scenario": "severe",
+   "static": {
+    "distance_km": 1679.4,
+    "eta_hours": 56.9,
+    "fuel_tons": 222.9,
+    "safety_score": 55.8,
+    "max_cyclone_risk": 100.0,
+    "hazard_exposure_risk_hours": 24.81,
+    "gale_exposure_hours": 20.42
+   },
+   "varuna": {
+    "distance_km": 2223.2,
+    "eta_hours": 67.6,
+    "fuel_tons": 264.9,
+    "safety_score": 85.7,
+    "max_cyclone_risk": 22.3,
+    "hazard_exposure_risk_hours": 5.13,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 1.5,
+   "reroute": {
+    "action": "REROUTE",
+    "response_s": 1.3,
+    "after": {
+     "distance_km": [
+      1679.4,
+      2304.3
+     ],
+     "eta_hours": [
+      56.9,
+      70.1
+     ],
+     "fuel_tons": [
+      222.9,
+      274.4
+     ],
+     "cost_usd": [
+      209372,
+      257738
+     ],
+     "safety_score": [
+      53.8,
+      87.8
+     ],
+     "max_cyclone_risk": [
+      100.0,
+      0.0
+     ],
+     "hazard_exposure_risk_hours": [
+      22.66,
+      0.0
+     ],
+     "gale_exposure_hours": [
+      20.42,
+      0.0
+     ],
+     "co2_emissions_tons": [
+      694.2,
+      854.6
+     ],
+     "attained_cii": [
+      7.656,
+      6.868
+     ],
+     "weather_limit_exceedance_hours": [
+      16.25,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "scenario": "none",
+   "static": {
+    "distance_km": 2972.5,
+    "eta_hours": 88.9,
+    "fuel_tons": 348.1,
+    "safety_score": 86.1,
+    "max_cyclone_risk": 0.0,
+    "hazard_exposure_risk_hours": 0.0,
+    "gale_exposure_hours": 0.0
+   },
+   "varuna": {
+    "distance_km": 2972.5,
+    "eta_hours": 88.8,
+    "fuel_tons": 347.6,
+    "safety_score": 86.1,
+    "max_cyclone_risk": 0.0,
+    "hazard_exposure_risk_hours": 0.0,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 2.3
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "scenario": "mild",
+   "static": {
+    "distance_km": 2972.5,
+    "eta_hours": 88.9,
+    "fuel_tons": 348.1,
+    "safety_score": 81.4,
+    "max_cyclone_risk": 43.3,
+    "hazard_exposure_risk_hours": 7.84,
+    "gale_exposure_hours": 0.0
+   },
+   "varuna": {
+    "distance_km": 3481.1,
+    "eta_hours": 102.1,
+    "fuel_tons": 400.0,
+    "safety_score": 85.7,
+    "max_cyclone_risk": 16.0,
+    "hazard_exposure_risk_hours": 1.45,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 4.1,
+   "reroute": {
+    "action": "ADVISE",
+    "response_s": 2.7,
+    "after": null
+   }
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "scenario": "severe",
+   "static": {
+    "distance_km": 2972.5,
+    "eta_hours": 94.9,
+    "fuel_tons": 370.1,
+    "safety_score": 68.5,
+    "max_cyclone_risk": 100.0,
+    "hazard_exposure_risk_hours": 26.44,
+    "gale_exposure_hours": 21.64
+   },
+   "varuna": {
+    "distance_km": 3601.1,
+    "eta_hours": 107.0,
+    "fuel_tons": 418.9,
+    "safety_score": 86.7,
+    "max_cyclone_risk": 15.9,
+    "hazard_exposure_risk_hours": 0.82,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 11.5,
+   "reroute": {
+    "action": "REROUTE",
+    "response_s": 2.1,
+    "after": {
+     "distance_km": [
+      2972.5,
+      3616.0
+     ],
+     "eta_hours": [
+      94.9,
+      106.9
+     ],
+     "fuel_tons": [
+      370.1,
+      418.6
+     ],
+     "cost_usd": [
+      348095,
+      393132
+     ],
+     "safety_score": [
+      68.7,
+      87.7
+     ],
+     "max_cyclone_risk": [
+      100.0,
+      0.0
+     ],
+     "hazard_exposure_risk_hours": [
+      26.08,
+      0.0
+     ],
+     "gale_exposure_hours": [
+      21.64,
+      0.0
+     ],
+     "co2_emissions_tons": [
+      1152.6,
+      1303.5
+     ],
+     "attained_cii": [
+      7.181,
+      6.676
+     ],
+     "weather_limit_exceedance_hours": [
+      18.61,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "providers": [
+  {
+   "name": "Open-Meteo Marine API",
+   "url": "https://marine-api.open-meteo.com/v1/marine",
+   "http": 200,
+   "latency_s": 1.48,
+   "result": "REACHABLE",
+   "note": "valid payload"
+  },
+  {
+   "name": "Open-Meteo Forecast API",
+   "url": "https://api.open-meteo.com/v1/forecast",
+   "http": 200,
+   "latency_s": 1.43,
+   "result": "REACHABLE",
+   "note": "valid payload"
+  },
+  {
+   "name": "Open-Meteo Previous Runs API",
+   "url": "https://previous-runs-api.open-meteo.com/v1/forecast",
+   "http": 200,
+   "latency_s": 1.64,
+   "result": "REACHABLE",
+   "note": "valid payload"
+  },
+  {
+   "name": "GDACS tropical-cyclone events",
+   "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH",
+   "http": 200,
+   "latency_s": 8.91,
+   "result": "REACHABLE",
+   "note": "valid payload"
+  },
+  {
+   "name": "JTWC RSS (cross-check)",
+   "url": "https://www.metoc.navy.mil/jtwc/rss/jtwc.rss",
+   "http": 200,
+   "latency_s": 2.47,
+   "result": "REACHABLE",
+   "note": "4608 chars"
+  },
+  {
+   "name": "NOAA IBTrACS ACTIVE (cross-check)",
+   "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ACTIVE.list.v04r01.csv",
+   "http": 200,
+   "latency_s": 2.24,
+   "result": "REACHABLE",
+   "note": "21249 bytes"
+  },
+  {
+   "name": "NOAA AviationWeather METAR (validation reference)",
+   "url": "https://aviationweather.gov/api/data/metar",
+   "http": 200,
+   "latency_s": 1.56,
+   "result": "REACHABLE",
+   "note": "valid payload"
+  },
+  {
+   "name": "IBTrACS v04r01 NI (validation reference)",
+   "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.NI.list.v04r01.csv",
+   "http": 200,
+   "latency_s": 1.71,
+   "result": "REACHABLE",
+   "note": "27919356 bytes"
+  },
+  {
+   "name": "Natural Earth 1:10m (validation reference)",
+   "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson",
+   "http": 200,
+   "latency_s": 1.54,
+   "result": "REACHABLE",
+   "note": "3573430 bytes"
+  },
+  {
+   "name": "MARNET / searoute-py (validation reference)",
+   "url": "https://raw.githubusercontent.com/genthalili/searoute-py/main/searoute/data/marnet_searoute.geojson",
+   "http": 200,
+   "latency_s": 1.23,
+   "result": "REACHABLE",
+   "note": "154069 bytes"
+  }
+ ],
+ "bundled": [
+  {
+   "name": "Natural Earth 1:50m land (routing mask)",
+   "file": "Backend/data/coastline/land_50m_indian_ocean.json",
+   "sha256": "d1f4490a97fc2d044e2041b8dd784d636b1edfb539247b20eee2924edd5c7226",
+   "check": "311 features, parsed",
+   "result": "OK"
+  },
+  {
+   "name": "GEBCO 2020 subsets (bathymetry)",
+   "file": "Backend/data/bathymetry/gebco2020_indian_ocean.npz",
+   "sha256": "c49a0592f47abf8d558dfa6ec74faddc58d89ce32bcdecb0456c6f6ea5f03008",
+   "check": "9 grids (singapore, malacca, kutch, khambhat, palk, hormuz, hooghly, babelmandeb, region)",
+   "result": "OK"
+  },
+  {
+   "name": "Vessel profiles",
+   "file": "Backend/data/vessel_profiles.json",
+   "sha256": "6c691c48fa78ae512da287f743d0d1d8bf4e887771b303b88b38e88fdec02cf9",
+   "check": "7 classes",
+   "result": "OK"
+  }
+ ],
+ "runtime_s": 1181.2,
+ "pdf": {
+  "path": "docs/VALIDATION_REPORT.pdf",
+  "status": "ok"
+ }
+}

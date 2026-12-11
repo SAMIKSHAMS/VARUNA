@@ -1,0 +1,3295 @@
+{
+ "generated_at_utc": "2026-10-11T17:51:36.477461+00:00",
+ "runs": [
+  {
+   "route": "Chennai -> Singapore",
+   "case": "container @ service speed, design draft",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 91.4,
+   "fuel_t": 358.0,
+   "cost_usd": 336194,
+   "co2_t": 1114.7,
+   "safety_score": 86.6,
+   "route_risk": 13.4,
+   "mean_sog_kn": 17.36,
+   "weather_effect_h": 3.3,
+   "weather_effect_fuel_t": 12.8,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.963,
+   "port_depth_exceeded": [],
+   "cii_attained": 7.027,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "CACHED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 2.0,
+   "eta_forecast_mismatch_h": 0.52
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "bulk @ service speed, design draft",
+   "inputs": {
+    "ship_type": "bulk",
+    "speed": 13.0,
+    "draft": 14.45
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 127.9,
+   "fuel_t": 159.9,
+   "cost_usd": 179077,
+   "co2_t": 497.9,
+   "safety_score": 86.6,
+   "route_risk": 13.4,
+   "mean_sog_kn": 12.4,
+   "weather_effect_h": 5.9,
+   "weather_effect_fuel_t": 7.4,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.963,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.828,
+   "cii_required": 3.709,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "CACHED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 3,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.1,
+   "eta_forecast_mismatch_h": 1.19
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "tanker @ service speed, design draft",
+   "inputs": {
+    "ship_type": "tanker",
+    "speed": 13.5,
+    "draft": 15.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2980.2,
+   "eta_hours": 124.0,
+   "fuel_t": 211.8,
+   "cost_usd": 312097,
+   "co2_t": 659.5,
+   "safety_score": 87.3,
+   "route_risk": 12.7,
+   "mean_sog_kn": 12.98,
+   "weather_effect_h": 4.8,
+   "weather_effect_fuel_t": 8.2,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.963,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.564,
+   "cii_required": 3.822,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "CACHED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 3,
+   "labels_sharing_recommended_track": [
+    "safest"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "recommended",
+    "safest"
+   ],
+   "compute_s": 0.1,
+   "eta_forecast_mismatch_h": 0.68
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "vlcc @ service speed, design draft",
+   "inputs": {
+    "ship_type": "vlcc",
+    "speed": 13.0,
+    "draft": 22.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2980.2,
+   "eta_hours": 128.3,
+   "fuel_t": 342.1,
+   "cost_usd": 452640,
+   "co2_t": 1065.3,
+   "safety_score": 86.0,
+   "route_risk": 14.0,
+   "mean_sog_kn": 12.54,
+   "weather_effect_h": 4.5,
+   "weather_effect_fuel_t": 12.0,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.945,
+   "port_depth_exceeded": [
+    "Chennai Port",
+    "Port of Singapore"
+   ],
+   "cii_attained": 2.207,
+   "cii_required": 2.129,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "CACHED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 3,
+   "labels_sharing_recommended_track": [
+    "safest"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "recommended",
+    "safest"
+   ],
+   "compute_s": 0.1,
+   "eta_forecast_mismatch_h": 0.7
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "general_cargo @ service speed, design draft",
+   "inputs": {
+    "ship_type": "general_cargo",
+    "speed": 13.0,
+    "draft": 8.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 127.9,
+   "fuel_t": 93.3,
+   "cost_usd": 111124,
+   "co2_t": 290.4,
+   "safety_score": 86.7,
+   "route_risk": 13.3,
+   "mean_sog_kn": 12.4,
+   "weather_effect_h": 5.9,
+   "weather_effect_fuel_t": 4.3,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.965,
+   "port_depth_exceeded": [],
+   "cii_attained": 15.257,
+   "cii_required": 13.615,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "CACHED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 3,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.1,
+   "eta_forecast_mismatch_h": 1.19
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "lng_carrier @ service speed, design draft",
+   "inputs": {
+    "ship_type": "lng_carrier",
+    "speed": 17.0,
+    "draft": 11.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 97.1,
+   "fuel_t": 303.6,
+   "cost_usd": 399719,
+   "co2_t": 834.9,
+   "safety_score": 86.6,
+   "route_risk": 13.4,
+   "mean_sog_kn": 16.33,
+   "weather_effect_h": 3.8,
+   "weather_effect_fuel_t": 12.0,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.965,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.191,
+   "cii_required": 8.586,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "CACHED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 3,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.3,
+   "eta_forecast_mismatch_h": 0.4
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "lpg_carrier @ service speed, design draft",
+   "inputs": {
+    "ship_type": "lpg_carrier",
+    "speed": 15.0,
+    "draft": 12.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 110.1,
+   "fuel_t": 174.4,
+   "cost_usd": 291638,
+   "co2_t": 542.9,
+   "safety_score": 86.6,
+   "route_risk": 13.4,
+   "mean_sog_kn": 14.41,
+   "weather_effect_h": 4.4,
+   "weather_effect_fuel_t": 6.9,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.965,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.223,
+   "cii_required": 6.745,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "CACHED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 3,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.5,
+   "eta_forecast_mismatch_h": 0.4
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "container 12 kn",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 12.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2983.1,
+   "eta_hours": 138.6,
+   "fuel_t": 177.1,
+   "cost_usd": 283079,
+   "co2_t": 551.5,
+   "safety_score": 86.7,
+   "route_risk": 13.3,
+   "mean_sog_kn": 11.62,
+   "weather_effect_h": 4.4,
+   "weather_effect_fuel_t": 5.6,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.95,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.424,
+   "cii_required": 6.338,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "CACHED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 37
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 3,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fuel_efficient"
+   ],
+   "compute_s": 0.5,
+   "eta_forecast_mismatch_h": 1.21
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "container 24 kn",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 24.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 68.7,
+   "fuel_t": 621.8,
+   "cost_usd": 471343,
+   "co2_t": 1936.3,
+   "safety_score": 86.5,
+   "route_risk": 13.5,
+   "mean_sog_kn": 23.1,
+   "weather_effect_h": 2.6,
+   "weather_effect_fuel_t": 23.2,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.963,
+   "port_depth_exceeded": [],
+   "cii_attained": 12.206,
+   "cii_required": 6.338,
+   "cii_band": "E",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "CACHED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 3,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.5,
+   "eta_forecast_mismatch_h": 0.22
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "container draft 10 m",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 10.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 91.4,
+   "fuel_t": 282.8,
+   "cost_usd": 289568,
+   "co2_t": 880.6,
+   "safety_score": 86.6,
+   "route_risk": 13.4,
+   "mean_sog_kn": 17.36,
+   "weather_effect_h": 3.3,
+   "weather_effect_fuel_t": 10.1,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.965,
+   "port_depth_exceeded": [],
+   "cii_attained": 5.551,
+   "cii_required": 6.338,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "CACHED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.5,
+   "eta_forecast_mismatch_h": 0.52
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "vlcc draft 12 m (ballast)",
+   "inputs": {
+    "ship_type": "vlcc",
+    "speed": 13.0,
+    "draft": 12.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 127.9,
+   "fuel_t": 234.8,
+   "cost_usd": 385411,
+   "co2_t": 731.2,
+   "safety_score": 86.6,
+   "route_risk": 13.4,
+   "mean_sog_kn": 12.4,
+   "weather_effect_h": 5.9,
+   "weather_effect_fuel_t": 10.8,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.965,
+   "port_depth_exceeded": [],
+   "cii_attained": 1.536,
+   "cii_required": 2.129,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "CACHED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 3,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.5,
+   "eta_forecast_mismatch_h": 1.19
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "container depart +3 d",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5,
+    "departure_time": "2026-10-14T17:51:36.477461+00:00"
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2980.2,
+   "eta_hours": 91.5,
+   "fuel_t": 358.3,
+   "cost_usd": 336484,
+   "co2_t": 1115.7,
+   "safety_score": 87.2,
+   "route_risk": 12.8,
+   "mean_sog_kn": 17.59,
+   "weather_effect_h": 2.1,
+   "weather_effect_fuel_t": 8.1,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.963,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.933,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "CACHED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 36
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "safest"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "recommended"
+   ],
+   "compute_s": 0.5,
+   "eta_forecast_mismatch_h": 0.15
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "container depart +7 d",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5,
+    "departure_time": "2026-10-18T17:51:36.477461+00:00"
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2937.9,
+   "eta_hours": 90.4,
+   "fuel_t": 354.0,
+   "cost_usd": 332497,
+   "co2_t": 1102.5,
+   "safety_score": 81.0,
+   "route_risk": 19.0,
+   "mean_sog_kn": 17.55,
+   "weather_effect_h": 2.3,
+   "weather_effect_fuel_t": 8.9,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.963,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.95,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "CACHED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.583,
+   "beyond_horizon_points": 15,
+   "weather_sources": {
+    "forecast": 21,
+    "beyond_horizon": 15
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 3,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.5,
+   "eta_forecast_mismatch_h": 0.04
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "INVALID bulk @ 18 kn",
+   "inputs": {
+    "ship_type": "bulk",
+    "speed": 18.0,
+    "draft": 14.0
+   },
+   "rejected": "Operating speed 18 kn is outside the Bulk carrier (Kamsarmax ~82,000 DWT) range 7-15 kn"
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "case": "INVALID container draft 16 m",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 16.0
+   },
+   "rejected": "Draft 16 m is outside the Container ship (~8,500 TEU) range 9 m (ballast) - 14.5 m (summer draft)"
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "container @ service speed, design draft",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 142.6,
+   "fuel_t": 558.5,
+   "cost_usd": 524509,
+   "co2_t": 1739.1,
+   "safety_score": 86.9,
+   "route_risk": 13.1,
+   "mean_sog_kn": 17.27,
+   "weather_effect_h": 5.8,
+   "weather_effect_fuel_t": 22.7,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.974,
+   "port_depth_exceeded": [],
+   "cii_attained": 7.063,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "CACHED",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 51
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.8,
+   "eta_forecast_mismatch_h": 0.54
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "bulk @ service speed, design draft",
+   "inputs": {
+    "ship_type": "bulk",
+    "speed": 13.0,
+    "draft": 14.45
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 197.9,
+   "fuel_t": 247.4,
+   "cost_usd": 277097,
+   "co2_t": 770.4,
+   "safety_score": 87.1,
+   "route_risk": 12.9,
+   "mean_sog_kn": 12.44,
+   "weather_effect_h": 8.5,
+   "weather_effect_fuel_t": 10.6,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.974,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.816,
+   "cii_required": 3.709,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 51
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 2.1,
+   "eta_forecast_mismatch_h": 0.4
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "tanker @ service speed, design draft",
+   "inputs": {
+    "ship_type": "tanker",
+    "speed": 13.5,
+    "draft": 15.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 190.4,
+   "fuel_t": 325.3,
+   "cost_usd": 479388,
+   "co2_t": 1013.0,
+   "safety_score": 87.1,
+   "route_risk": 12.9,
+   "mean_sog_kn": 12.93,
+   "weather_effect_h": 8.0,
+   "weather_effect_fuel_t": 13.7,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.973,
+   "port_depth_exceeded": [
+    "Mumbai Port"
+   ],
+   "cii_attained": 3.577,
+   "cii_required": 3.822,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 51
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.9,
+   "eta_forecast_mismatch_h": 0.22
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "vlcc @ service speed, design draft",
+   "inputs": {
+    "ship_type": "vlcc",
+    "speed": 13.0,
+    "draft": 22.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4603.1,
+   "eta_hours": 199.2,
+   "fuel_t": 531.3,
+   "cost_usd": 702939,
+   "co2_t": 1654.4,
+   "safety_score": 83.8,
+   "route_risk": 16.2,
+   "mean_sog_kn": 12.48,
+   "weather_effect_h": 8.0,
+   "weather_effect_fuel_t": 21.4,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.969,
+   "port_depth_exceeded": [
+    "Mumbai Port",
+    "Port of Singapore"
+   ],
+   "cii_attained": 2.219,
+   "cii_required": 2.129,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 53
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 1.2,
+   "eta_forecast_mismatch_h": 0.44
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "general_cargo @ service speed, design draft",
+   "inputs": {
+    "ship_type": "general_cargo",
+    "speed": 13.0,
+    "draft": 8.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 197.9,
+   "fuel_t": 144.3,
+   "cost_usd": 171949,
+   "co2_t": 449.4,
+   "safety_score": 87.1,
+   "route_risk": 12.9,
+   "mean_sog_kn": 12.44,
+   "weather_effect_h": 8.5,
+   "weather_effect_fuel_t": 6.2,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.976,
+   "port_depth_exceeded": [],
+   "cii_attained": 15.21,
+   "cii_required": 13.615,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 51
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.7,
+   "eta_forecast_mismatch_h": 0.4
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "lng_carrier @ service speed, design draft",
+   "inputs": {
+    "ship_type": "lng_carrier",
+    "speed": 17.0,
+    "draft": 11.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 150.6,
+   "fuel_t": 470.7,
+   "cost_usd": 619745,
+   "co2_t": 1294.4,
+   "safety_score": 87.0,
+   "route_risk": 13.0,
+   "mean_sog_kn": 16.35,
+   "weather_effect_h": 5.8,
+   "weather_effect_fuel_t": 18.1,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.976,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.185,
+   "cii_required": 8.586,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 51
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.8,
+   "eta_forecast_mismatch_h": 0.47
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "lpg_carrier @ service speed, design draft",
+   "inputs": {
+    "ship_type": "lpg_carrier",
+    "speed": 15.0,
+    "draft": 12.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 171.4,
+   "fuel_t": 271.4,
+   "cost_usd": 453877,
+   "co2_t": 845.0,
+   "safety_score": 87.0,
+   "route_risk": 13.0,
+   "mean_sog_kn": 14.37,
+   "weather_effect_h": 7.2,
+   "weather_effect_fuel_t": 11.4,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.976,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.239,
+   "cii_required": 6.745,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 51
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.8,
+   "eta_forecast_mismatch_h": 0.49
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "container 12 kn",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 12.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 214.5,
+   "fuel_t": 274.1,
+   "cost_usd": 438090,
+   "co2_t": 853.6,
+   "safety_score": 87.1,
+   "route_risk": 12.9,
+   "mean_sog_kn": 11.48,
+   "weather_effect_h": 9.3,
+   "weather_effect_fuel_t": 11.9,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.974,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.466,
+   "cii_required": 6.338,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 51
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.7,
+   "eta_forecast_mismatch_h": 0.38
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "container 24 kn",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 24.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 106.3,
+   "fuel_t": 962.6,
+   "cost_usd": 729695,
+   "co2_t": 2997.6,
+   "safety_score": 87.1,
+   "route_risk": 12.9,
+   "mean_sog_kn": 23.16,
+   "weather_effect_h": 3.7,
+   "weather_effect_fuel_t": 33.5,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.974,
+   "port_depth_exceeded": [],
+   "cii_attained": 12.174,
+   "cii_required": 6.338,
+   "cii_band": "E",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 51
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.8,
+   "eta_forecast_mismatch_h": 0.24
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "container draft 10 m",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 10.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 142.6,
+   "fuel_t": 441.2,
+   "cost_usd": 451767,
+   "co2_t": 1373.8,
+   "safety_score": 86.9,
+   "route_risk": 13.1,
+   "mean_sog_kn": 17.27,
+   "weather_effect_h": 5.8,
+   "weather_effect_fuel_t": 17.9,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.976,
+   "port_depth_exceeded": [],
+   "cii_attained": 5.579,
+   "cii_required": 6.338,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 51
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.8,
+   "eta_forecast_mismatch_h": 0.54
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "vlcc draft 12 m (ballast)",
+   "inputs": {
+    "ship_type": "vlcc",
+    "speed": 13.0,
+    "draft": 12.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 197.9,
+   "fuel_t": 363.3,
+   "cost_usd": 596370,
+   "co2_t": 1131.4,
+   "safety_score": 87.1,
+   "route_risk": 12.9,
+   "mean_sog_kn": 12.44,
+   "weather_effect_h": 8.5,
+   "weather_effect_fuel_t": 15.6,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.976,
+   "port_depth_exceeded": [],
+   "cii_attained": 1.532,
+   "cii_required": 2.129,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 51
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.8,
+   "eta_forecast_mismatch_h": 0.4
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "container depart +3 d",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5,
+    "departure_time": "2026-10-14T17:51:36.477461+00:00"
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 141.2,
+   "fuel_t": 553.0,
+   "cost_usd": 519307,
+   "co2_t": 1721.9,
+   "safety_score": 87.1,
+   "route_risk": 12.9,
+   "mean_sog_kn": 17.44,
+   "weather_effect_h": 4.4,
+   "weather_effect_fuel_t": 17.2,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.974,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.993,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 51
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.8,
+   "eta_forecast_mismatch_h": 0.07
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "container depart +7 d",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5,
+    "departure_time": "2026-10-18T17:51:36.477461+00:00"
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 4560.3,
+   "eta_hours": 137.8,
+   "fuel_t": 539.8,
+   "cost_usd": 506958,
+   "co2_t": 1681.0,
+   "safety_score": 75.6,
+   "route_risk": 24.4,
+   "mean_sog_kn": 17.87,
+   "weather_effect_h": 1.0,
+   "weather_effect_fuel_t": 4.0,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.974,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.827,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.353,
+   "beyond_horizon_points": 33,
+   "weather_sources": {
+    "forecast": 18,
+    "beyond_horizon": 33
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.9,
+   "eta_forecast_mismatch_h": 0.02
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "INVALID bulk @ 18 kn",
+   "inputs": {
+    "ship_type": "bulk",
+    "speed": 18.0,
+    "draft": 14.0
+   },
+   "rejected": "Operating speed 18 kn is outside the Bulk carrier (Kamsarmax ~82,000 DWT) range 7-15 kn"
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "case": "INVALID container draft 16 m",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 16.0
+   },
+   "rejected": "Draft 16 m is outside the Container ship (~8,500 TEU) range 9 m (ballast) - 14.5 m (summer draft)"
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "container @ service speed, design draft",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 51.9,
+   "fuel_t": 203.2,
+   "cost_usd": 190849,
+   "co2_t": 632.8,
+   "safety_score": 86.5,
+   "route_risk": 13.5,
+   "mean_sog_kn": 17.48,
+   "weather_effect_h": 1.5,
+   "weather_effect_fuel_t": 5.9,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.947,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.978,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 18
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.3,
+   "eta_forecast_mismatch_h": 0.05
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "bulk @ service speed, design draft",
+   "inputs": {
+    "ship_type": "bulk",
+    "speed": 13.0,
+    "draft": 14.45
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 71.6,
+   "fuel_t": 89.5,
+   "cost_usd": 100198,
+   "co2_t": 278.6,
+   "safety_score": 86.6,
+   "route_risk": 13.4,
+   "mean_sog_kn": 12.67,
+   "weather_effect_h": 1.8,
+   "weather_effect_fuel_t": 2.3,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.947,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.746,
+   "cii_required": 3.709,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 18
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.3,
+   "eta_forecast_mismatch_h": 0.11
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "tanker @ service speed, design draft",
+   "inputs": {
+    "ship_type": "tanker",
+    "speed": 13.5,
+    "draft": 15.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 69.0,
+   "fuel_t": 117.9,
+   "cost_usd": 173727,
+   "co2_t": 367.1,
+   "safety_score": 86.6,
+   "route_risk": 13.4,
+   "mean_sog_kn": 13.14,
+   "weather_effect_h": 1.8,
+   "weather_effect_fuel_t": 3.1,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.947,
+   "port_depth_exceeded": [
+    "Mumbai Port"
+   ],
+   "cii_attained": 3.52,
+   "cii_required": 3.822,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 18
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.3,
+   "eta_forecast_mismatch_h": 0.06
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "vlcc @ service speed, design draft",
+   "inputs": {
+    "ship_type": "vlcc",
+    "speed": 13.0,
+    "draft": 22.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1722.3,
+   "eta_hours": 73.0,
+   "fuel_t": 194.6,
+   "cost_usd": 257486,
+   "co2_t": 606.0,
+   "safety_score": 81.4,
+   "route_risk": 18.6,
+   "mean_sog_kn": 12.74,
+   "weather_effect_h": 1.4,
+   "weather_effect_fuel_t": 3.8,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.954,
+   "port_depth_exceeded": [
+    "Mumbai Port",
+    "Port of Colombo"
+   ],
+   "cii_attained": 2.172,
+   "cii_required": 2.129,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 20
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.3,
+   "eta_forecast_mismatch_h": 0.14
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "general_cargo @ service speed, design draft",
+   "inputs": {
+    "ship_type": "general_cargo",
+    "speed": 13.0,
+    "draft": 8.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 71.6,
+   "fuel_t": 52.2,
+   "cost_usd": 62177,
+   "co2_t": 162.5,
+   "safety_score": 86.6,
+   "route_risk": 13.4,
+   "mean_sog_kn": 12.67,
+   "weather_effect_h": 1.8,
+   "weather_effect_fuel_t": 1.3,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.95,
+   "port_depth_exceeded": [],
+   "cii_attained": 14.934,
+   "cii_required": 13.615,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 18
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.3,
+   "eta_forecast_mismatch_h": 0.11
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "lng_carrier @ service speed, design draft",
+   "inputs": {
+    "ship_type": "lng_carrier",
+    "speed": 17.0,
+    "draft": 11.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 54.8,
+   "fuel_t": 171.4,
+   "cost_usd": 225611,
+   "co2_t": 471.2,
+   "safety_score": 86.6,
+   "route_risk": 13.4,
+   "mean_sog_kn": 16.54,
+   "weather_effect_h": 1.5,
+   "weather_effect_fuel_t": 4.7,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.95,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.113,
+   "cii_required": 8.586,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 18
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.3,
+   "eta_forecast_mismatch_h": 0.03
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "lpg_carrier @ service speed, design draft",
+   "inputs": {
+    "ship_type": "lpg_carrier",
+    "speed": 15.0,
+    "draft": 12.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 62.1,
+   "fuel_t": 98.3,
+   "cost_usd": 164457,
+   "co2_t": 306.2,
+   "safety_score": 86.5,
+   "route_risk": 13.5,
+   "mean_sog_kn": 14.6,
+   "weather_effect_h": 1.6,
+   "weather_effect_fuel_t": 2.6,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.95,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.139,
+   "cii_required": 6.745,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 18
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.3,
+   "eta_forecast_mismatch_h": 0.15
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "container 12 kn",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 12.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 77.5,
+   "fuel_t": 99.0,
+   "cost_usd": 158204,
+   "co2_t": 308.2,
+   "safety_score": 86.6,
+   "route_risk": 13.4,
+   "mean_sog_kn": 11.71,
+   "weather_effect_h": 1.9,
+   "weather_effect_fuel_t": 2.4,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.947,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.399,
+   "cii_required": 6.338,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 18
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.3,
+   "eta_forecast_mismatch_h": 0.16
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "container 24 kn",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 24.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 39.0,
+   "fuel_t": 353.0,
+   "cost_usd": 267568,
+   "co2_t": 1099.2,
+   "safety_score": 86.6,
+   "route_risk": 13.4,
+   "mean_sog_kn": 23.26,
+   "weather_effect_h": 1.2,
+   "weather_effect_fuel_t": 10.8,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.947,
+   "port_depth_exceeded": [],
+   "cii_attained": 12.121,
+   "cii_required": 6.338,
+   "cii_band": "E",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 18
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.3,
+   "eta_forecast_mismatch_h": 0.01
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "container draft 10 m",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 10.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 51.9,
+   "fuel_t": 160.5,
+   "cost_usd": 164380,
+   "co2_t": 499.9,
+   "safety_score": 86.5,
+   "route_risk": 13.5,
+   "mean_sog_kn": 17.48,
+   "weather_effect_h": 1.5,
+   "weather_effect_fuel_t": 4.7,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.95,
+   "port_depth_exceeded": [],
+   "cii_attained": 5.512,
+   "cii_required": 6.338,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 18
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.3,
+   "eta_forecast_mismatch_h": 0.05
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "vlcc draft 12 m (ballast)",
+   "inputs": {
+    "ship_type": "vlcc",
+    "speed": 13.0,
+    "draft": 12.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 71.6,
+   "fuel_t": 131.4,
+   "cost_usd": 215649,
+   "co2_t": 409.1,
+   "safety_score": 86.6,
+   "route_risk": 13.4,
+   "mean_sog_kn": 12.67,
+   "weather_effect_h": 1.8,
+   "weather_effect_fuel_t": 3.3,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.95,
+   "port_depth_exceeded": [],
+   "cii_attained": 1.504,
+   "cii_required": 2.129,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 18
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.3,
+   "eta_forecast_mismatch_h": 0.11
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "container depart +3 d",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5,
+    "departure_time": "2026-10-14T17:51:36.477461+00:00"
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 51.2,
+   "fuel_t": 200.6,
+   "cost_usd": 188392,
+   "co2_t": 624.7,
+   "safety_score": 86.5,
+   "route_risk": 13.5,
+   "mean_sog_kn": 17.71,
+   "weather_effect_h": 0.8,
+   "weather_effect_fuel_t": 3.3,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.947,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.889,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 18
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.2,
+   "eta_forecast_mismatch_h": 0.01
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "container depart +7 d",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5,
+    "departure_time": "2026-10-18T17:51:36.477461+00:00"
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 1679.4,
+   "eta_hours": 51.2,
+   "fuel_t": 200.7,
+   "cost_usd": 188463,
+   "co2_t": 624.9,
+   "safety_score": 86.6,
+   "route_risk": 13.4,
+   "mean_sog_kn": 17.7,
+   "weather_effect_h": 0.9,
+   "weather_effect_fuel_t": 3.4,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.947,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.891,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 18
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.3,
+   "eta_forecast_mismatch_h": 0.03
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "INVALID bulk @ 18 kn",
+   "inputs": {
+    "ship_type": "bulk",
+    "speed": 18.0,
+    "draft": 14.0
+   },
+   "rejected": "Operating speed 18 kn is outside the Bulk carrier (Kamsarmax ~82,000 DWT) range 7-15 kn"
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "case": "INVALID container draft 16 m",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 16.0
+   },
+   "rejected": "Draft 16 m is outside the Container ship (~8,500 TEU) range 9 m (ballast) - 14.5 m (summer draft)"
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "container @ service speed, design draft",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 90.2,
+   "fuel_t": 353.2,
+   "cost_usd": 331745,
+   "co2_t": 1100.0,
+   "safety_score": 86.6,
+   "route_risk": 13.4,
+   "mean_sog_kn": 17.8,
+   "weather_effect_h": 1.0,
+   "weather_effect_fuel_t": 4.0,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.853,
+   "cii_required": 6.338,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 35
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.4,
+   "eta_forecast_mismatch_h": 0.04
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "bulk @ service speed, design draft",
+   "inputs": {
+    "ship_type": "bulk",
+    "speed": 13.0,
+    "draft": 14.45
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 124.0,
+   "fuel_t": 155.0,
+   "cost_usd": 173565,
+   "co2_t": 482.6,
+   "safety_score": 86.7,
+   "route_risk": 13.3,
+   "mean_sog_kn": 12.95,
+   "weather_effect_h": 0.5,
+   "weather_effect_fuel_t": 0.6,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.667,
+   "cii_required": 3.709,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 35
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.4,
+   "eta_forecast_mismatch_h": 0.16
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "tanker @ service speed, design draft",
+   "inputs": {
+    "ship_type": "tanker",
+    "speed": 13.5,
+    "draft": 15.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2980.7,
+   "eta_hours": 119.4,
+   "fuel_t": 203.9,
+   "cost_usd": 300470,
+   "co2_t": 634.9,
+   "safety_score": 86.8,
+   "route_risk": 13.2,
+   "mean_sog_kn": 13.48,
+   "weather_effect_h": 0.1,
+   "weather_effect_fuel_t": 0.2,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.963,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.43,
+   "cii_required": 3.822,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 35
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fuel_efficient"
+   ],
+   "compute_s": 0.4,
+   "eta_forecast_mismatch_h": 0.24
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "vlcc @ service speed, design draft",
+   "inputs": {
+    "ship_type": "vlcc",
+    "speed": 13.0,
+    "draft": 22.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 124.0,
+   "fuel_t": 330.6,
+   "cost_usd": 437423,
+   "co2_t": 1029.5,
+   "safety_score": 85.2,
+   "route_risk": 14.8,
+   "mean_sog_kn": 12.95,
+   "weather_effect_h": 0.5,
+   "weather_effect_fuel_t": 1.4,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.95,
+   "port_depth_exceeded": [
+    "Port of Singapore",
+    "Port of Colombo"
+   ],
+   "cii_attained": 2.138,
+   "cii_required": 2.129,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 35
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.4,
+   "eta_forecast_mismatch_h": 0.16
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "general_cargo @ service speed, design draft",
+   "inputs": {
+    "ship_type": "general_cargo",
+    "speed": 13.0,
+    "draft": 8.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 124.0,
+   "fuel_t": 90.4,
+   "cost_usd": 107703,
+   "co2_t": 281.5,
+   "safety_score": 86.7,
+   "route_risk": 13.3,
+   "mean_sog_kn": 12.95,
+   "weather_effect_h": 0.5,
+   "weather_effect_fuel_t": 0.4,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.963,
+   "port_depth_exceeded": [],
+   "cii_attained": 14.616,
+   "cii_required": 13.615,
+   "cii_band": "D",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 35
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.4,
+   "eta_forecast_mismatch_h": 0.16
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "lng_carrier @ service speed, design draft",
+   "inputs": {
+    "ship_type": "lng_carrier",
+    "speed": 17.0,
+    "draft": 11.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 95.8,
+   "fuel_t": 299.4,
+   "cost_usd": 394208,
+   "co2_t": 823.3,
+   "safety_score": 86.7,
+   "route_risk": 13.3,
+   "mean_sog_kn": 16.75,
+   "weather_effect_h": 1.4,
+   "weather_effect_fuel_t": 4.4,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.035,
+   "cii_required": 8.586,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 35
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.4,
+   "eta_forecast_mismatch_h": 0.17
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "lpg_carrier @ service speed, design draft",
+   "inputs": {
+    "ship_type": "lpg_carrier",
+    "speed": 15.0,
+    "draft": 12.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 107.8,
+   "fuel_t": 170.6,
+   "cost_usd": 285374,
+   "co2_t": 531.3,
+   "safety_score": 86.7,
+   "route_risk": 13.3,
+   "mean_sog_kn": 14.89,
+   "weather_effect_h": 0.8,
+   "weather_effect_fuel_t": 1.2,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.018,
+   "cii_required": 6.745,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 35
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.5,
+   "eta_forecast_mismatch_h": 0.26
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "container 12 kn",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 12.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 132.9,
+   "fuel_t": 169.8,
+   "cost_usd": 271385,
+   "co2_t": 528.8,
+   "safety_score": 86.7,
+   "route_risk": 13.3,
+   "mean_sog_kn": 12.08,
+   "weather_effect_h": -0.9,
+   "weather_effect_fuel_t": -1.1,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 3.294,
+   "cii_required": 6.338,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 35
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.4,
+   "eta_forecast_mismatch_h": 0.36
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "container 24 kn",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 24.0,
+    "draft": 14.5
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 67.6,
+   "fuel_t": 611.9,
+   "cost_usd": 463863,
+   "co2_t": 1905.5,
+   "safety_score": 86.7,
+   "route_risk": 13.3,
+   "mean_sog_kn": 23.75,
+   "weather_effect_h": 0.7,
+   "weather_effect_fuel_t": 6.3,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 11.872,
+   "cii_required": 6.338,
+   "cii_band": "E",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 35
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.4,
+   "eta_forecast_mismatch_h": 0.23
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "container draft 10 m",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 10.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 90.2,
+   "fuel_t": 279.0,
+   "cost_usd": 285737,
+   "co2_t": 868.9,
+   "safety_score": 86.6,
+   "route_risk": 13.4,
+   "mean_sog_kn": 17.8,
+   "weather_effect_h": 1.0,
+   "weather_effect_fuel_t": 3.2,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.963,
+   "port_depth_exceeded": [],
+   "cii_attained": 5.414,
+   "cii_required": 6.338,
+   "cii_band": "B",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 35
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.4,
+   "eta_forecast_mismatch_h": 0.04
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "vlcc draft 12 m (ballast)",
+   "inputs": {
+    "ship_type": "vlcc",
+    "speed": 13.0,
+    "draft": 12.0
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 124.0,
+   "fuel_t": 227.6,
+   "cost_usd": 373547,
+   "co2_t": 708.7,
+   "safety_score": 86.7,
+   "route_risk": 13.3,
+   "mean_sog_kn": 12.95,
+   "weather_effect_h": 0.5,
+   "weather_effect_fuel_t": 0.9,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 1.472,
+   "cii_required": 2.129,
+   "cii_band": "A",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 35
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.4,
+   "eta_forecast_mismatch_h": 0.16
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "container depart +3 d",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5,
+    "departure_time": "2026-10-14T17:51:36.477461+00:00"
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 87.2,
+   "fuel_t": 341.5,
+   "cost_usd": 320752,
+   "co2_t": 1063.5,
+   "safety_score": 86.7,
+   "route_risk": 13.3,
+   "mean_sog_kn": 18.41,
+   "weather_effect_h": -2.0,
+   "weather_effect_fuel_t": -7.7,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.626,
+   "cii_required": 6.338,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 1.0,
+   "beyond_horizon_points": 0,
+   "weather_sources": {
+    "forecast": 35
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.4,
+   "eta_forecast_mismatch_h": 0.14
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "container depart +7 d",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 14.5,
+    "departure_time": "2026-10-18T17:51:36.477461+00:00"
+   },
+   "land_crossings_all_labels": 0,
+   "distance_km": 2972.5,
+   "eta_hours": 88.6,
+   "fuel_t": 346.8,
+   "cost_usd": 325729,
+   "co2_t": 1080.0,
+   "safety_score": 78.9,
+   "route_risk": 21.1,
+   "mean_sog_kn": 18.12,
+   "weather_effect_h": -0.6,
+   "weather_effect_fuel_t": -2.4,
+   "draft_status": "PASS_OPEN_WATER",
+   "draft_verified_fraction": 0.962,
+   "port_depth_exceeded": [],
+   "cii_attained": 6.729,
+   "cii_required": 6.338,
+   "cii_band": "C",
+   "cii_note": "Indicative voyage carbon intensity (not an IMO CII rating)",
+   "weather_mode": "LIVE",
+   "cyclone_mode": "LIVE",
+   "weather_coverage": 0.6,
+   "beyond_horizon_points": 14,
+   "weather_sources": {
+    "forecast": 21,
+    "beyond_horizon": 14
+   },
+   "marine_horizon_end_utc": "2026-10-20T23:00:00+00:00",
+   "distinct_candidates": 4,
+   "labels_sharing_recommended_track": [
+    "safest",
+    "fastest",
+    "efficient"
+   ],
+   "live_cyclones": 0,
+   "recommended_generated_by": [
+    "fastest"
+   ],
+   "compute_s": 0.4,
+   "eta_forecast_mismatch_h": 0.13
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "INVALID bulk @ 18 kn",
+   "inputs": {
+    "ship_type": "bulk",
+    "speed": 18.0,
+    "draft": 14.0
+   },
+   "rejected": "Operating speed 18 kn is outside the Bulk carrier (Kamsarmax ~82,000 DWT) range 7-15 kn"
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "case": "INVALID container draft 16 m",
+   "inputs": {
+    "ship_type": "container",
+    "speed": 18.0,
+    "draft": 16.0
+   },
+   "rejected": "Draft 16 m is outside the Container ship (~8,500 TEU) range 9 m (ballast) - 14.5 m (summer draft)"
+  }
+ ],
+ "checks": [
+  {
+   "check": "Chennai -> Singapore: zero land crossings (all labels, all runs)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Chennai -> Singapore: speed change re-planned the track (ETA still ordered)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Chennai -> Singapore: draft 10 -> 14.5 m raises fuel (same track)",
+   "result": "PASS",
+   "detail": "(282.8 / 358.0 t)"
+  },
+  {
+   "check": "Chennai -> Singapore: ship type changes fuel and CO2",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Chennai -> Singapore: CII uses each type's own reference line",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Chennai -> Singapore: departure shift changes forecast-at-ETA conditions",
+   "result": "PASS",
+   "detail": "(weather fuel effect now/+3d/+7d: 12.8 / 8.1 / 8.9 t; beyond-horizon points: 0 / 0 / 15)"
+  },
+  {
+   "check": "Chennai -> Singapore: >= 2 distinct candidate tracks",
+   "result": "PASS",
+   "detail": "(4)"
+  },
+  {
+   "check": "Chennai -> Singapore: ship types whose recommended track differs from the container's",
+   "result": "INFO",
+   "detail": "tanker, vlcc"
+  },
+  {
+   "check": "Chennai -> Singapore: impossible speed / draft rejected (HTTP 422)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Mumbai -> Singapore: zero land crossings (all labels, all runs)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Mumbai -> Singapore: speed 12->18->24 kn lowers ETA",
+   "result": "PASS",
+   "detail": "(214.5 / 142.6 / 106.3 h)"
+  },
+  {
+   "check": "Mumbai -> Singapore: speed 12->18->24 kn raises voyage fuel",
+   "result": "PASS",
+   "detail": "(274.1 / 558.5 / 962.6 t)"
+  },
+  {
+   "check": "Mumbai -> Singapore: draft 10 -> 14.5 m raises fuel (same track)",
+   "result": "PASS",
+   "detail": "(441.2 / 558.5 t)"
+  },
+  {
+   "check": "Mumbai -> Singapore: ship type changes fuel and CO2",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Mumbai -> Singapore: CII uses each type's own reference line",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Mumbai -> Singapore: departure shift changes forecast-at-ETA conditions",
+   "result": "PASS",
+   "detail": "(weather fuel effect now/+3d/+7d: 22.7 / 17.2 / 4.0 t; beyond-horizon points: 0 / 0 / 33)"
+  },
+  {
+   "check": "Mumbai -> Singapore: >= 2 distinct candidate tracks",
+   "result": "PASS",
+   "detail": "(4)"
+  },
+  {
+   "check": "Mumbai -> Singapore: ship types whose recommended track differs from the container's",
+   "result": "INFO",
+   "detail": "vlcc"
+  },
+  {
+   "check": "Mumbai -> Singapore: impossible speed / draft rejected (HTTP 422)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Mumbai -> Colombo: zero land crossings (all labels, all runs)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Mumbai -> Colombo: speed 12->18->24 kn lowers ETA",
+   "result": "PASS",
+   "detail": "(77.5 / 51.9 / 39.0 h)"
+  },
+  {
+   "check": "Mumbai -> Colombo: speed 12->18->24 kn raises voyage fuel",
+   "result": "PASS",
+   "detail": "(99.0 / 203.2 / 353.0 t)"
+  },
+  {
+   "check": "Mumbai -> Colombo: draft 10 -> 14.5 m raises fuel (same track)",
+   "result": "PASS",
+   "detail": "(160.5 / 203.2 t)"
+  },
+  {
+   "check": "Mumbai -> Colombo: ship type changes fuel and CO2",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Mumbai -> Colombo: CII uses each type's own reference line",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Mumbai -> Colombo: departure shift changes forecast-at-ETA conditions",
+   "result": "PASS",
+   "detail": "(weather fuel effect now/+3d/+7d: 5.9 / 3.3 / 3.4 t; beyond-horizon points: 0 / 0 / 0)"
+  },
+  {
+   "check": "Mumbai -> Colombo: >= 2 distinct candidate tracks",
+   "result": "PASS",
+   "detail": "(4)"
+  },
+  {
+   "check": "Mumbai -> Colombo: ship types whose recommended track differs from the container's",
+   "result": "INFO",
+   "detail": "vlcc"
+  },
+  {
+   "check": "Mumbai -> Colombo: impossible speed / draft rejected (HTTP 422)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Singapore -> Colombo: zero land crossings (all labels, all runs)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Singapore -> Colombo: speed 12->18->24 kn lowers ETA",
+   "result": "PASS",
+   "detail": "(132.9 / 90.2 / 67.6 h)"
+  },
+  {
+   "check": "Singapore -> Colombo: speed 12->18->24 kn raises voyage fuel",
+   "result": "PASS",
+   "detail": "(169.8 / 353.2 / 611.9 t)"
+  },
+  {
+   "check": "Singapore -> Colombo: draft 10 -> 14.5 m raises fuel (same track)",
+   "result": "PASS",
+   "detail": "(279.0 / 353.2 t)"
+  },
+  {
+   "check": "Singapore -> Colombo: ship type changes fuel and CO2",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Singapore -> Colombo: CII uses each type's own reference line",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Singapore -> Colombo: departure shift changes forecast-at-ETA conditions",
+   "result": "PASS",
+   "detail": "(weather fuel effect now/+3d/+7d: 4.0 / -7.7 / -2.4 t; beyond-horizon points: 0 / 0 / 14)"
+  },
+  {
+   "check": "Singapore -> Colombo: >= 2 distinct candidate tracks",
+   "result": "PASS",
+   "detail": "(4)"
+  },
+  {
+   "check": "Singapore -> Colombo: ship types whose recommended track differs from the container's",
+   "result": "INFO",
+   "detail": "tanker"
+  },
+  {
+   "check": "Singapore -> Colombo: impossible speed / draft rejected (HTTP 422)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Chennai -> Singapore: no cyclone - no unnecessary detour (<= 5% longer than static)",
+   "result": "PASS",
+   "detail": "(2937.9 vs 2937.9 km)"
+  },
+  {
+   "check": "Chennai -> Singapore: severe cyclone - Varuna max risk below severe threshold, static at/above it",
+   "result": "PASS",
+   "detail": "(static 100.0, varuna 39.3)"
+  },
+  {
+   "check": "Mumbai -> Singapore: no cyclone - no unnecessary detour (<= 5% longer than static)",
+   "result": "PASS",
+   "detail": "(4560.3 vs 4560.3 km)"
+  },
+  {
+   "check": "Mumbai -> Singapore: severe cyclone - Varuna max risk below severe threshold, static at/above it",
+   "result": "PASS",
+   "detail": "(static 100.0, varuna 0.0)"
+  },
+  {
+   "check": "Mumbai -> Colombo: no cyclone - no unnecessary detour (<= 5% longer than static)",
+   "result": "PASS",
+   "detail": "(1679.4 vs 1679.4 km)"
+  },
+  {
+   "check": "Mumbai -> Colombo: severe cyclone - Varuna max risk below severe threshold, static at/above it",
+   "result": "PASS",
+   "detail": "(static 100.0, varuna 17.9)"
+  },
+  {
+   "check": "Singapore -> Colombo: no cyclone - no unnecessary detour (<= 5% longer than static)",
+   "result": "PASS",
+   "detail": "(2972.5 vs 2972.5 km)"
+  },
+  {
+   "check": "Singapore -> Colombo: severe cyclone - Varuna max risk below severe threshold, static at/above it",
+   "result": "PASS",
+   "detail": "(static 100.0, varuna 15.8)"
+  }
+ ],
+ "baseline": [
+  {
+   "route": "Chennai -> Singapore",
+   "scenario": "none",
+   "static": {
+    "distance_km": 2937.9,
+    "eta_hours": 91.4,
+    "fuel_tons": 358.0,
+    "safety_score": 86.6,
+    "max_cyclone_risk": 0.0,
+    "hazard_exposure_risk_hours": 0.0,
+    "gale_exposure_hours": 0.0
+   },
+   "varuna": {
+    "distance_km": 2937.9,
+    "eta_hours": 91.4,
+    "fuel_tons": 358.0,
+    "safety_score": 86.6,
+    "max_cyclone_risk": 0.0,
+    "hazard_exposure_risk_hours": 0.0,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 0.5
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "scenario": "mild",
+   "static": {
+    "distance_km": 2937.9,
+    "eta_hours": 91.4,
+    "fuel_tons": 358.0,
+    "safety_score": 82.0,
+    "max_cyclone_risk": 43.9,
+    "hazard_exposure_risk_hours": 8.53,
+    "gale_exposure_hours": 0.0
+   },
+   "varuna": {
+    "distance_km": 3011.2,
+    "eta_hours": 93.5,
+    "fuel_tons": 366.2,
+    "safety_score": 85.6,
+    "max_cyclone_risk": 22.6,
+    "hazard_exposure_risk_hours": 4.01,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 2.7,
+   "reroute": {
+    "action": "REROUTE",
+    "response_s": 2.7,
+    "after": {
+     "distance_km": [
+      2937.9,
+      3069.0
+     ],
+     "eta_hours": [
+      91.4,
+      95.2
+     ],
+     "fuel_tons": [
+      358.0,
+      372.7
+     ],
+     "cost_usd": [
+      336195,
+      350056
+     ],
+     "safety_score": [
+      82.6,
+      86.3
+     ],
+     "max_cyclone_risk": [
+      43.0,
+      21.5
+     ],
+     "hazard_exposure_risk_hours": [
+      7.64,
+      2.74
+     ],
+     "gale_exposure_hours": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "route": "Chennai -> Singapore",
+   "scenario": "severe",
+   "static": {
+    "distance_km": 2937.9,
+    "eta_hours": 97.0,
+    "fuel_tons": 378.0,
+    "safety_score": 69.7,
+    "max_cyclone_risk": 100.0,
+    "hazard_exposure_risk_hours": 26.88,
+    "gale_exposure_hours": 20.84
+   },
+   "varuna": {
+    "distance_km": 3916.7,
+    "eta_hours": 121.6,
+    "fuel_tons": 476.4,
+    "safety_score": 84.5,
+    "max_cyclone_risk": 39.3,
+    "hazard_exposure_risk_hours": 9.1,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 2.2,
+   "reroute": {
+    "action": "REROUTE",
+    "response_s": 2.7,
+    "after": {
+     "distance_km": [
+      2937.9,
+      3936.6
+     ],
+     "eta_hours": [
+      97.0,
+      121.9
+     ],
+     "fuel_tons": [
+      378.0,
+      477.5
+     ],
+     "cost_usd": [
+      355585,
+      448457
+     ],
+     "safety_score": [
+      69.4,
+      85.1
+     ],
+     "max_cyclone_risk": [
+      100.0,
+      38.6
+     ],
+     "hazard_exposure_risk_hours": [
+      26.33,
+      8.47
+     ],
+     "gale_exposure_hours": [
+      20.84,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "scenario": "none",
+   "static": {
+    "distance_km": 4560.3,
+    "eta_hours": 142.6,
+    "fuel_tons": 558.5,
+    "safety_score": 86.9,
+    "max_cyclone_risk": 0.0,
+    "hazard_exposure_risk_hours": 0.0,
+    "gale_exposure_hours": 0.0
+   },
+   "varuna": {
+    "distance_km": 4560.3,
+    "eta_hours": 142.6,
+    "fuel_tons": 558.5,
+    "safety_score": 86.9,
+    "max_cyclone_risk": 0.0,
+    "hazard_exposure_risk_hours": 0.0,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 0.8
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "scenario": "mild",
+   "static": {
+    "distance_km": 4560.3,
+    "eta_hours": 142.6,
+    "fuel_tons": 558.6,
+    "safety_score": 82.4,
+    "max_cyclone_risk": 46.0,
+    "hazard_exposure_risk_hours": 10.87,
+    "gale_exposure_hours": 0.0
+   },
+   "varuna": {
+    "distance_km": 5208.9,
+    "eta_hours": 158.5,
+    "fuel_tons": 620.7,
+    "safety_score": 87.4,
+    "max_cyclone_risk": 13.7,
+    "hazard_exposure_risk_hours": 1.24,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 4.0,
+   "reroute": {
+    "action": "ADVISE",
+    "response_s": 4.5,
+    "after": null
+   }
+  },
+  {
+   "route": "Mumbai -> Singapore",
+   "scenario": "severe",
+   "static": {
+    "distance_km": 4560.3,
+    "eta_hours": 147.3,
+    "fuel_tons": 573.4,
+    "safety_score": 73.9,
+    "max_cyclone_risk": 100.0,
+    "hazard_exposure_risk_hours": 28.31,
+    "gale_exposure_hours": 21.2
+   },
+   "varuna": {
+    "distance_km": 5500.1,
+    "eta_hours": 172.4,
+    "fuel_tons": 675.3,
+    "safety_score": 88.6,
+    "max_cyclone_risk": 0.0,
+    "hazard_exposure_risk_hours": 0.0,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 3.6,
+   "reroute": {
+    "action": "REROUTE",
+    "response_s": 4.2,
+    "after": {
+     "distance_km": [
+      4560.3,
+      5500.1
+     ],
+     "eta_hours": [
+      147.3,
+      172.5
+     ],
+     "fuel_tons": [
+      573.4,
+      675.4
+     ],
+     "cost_usd": [
+      539594,
+      634346
+     ],
+     "safety_score": [
+      73.9,
+      88.9
+     ],
+     "max_cyclone_risk": [
+      100.0,
+      0.0
+     ],
+     "hazard_exposure_risk_hours": [
+      27.65,
+      0.0
+     ],
+     "gale_exposure_hours": [
+      21.21,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "scenario": "none",
+   "static": {
+    "distance_km": 1679.4,
+    "eta_hours": 51.9,
+    "fuel_tons": 203.2,
+    "safety_score": 86.5,
+    "max_cyclone_risk": 0.0,
+    "hazard_exposure_risk_hours": 0.0,
+    "gale_exposure_hours": 0.0
+   },
+   "varuna": {
+    "distance_km": 1679.4,
+    "eta_hours": 51.9,
+    "fuel_tons": 203.2,
+    "safety_score": 86.5,
+    "max_cyclone_risk": 0.0,
+    "hazard_exposure_risk_hours": 0.0,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 0.3
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "scenario": "mild",
+   "static": {
+    "distance_km": 1679.4,
+    "eta_hours": 51.9,
+    "fuel_tons": 203.2,
+    "safety_score": 82.1,
+    "max_cyclone_risk": 38.0,
+    "hazard_exposure_risk_hours": 4.58,
+    "gale_exposure_hours": 0.0
+   },
+   "varuna": {
+    "distance_km": 1673.4,
+    "eta_hours": 52.0,
+    "fuel_tons": 203.5,
+    "safety_score": 82.3,
+    "max_cyclone_risk": 34.1,
+    "hazard_exposure_risk_hours": 3.77,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 1.9,
+   "reroute": {
+    "action": "ADVISE",
+    "response_s": 1.8,
+    "after": null
+   }
+  },
+  {
+   "route": "Mumbai -> Colombo",
+   "scenario": "severe",
+   "static": {
+    "distance_km": 1679.4,
+    "eta_hours": 58.2,
+    "fuel_tons": 228.0,
+    "safety_score": 57.5,
+    "max_cyclone_risk": 100.0,
+    "hazard_exposure_risk_hours": 25.64,
+    "gale_exposure_hours": 21.23
+   },
+   "varuna": {
+    "distance_km": 2242.2,
+    "eta_hours": 68.7,
+    "fuel_tons": 269.2,
+    "safety_score": 89.0,
+    "max_cyclone_risk": 17.9,
+    "hazard_exposure_risk_hours": 2.03,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 2.9,
+   "reroute": {
+    "action": "REROUTE",
+    "response_s": 1.1,
+    "after": {
+     "distance_km": [
+      1679.4,
+      2304.3
+     ],
+     "eta_hours": [
+      58.3,
+      70.8
+     ],
+     "fuel_tons": [
+      228.2,
+      277.2
+     ],
+     "cost_usd": [
+      214341,
+      260323
+     ],
+     "safety_score": [
+      56.9,
+      90.4
+     ],
+     "max_cyclone_risk": [
+      100.0,
+      0.0
+     ],
+     "hazard_exposure_risk_hours": [
+      23.35,
+      0.0
+     ],
+     "gale_exposure_hours": [
+      21.26,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "scenario": "none",
+   "static": {
+    "distance_km": 2972.5,
+    "eta_hours": 90.2,
+    "fuel_tons": 353.2,
+    "safety_score": 86.6,
+    "max_cyclone_risk": 0.0,
+    "hazard_exposure_risk_hours": 0.0,
+    "gale_exposure_hours": 0.0
+   },
+   "varuna": {
+    "distance_km": 2972.5,
+    "eta_hours": 90.2,
+    "fuel_tons": 353.2,
+    "safety_score": 86.6,
+    "max_cyclone_risk": 0.0,
+    "hazard_exposure_risk_hours": 0.0,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 0.4
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "scenario": "mild",
+   "static": {
+    "distance_km": 2972.5,
+    "eta_hours": 90.2,
+    "fuel_tons": 353.2,
+    "safety_score": 81.9,
+    "max_cyclone_risk": 43.4,
+    "hazard_exposure_risk_hours": 7.73,
+    "gale_exposure_hours": 0.0
+   },
+   "varuna": {
+    "distance_km": 3484.2,
+    "eta_hours": 106.8,
+    "fuel_tons": 418.3,
+    "safety_score": 86.2,
+    "max_cyclone_risk": 15.2,
+    "hazard_exposure_risk_hours": 0.89,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 2.5,
+   "reroute": {
+    "action": "ADVISE",
+    "response_s": 1.8,
+    "after": null
+   }
+  },
+  {
+   "route": "Singapore -> Colombo",
+   "scenario": "severe",
+   "static": {
+    "distance_km": 2972.5,
+    "eta_hours": 95.6,
+    "fuel_tons": 372.4,
+    "safety_score": 69.2,
+    "max_cyclone_risk": 100.0,
+    "hazard_exposure_risk_hours": 26.23,
+    "gale_exposure_hours": 21.23
+   },
+   "varuna": {
+    "distance_km": 3601.1,
+    "eta_hours": 110.5,
+    "fuel_tons": 432.9,
+    "safety_score": 87.1,
+    "max_cyclone_risk": 15.8,
+    "hazard_exposure_risk_hours": 0.86,
+    "gale_exposure_hours": 0.0
+   },
+   "planning_time_s": 2.3,
+   "reroute": {
+    "action": "REROUTE",
+    "response_s": 1.6,
+    "after": {
+     "distance_km": [
+      2972.5,
+      3601.2
+     ],
+     "eta_hours": [
+      95.6,
+      110.5
+     ],
+     "fuel_tons": [
+      372.4,
+      432.7
+     ],
+     "cost_usd": [
+      350444,
+      406412
+     ],
+     "safety_score": [
+      69.4,
+      88.1
+     ],
+     "max_cyclone_risk": [
+      100.0,
+      0.0
+     ],
+     "hazard_exposure_risk_hours": [
+      25.38,
+      0.0
+     ],
+     "gale_exposure_hours": [
+      21.23,
+      0.0
+     ]
+    }
+   }
+  }
+ ],
+ "errors": [],
+ "final_weather_status": {
+  "mode": "LIVE",
+  "last_fetch": {
+   "time": "2026-10-11T17:52:47.404037+00:00",
+   "error": null,
+   "requested_cells": 1,
+   "fetched_cells": 1,
+   "failed_cells": 0
+  },
+  "budget": {
+   "last_minute": 366,
+   "last_hour": 378,
+   "last_day": 378,
+   "limits": {
+    "per_minute": 550.0,
+    "per_hour": 4000.0,
+    "per_day": 9000.0
+   }
+  }
+ },
+ "final_cyclone_status": {
+  "source": "gdacs_cyclones",
+  "mode": "LIVE",
+  "served_from": "live",
+  "last_success_utc": "2026-10-11T17:51:37.764724+00:00",
+  "last_failure_utc": null,
+  "freshness_s": 71.5,
+  "last_error": null,
+  "last_http_status": 200,
+  "circuit_open_s": 0.0,
+  "rate_limited_s": 0.0,
+  "forced_offline": false,
+  "calls": 1,
+  "failures": 0,
+  "served_data_age_s": 73,
+  "live_cyclones_in_region": 0,
+  "events_seen_worldwide": 7,
+  "live_data_age_s": 73,
+  "controlled_cyclones": 0,
+  "demo_cyclone_mode": true,
+  "demo_mode": false,
+  "provider": "GDACS tropical cyclone feed (gdacs.org)",
+  "docs": "https://www.gdacs.org/Knowledge/models_tc.aspx",
+  "region": [
+   -40.0,
+   35.0,
+   30.0,
+   120.0
+  ],
+  "schema_issues": 0,
+  "official_warnings": "IMD RSMC New Delhi https://rsmcnewdelhi.imd.gov.in/ (North Indian Ocean)",
+  "crosscheck": {
+   "status": "CONSISTENT",
+   "gdacs_indian_ocean": [],
+   "jtwc_indian_ocean": [],
+   "jtwc_all_active": [
+    "27W KOGUMA",
+    "20E SIMON"
+   ],
+   "ibtracs_indian_ocean_recent": [],
+   "checked_utc": {
+    "jtwc": "2026-10-11T17:51:38.448847+00:00",
+    "ibtracs": "2026-10-11T17:51:38.448847+00:00"
+   },
+   "errors": {},
+   "note": "Cross-check only: GDACS drives the routing risk. IBTrACS is provisional research data (not a warning service). Official North Indian Ocean warnings: IMD RSMC New Delhi (https://rsmcnewdelhi.imd.gov.in/)."
+  }
+ }
+}

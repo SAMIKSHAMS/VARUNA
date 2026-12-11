@@ -1,0 +1,13 @@
+planning_time_s,reroute_action,route,scenario,static_distance_km,static_eta_hours,static_fuel_tons,static_gale_exposure_hours,static_hazard_exposure_risk_hours,static_max_cyclone_risk,static_safety_score,varuna_distance_km,varuna_eta_hours,varuna_fuel_tons,varuna_gale_exposure_hours,varuna_hazard_exposure_risk_hours,varuna_max_cyclone_risk,varuna_safety_score
+1.4,,Chennai -> Singapore,none,2937.9,91.4,357.9,0.0,0.0,0.0,86.5,2937.9,91.4,357.9,0.0,0.0,0.0,86.5
+6.4,REROUTE,Chennai -> Singapore,mild,2937.9,91.4,357.9,0.0,8.71,44.0,82.0,3014.5,93.5,366.2,0.0,4.05,22.3,85.2
+4.5,REROUTE,Chennai -> Singapore,severe,2937.9,97.1,378.4,21.6,27.27,100.0,69.8,4345.9,134.5,526.7,0.0,3.9,20.5,87.0
+2.2,,Mumbai -> Singapore,none,4560.3,141.1,552.5,0.0,0.0,0.0,85.9,4560.3,141.1,552.5,0.0,0.0,0.0,85.9
+6.1,ADVISE,Mumbai -> Singapore,mild,4560.3,141.1,552.5,0.0,10.68,45.9,81.3,5122.0,160.3,627.8,0.0,2.9,14.8,85.7
+7.3,REROUTE,Mumbai -> Singapore,severe,4560.3,146.9,572.8,21.43,28.61,100.0,73.4,5500.1,167.2,643.5,0.0,0.64,15.5,84.0
+0.6,,Mumbai -> Colombo,none,1679.4,51.1,200.1,0.0,0.0,0.0,85.6,1679.4,51.1,200.1,0.0,0.0,0.0,85.6
+3.0,ADVISE,Mumbai -> Colombo,mild,1679.4,51.1,200.1,0.0,4.41,37.7,81.3,1679.4,51.1,200.1,0.0,4.41,37.7,81.3
+1.3,REROUTE,Mumbai -> Colombo,severe,1679.4,57.1,223.7,20.55,24.95,100.0,55.8,2223.2,67.6,264.7,0.0,5.28,22.4,85.7
+0.9,,Singapore -> Colombo,none,2972.5,88.9,348.3,0.0,0.0,0.0,86.1,2972.5,88.9,348.3,0.0,0.0,0.0,86.1
+3.2,ADVISE,Singapore -> Colombo,mild,2972.5,88.9,348.3,0.0,7.83,43.2,81.4,3478.4,102.3,400.6,0.0,1.45,16.0,86.3
+2.8,REROUTE,Singapore -> Colombo,severe,2972.5,94.9,370.2,21.64,26.45,100.0,68.5,3617.5,106.7,418.1,0.0,0.83,16.0,86.5
