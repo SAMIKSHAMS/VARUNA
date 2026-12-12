@@ -1,0 +1,63 @@
+name: End-to-end (live providers)
+
+# Manual only: these checks call the live Open-Meteo, GDACS, JTWC and IBTrACS services, so results depend on
+# provider availability and rate limits. Reports and screenshots are uploaded as a workflow artifact; nothing is
+# committed back to the repository.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONIOENCODING: utf-8
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  e2e:
+    name: Live voyages, HTTP and browser end-to-end
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+        working-directory: Backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: Backend/requirements*.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Live reference voyages (test_routes.py)
+        run: python tests/test_routes.py
+      - name: Start the backend (DEMO_CYCLONE_MODE, admin API with a one-off token)
+        run: |
+          token="$(python -c 'import secrets; print(secrets.token_urlsafe(24))')"
+          echo "::add-mask::$token"
+          echo "VARUNA_ADMIN_TOKEN=$token" >> "$GITHUB_ENV"
+          DEMO_CYCLONE_MODE=true VARUNA_ENABLE_ADMIN_API=true VARUNA_ADMIN_TOKEN="$token" \
+            nohup python main.py > "$GITHUB_WORKSPACE/server.log" 2>&1 &
+          for i in $(seq 1 120); do curl -sf http://127.0.0.1:8000/health && exit 0; sleep 1; done
+          cat "$GITHUB_WORKSPACE/server.log"; exit 1
+      - name: HTTP end-to-end (e2e_check.py)
+        run: python scripts/e2e_check.py --base http://127.0.0.1:8000
+      - name: Browser end-to-end (ui_e2e.py, headless Chrome)
+        run: |
+          printf '#!/bin/sh\nexec google-chrome --no-sandbox "$@"\n' > "$RUNNER_TEMP/chrome"
+          chmod +x "$RUNNER_TEMP/chrome"
+          python scripts/ui_e2e.py --base http://127.0.0.1:8000 --browser "$RUNNER_TEMP/chrome"
+      - name: Upload reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-reports
+          path: |
+            docs/E2E_REPORT.md
+            docs/e2e_results.json
+            docs/evidence/ui_*.png
+            docs/evidence/ui_e2e_results.json
+            server.log
+          if-no-files-found: warn

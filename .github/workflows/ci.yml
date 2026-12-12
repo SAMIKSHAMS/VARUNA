@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONIOENCODING: utf-8
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  quality:
+    name: Code quality and repository checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: Backend/requirements*.txt
+      - name: Install dependencies
+        run: python -m pip install -r Backend/requirements-dev.txt
+      - name: Dependency consistency (pip check)
+        run: python -m pip check
+      - name: Byte-compile all Python sources
+        run: python -m compileall -q Backend legacy .github/scripts
+      - name: Lint for syntax errors and undefined names (ruff, error classes only)
+        run: pipx run ruff==0.17.7 check --select E9,F63,F7,F82 --output-format=github .
+      - name: Frontend DOM id check
+        run: |
+          out="$(node Frontend/tools/check_dom_ids.js)"
+          echo "$out"
+          test "$out" = "Missing IDs referenced in JS: []"
+      - name: Markdown links and anchors
+        run: python .github/scripts/check_markdown_links.py
+      - name: Repository hygiene (secrets, local paths, required data, env template)
+        run: python .github/scripts/check_repository.py
+
+  dependency-audit:
+    name: Dependency vulnerability audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Audit runtime and development requirements (pip-audit, OSV / PyPI advisories)
+        run: pipx run pip-audit==2.10.1 -r Backend/requirements.txt -r Backend/requirements-dev.txt
+
+  tests:
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python }}, ${{ matrix.deps }} dependencies)
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.11", deps: latest }
+          - { os: ubuntu-latest, python: "3.13", deps: latest }
+          - { os: ubuntu-latest, python: "3.13", deps: pinned }
+          - { os: windows-latest, python: "3.13", deps: latest }
+    defaults:
+      run:
+        shell: bash
+        working-directory: Backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: Backend/requirements*.txt
+      - name: Install runtime dependencies
+        run: |
+          if [ "${{ matrix.deps }}" = "pinned" ]; then
+            python -m pip install -r requirements.txt -c constraints.txt
+          else
+            python -m pip install -r requirements.txt
+          fi
+          python -m pip freeze
+      - name: Offline test suites
+        run: |
+          for t in regressions cii_proper voyage_model data_resilience integrations rerouting api_security; do
+            echo "::group::test_$t"
+            python tests/test_$t.py
+            echo "::endgroup::"
+          done
+      - name: Routing graph, 325 port pairs and API contract (DEMO_MODE, no network)
+        env:
+          DEMO_MODE: "true"
+        run: python tests/test_graph_and_api.py
