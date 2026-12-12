@@ -1,0 +1,59 @@
+{
+ "captured_at_utc": "2026-12-11T18:05:16+00:00",
+ "base": "http://127.0.0.1:8078",
+ "backend_version": "2.3.0",
+ "demo_mode": false,
+ "viewport": "1920x1080",
+ "screenshots": [
+  {
+   "file": "01_route_planning.png",
+   "title": "Route planning: four labelled candidates, Chennai -> Singapore",
+   "status_badge": "Data LIVE"
+  },
+  {
+   "file": "02_cii_rating.png",
+   "title": "Indicative voyage CII and CO2 per candidate",
+   "status_badge": "Data LIVE"
+  },
+  {
+   "file": "03_weather_penalty.png",
+   "title": "Weather penalty: forecast at each segment's ETA",
+   "status_badge": "Data LIVE"
+  },
+  {
+   "file": "04_weather_forecast.png",
+   "title": "Weather: model forecast at each waypoint ETA along the route",
+   "status_badge": "Data LIVE"
+  },
+  {
+   "file": "05_directions.png",
+   "title": "Turn-by-turn directions from the voyage plan",
+   "status_badge": "Data LIVE"
+  },
+  {
+   "file": "06_decision_and_data.png",
+   "title": "Decision explanation and live data-source status",
+   "status_badge": "Data LIVE"
+  },
+  {
+   "file": "07_voyage_simulator.png",
+   "title": "Voyage simulator following the planned voyage",
+   "status_badge": "Data LIVE"
+  },
+  {
+   "file": "08_dynamic_rerouting.png",
+   "title": "Dynamic rerouting after a severe (controlled) cyclone ahead of the vessel",
+   "status_badge": "Data LIVE"
+  },
+  {
+   "file": "09_event_log.png",
+   "title": "Event log of the voyage",
+   "status_badge": "Data LIVE"
+  },
+  {
+   "file": "10_offline_basemap.png",
+   "title": "Automatic fallback to the bundled offline coastline when tiles are unreachable",
+   "status_badge": "Data LIVE"
+  }
+ ]
+}
