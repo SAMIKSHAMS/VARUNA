@@ -62,8 +62,17 @@ Headless variant of the synchronisation check:
 msedge --headless --disable-gpu --virtual-time-budget=3600000 --dump-dom http://127.0.0.1:8000/project/tools/ui_sync_check.html
 ```
 
-> `e2e_check.py` and `ui_e2e.py` **overwrite** the committed evidence in `docs/`. Commit regenerated
-> evidence only together with the code change it documents.
+> `e2e_check.py` and `ui_e2e.py` **overwrite** the committed evidence in `docs/` (they write next to the
+> script, under `../docs/`). To verify a build without touching the committed evidence, run them from a
+> separate clone, as the [end-to-end workflow](#5-continuous-integration) does. Commit regenerated evidence only
+> together with the code change it documents.
+
+**Test-only dependencies** (`Backend/requirements-dev.txt`): `websocket-client` (DevTools connection used by
+`ui_e2e.py` and `capture_screenshots.py`) and `matplotlib` (validation graphs). Neither is needed to run
+VARUNA. The browser checks also need a local Microsoft Edge or Google Chrome.
+
+Documentation screenshots are produced the same way by `python scripts/capture_screenshots.py` (see
+[screenshots/README.md](screenshots/README.md)).
 
 ## 3. Validation suite (E0–E12)
 
@@ -93,7 +102,7 @@ checks passed, 5 failed, 8 not validated.
 | E0 | Formula verification and classification | PASS | 17 formulas classified (established, published constant, engineering approximation, self-designed) |
 | E1 | Route accuracy vs. MARNET maritime network | PASS | Mean absolute percentage error 6.0 % |
 | E2 | Production A* vs. independent Dijkstra | PASS | Dijkstra optimum reached in 112/112 cases; 137 vs 262 mean expansions |
-| E3 | Geography vs. Natural Earth 1:10m coastline | FAIL | 2 open-water samples on 1:10m land (Singapore Strait) — land absent from the 1:50m routing mask |
+| E3 | Geography vs. Natural Earth 1:10m coastline | FAIL | 2 open-water samples on 1:10m land (eastern Strait of Malacca, off Johor) — land absent from the 1:50m routing mask |
 | E4 | Depth: draft, UKC, unknown depth | FAIL | UKC rule exact; Malacca transit accepted up to ~21.7 m draught vs. the published 20.5 m Malaccamax limit |
 | E5 | Historical cyclone replay (IBTrACS) | FAIL | Gale-force hours 42.8 h → 0.0 h over 4 storms, but mean extra distance 16.67 % |
 | E6 | Weather forecasts vs. METAR observations | PASS | Day-0 wind MAE 2.68 kt over 1,715 matched hours |
@@ -106,7 +115,8 @@ checks passed, 5 failed, 8 not validated.
 
 The failing experiments document real limitations of the prototype; they are reported, not hidden. No
 experiment validates VARUNA against real voyages (sailed tracks, noon-report fuel, AIS); every fuel or
-exposure "saving" is a model estimate.
+exposure "saving" is a model estimate. Root causes, classification (model, data or test issue) and proposed
+fixes for E3, E4, E5 and E7: **[VALIDATION_FINDINGS.md](VALIDATION_FINDINGS.md)**.
 
 ### Release verification (2026-12-11)
 
@@ -126,6 +136,20 @@ publication:
 The committed reports in `docs/` remain those of the 2026-12-07 run; the 2026-12-11 re-run reproduced the
 same experiment outcomes.
 
+Second pass (2026-12-11/12), in an isolated clone with a clean virtual environment holding the **latest**
+releases of every dependency (the set recorded in `Backend/constraints.txt`, e.g. FastAPI 0.167.0, NumPy
+2.5.5, SciPy 1.18.1):
+
+| Check | Result |
+|---|---|
+| All nine test suites (same as above) | all pass |
+| `e2e_check.py` — A live server, B mock provider failures (malformed JSON, HTTP 429 / 500) and recovery, C offline instance, D missing MapTiler key | **69 / 69 pass** |
+| `ui_e2e.py` — headless Edge, Chennai → Singapore, simulation, severe controlled cyclone, offline basemap | **11 / 11 pass** |
+| `pip check` · `pip-audit` | no broken requirements · no known vulnerabilities |
+
+The end-to-end scripts wrote their reports inside that clone only; the committed `docs/E2E_REPORT.md` and
+`docs/evidence/` (2026-10-11) were not changed.
+
 ## 4. Data used by tests
 
 | Data | Location | Tracked |
@@ -135,3 +159,22 @@ same experiment outcomes.
 | Vessel profiles, demo cyclones | `Backend/data/*.json` | yes |
 | Frozen validation references | `docs/reference_data/` | yes |
 | Forecast / cyclone caches, raw validation downloads | `Backend/data/cache/` | no — regenerated on demand |
+
+## 5. Continuous integration
+
+GitHub Actions workflows in `.github/workflows/`:
+
+| Workflow | Trigger | What it runs |
+|---|---|---|
+| `ci.yml` → *Code quality and repository checks* | push to `main`, pull requests, manual | `pip check`; byte-compilation of all Python; Ruff limited to error classes (syntax errors, undefined names — `E9,F63,F7,F82`); the frontend DOM-id check; Markdown link / anchor check; repository hygiene (no secrets, caches, keys or user-specific paths tracked; required datasets present; `.env.example` consistent with the code) |
+| `ci.yml` → *Dependency vulnerability audit* | same | `pip-audit` of `requirements.txt` and `requirements-dev.txt` |
+| `ci.yml` → *Tests* | same | the offline suites, plus `test_graph_and_api.py` with `DEMO_MODE=true`, on Ubuntu (Python 3.11 and 3.13, latest dependencies; Python 3.13 with the pinned `constraints.txt`) and Windows (Python 3.13) |
+| `e2e.yml` → *End-to-end (live providers)* | manual only | `test_routes.py`, `e2e_check.py` and `ui_e2e.py` (headless Chrome) against a fresh backend; reports and screenshots are uploaded as an artifact, nothing is committed |
+
+The live-provider checks are manual because their results depend on the availability and rate limits of
+Open-Meteo, GDACS, JTWC and IBTrACS. Ruff runs only on error classes because the code base has not been
+formatted to a lint style; style-only rules would require changes to production code. `.github/dependabot.yml`
+proposes monthly, grouped updates for GitHub Actions and the Python dependencies.
+
+Helper scripts used by CI (standard library only, also runnable locally from the repository root):
+`python .github/scripts/check_markdown_links.py` and `python .github/scripts/check_repository.py`.

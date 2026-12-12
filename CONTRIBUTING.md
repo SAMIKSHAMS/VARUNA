@@ -73,6 +73,20 @@ suite (`python Backend/scripts/validate_scenarios.py`). It regenerates the repor
 the previous ones in `docs/archive/` — commit the regenerated reports together with the change.
 Full details: [docs/TESTING.md](docs/TESTING.md).
 
+## Continuous integration
+
+Every push to `main` and every pull request runs `.github/workflows/ci.yml`: code-quality and repository
+checks, a dependency vulnerability audit, and the offline test suites on Ubuntu (Python 3.11 and 3.13) and
+Windows (Python 3.13). A pull request should be green before review. The checks can be run locally:
+
+```bash
+python .github/scripts/check_repository.py       # secrets, caches, local paths, required data, .env.example
+python .github/scripts/check_markdown_links.py   # broken links / anchors in Markdown
+node Frontend/tools/check_dom_ids.js             # must print: Missing IDs referenced in JS: []
+```
+
+The live-provider end-to-end workflow (`.github/workflows/e2e.yml`) is started manually from the *Actions* tab.
+
 ## Commit messages
 
 Use [Conventional Commits](https://www.conventionalcommits.org/):

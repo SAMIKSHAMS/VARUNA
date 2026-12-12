@@ -2,6 +2,25 @@
 
 All notable changes to VARUNA are recorded here. The project follows [Conventional Commits](https://www.conventionalcommits.org/).
 
+## Release quality assurance — 2026-12-12
+
+No application code, algorithm, threshold, UI design, API behaviour or committed validation result was changed.
+
+- **Archived reports:** the 11 broken graph links in `docs/archive/` now resolve. The graphs were extracted
+  unmodified from each run's own archived PDF; the archived reports were not edited (`docs/archive/README.md`).
+- **Screenshots:** ten current screenshots of every main view, captured with live data
+  (`docs/screenshots/`), produced by the new `Backend/scripts/capture_screenshots.py`. The README uses them;
+  the 2026-10-11 test screenshots stay in `docs/evidence/` as evidence.
+- **End-to-end verification:** `e2e_check.py` (69/69) and `ui_e2e.py` (11/11) executed in an isolated clone
+  with the latest dependency releases; committed evidence untouched.
+- **Validation findings:** root-cause analysis of the failed experiments E3, E4, E5 and E7
+  (`docs/VALIDATION_FINDINGS.md`), with proposed fixes awaiting approval.
+- **Continuous integration:** GitHub Actions for code-quality and repository checks, a dependency
+  vulnerability audit, offline tests on Ubuntu and Windows, and a manual live end-to-end workflow; Dependabot.
+- **Reproducibility:** `Backend/constraints.txt` pins the verified dependency set (optional).
+- **Licensing:** `THIRD_PARTY_NOTICES.md` reproduces the Leaflet (BSD-2-Clause) and Tailwind CSS (MIT) licence
+  texts and lists the redistribution terms of every bundled dataset. VARUNA itself remains unlicensed.
+
 ## Repository publication — 2026-12-11
 
 No application code, algorithm, UI or API behaviour was changed.

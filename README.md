@@ -9,6 +9,7 @@
 [![Leaflet](https://img.shields.io/badge/Leaflet-1.9.4-199900?logo=leaflet&logoColor=white)](https://leafletjs.com/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-CDN-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Version](https://img.shields.io/badge/version-2.3.0-informational)](CHANGELOG.md)
+[![CI](https://github.com/SAMIKSHAMS/VARUNA/actions/workflows/ci.yml/badge.svg)](https://github.com/SAMIKSHAMS/VARUNA/actions/workflows/ci.yml)
 [![Status](https://img.shields.io/badge/status-research_prototype-orange)](#capabilities-and-limitations)
 [![Not for navigation](https://img.shields.io/badge/not_for-navigation-critical)](#safety-notice)
 
@@ -22,7 +23,7 @@
 > makes no accuracy or certification claims.
 
 <p align="center">
-  <img src="docs/evidence/ui_chennai_singapore_plan.png" alt="VARUNA planning a Chennai to Singapore voyage: recommended, safest, fastest and fuel-efficient candidates on the map with distance, ETA, fuel, safety score and CII" width="100%">
+  <img src="docs/screenshots/01_route_planning.png" alt="VARUNA planning a Chennai to Singapore voyage: recommended, safest, fastest and fuel-efficient candidates on the map with distance, ETA, fuel, safety score, CII and route comparison cards" width="100%">
 </p>
 
 ## Table of contents
@@ -111,17 +112,24 @@ VARUNA treats route planning as a **time-dependent, multi-criteria search with e
 
 ## Screenshots
 
-The screenshots were captured from the running application with live data by the automated browser test
-(`Backend/scripts/ui_e2e.py`) on 2026-10-11. The 2.3.0 release kept the UI design unchanged (see
-[CHANGELOG](CHANGELOG.md)).
+Captured from VARUNA 2.3.0 with **live data** on 2026-12-11 (Chennai → Singapore, container ship, 18 kn,
+14.5 m draft) by [`Backend/scripts/capture_screenshots.py`](Backend/scripts/capture_screenshots.py). Details and
+all ten views: [docs/screenshots/](docs/screenshots/README.md).
 
-| Voyage planning — Chennai → Singapore | Dynamic rerouting around a cyclone |
+| Dynamic rerouting — diversion to a port of refuge | Voyage simulator under way |
 |---|---|
-| ![Planned voyage with four labelled candidates, voyage settings, headline metrics, route explanations and data-source freshness](docs/evidence/ui_chennai_singapore_plan.png) | ![Voyage rerouted at waypoint 14 around a severe controlled cyclone crossing the original track, with new directions](docs/evidence/ui_chennai_singapore_reroute.png) |
+| ![Voyage rerouted after a severe controlled cyclone ahead of the vessel: diversion to Port Blair with new directions](docs/screenshots/08_dynamic_rerouting.png) | ![Voyage simulator playing back the planned voyage with sea state and hazards ahead](docs/screenshots/07_voyage_simulator.png) |
 
-| Offline basemap — JNPT → Singapore on the bundled coastline | Validation evidence — A* vs Dijkstra |
+| Indicative voyage CII and CO₂ | Forecast at each waypoint ETA |
 |---|---|
-| ![Application with the offline Natural Earth coastline basemap](docs/evidence/ui_offline_basemap.png) | ![Validation graph comparing production A* with an independent Dijkstra implementation](docs/evidence/graphs/e2_astar_vs_dijkstra.png) |
+| ![Indicative voyage carbon intensity with attained and required CII, band and CO2](docs/screenshots/02_cii_rating.png) | ![Model forecast for every waypoint at the time the ship reaches it](docs/screenshots/04_weather_forecast.png) |
+
+| Decision explanation and data-source status | Offline coastline basemap |
+|---|---|
+| ![Why these routes were chosen, with live provider status and data freshness](docs/screenshots/06_decision_and_data.png) | ![Automatic fallback to the bundled Natural Earth coastline when tile servers are unreachable](docs/screenshots/10_offline_basemap.png) |
+
+The 2026-10-11 screenshots of the browser end-to-end test are kept unchanged as test evidence in
+[`docs/evidence/`](docs/evidence/).
 
 ## System architecture
 
@@ -222,23 +230,25 @@ VARUNA/
 │   ├── main.py                  FastAPI app: start-up, CORS, error handling, static frontend
 │   ├── requirements.txt         runtime dependencies
 │   ├── requirements-dev.txt     validation graphs + browser end-to-end test
+│   ├── constraints.txt          optional pinned, verified dependency set
 │   ├── routes/                  HTTP layer (schemas.py = request/response models, security.py = admin auth)
 │   ├── services/                routing pipeline, voyage model, weather, cyclones, bathymetry, rerouting, config
 │   ├── routing_engine/          route graph + A*, land mask, coast clearance, wave penalty, IMO CII
 │   ├── safety_engine/           safety risk model, recommendations, ports of refuge
 │   ├── data/                    coastline/, bathymetry/, vessel profiles, demo cyclones (cache/ is git-ignored)
 │   ├── tests/                   script-runnable test suites (no pytest needed)
-│   └── scripts/                 validation suite (E0–E12), HTTP and browser end-to-end checks
+│   └── scripts/                 validation suite (E0–E12), HTTP and browser end-to-end checks, screenshot capture
 ├── Frontend/
 │   ├── index.html               the single-page application
 │   ├── vendor/                  offline copies of Leaflet and Tailwind
 │   └── tools/                   check_dom_ids.js, ui_sync_check.html (browser regression check)
-├── docs/                        architecture, API, setup, testing, validation reports, evidence, technical PDF
+├── docs/                        architecture, API, setup, testing, validation reports and findings, evidence,
+│                                screenshots, technical PDF
 ├── legacy/                      archived prototypes (not imported by the application)
-├── .github/                     issue and pull-request templates
+├── .github/                     CI workflows, Dependabot, CI helper scripts, issue and pull-request templates
 ├── .env.example                 configuration template (no secrets; no key required)
 ├── run_varuna.bat               one-click launcher for Windows
-├── CHANGELOG.md · CONTRIBUTING.md · SECURITY.md
+├── CHANGELOG.md · CONTRIBUTING.md · SECURITY.md · THIRD_PARTY_NOTICES.md
 └── README.md
 ```
 
@@ -264,7 +274,8 @@ pip install -r Backend/requirements.txt
 cp .env.example .env            # optional (Windows: copy .env.example .env)
 ```
 
-**Backend:** the dependencies above are all it needs.
+**Backend:** the dependencies above are all it needs. To reproduce the exact, verified dependency set (Python
+3.12+), add the constraints file: `pip install -r Backend/requirements.txt -c Backend/constraints.txt`.
 **Frontend:** nothing to install. `Frontend/index.html` is served by the backend, and offline copies of
 Leaflet and Tailwind are bundled in `Frontend/vendor/`.
 
@@ -365,8 +376,12 @@ experiments pass** (93 / 106 checks). Selected results:
 | E10 — scalability (DEMO mode, warm) | p50 0.27 s / p95 0.71 s per request |
 | E3, E4, E5, E7 | **FAIL** — documented limitations (1:50m coastline resolution, missing Malacca draught limit, cyclone-avoidance detour length, fuel profile is a heuristic) |
 
+Root causes and proposed fixes for the four failing experiments: **[docs/VALIDATION_FINDINGS.md](docs/VALIDATION_FINDINGS.md)**.
+
 End-to-end checks (`scripts/e2e_check.py`, `scripts/ui_e2e.py`) and the frontend regression check are
-described in **[docs/TESTING.md](docs/TESTING.md)**.
+described in **[docs/TESTING.md](docs/TESTING.md)**. **Continuous integration** (GitHub Actions) runs code-quality
+and repository checks, a dependency vulnerability audit and the offline test suites on Ubuntu and Windows for
+every push and pull request; the live-provider end-to-end checks run on demand.
 
 ## Capabilities and limitations
 
@@ -435,7 +450,9 @@ These follow directly from the limitations and validation findings above:
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Components, request pipeline, algorithms, models, provenance, design notes |
 | [docs/API.md](docs/API.md) | Endpoints, request/response fields, status codes, security settings |
 | [docs/SETUP.md](docs/SETUP.md) | Installation, configuration, offline operation, troubleshooting |
-| [docs/TESTING.md](docs/TESTING.md) | Test suites, end-to-end checks, validation suite and recorded results |
+| [docs/TESTING.md](docs/TESTING.md) | Test suites, end-to-end checks, validation suite, recorded results, CI |
+| [docs/VALIDATION_FINDINGS.md](docs/VALIDATION_FINDINGS.md) | Root causes and proposed fixes for the failed experiments E3, E4, E5, E7 |
+| [docs/screenshots/](docs/screenshots/README.md) | Current screenshots of every main view and how to reproduce them |
 | [docs/VALIDATION_REPORT.md](docs/VALIDATION_REPORT.md) ([PDF](docs/VALIDATION_REPORT.pdf)) | Validation experiments E0–E12 with evidence |
 | [docs/FORMULA_VALIDATION.md](docs/FORMULA_VALIDATION.md) | Formula-by-formula verification and classification |
 | [docs/API_AUDIT.md](docs/API_AUDIT.md) | Audit of every external API and dataset |
@@ -444,6 +461,7 @@ These follow directly from the limitations and validation findings above:
 | [docs/Project_Varuna_Technical_Documentation.pdf](docs/Project_Varuna_Technical_Documentation.pdf) | Full technical documentation (PDF) |
 | [CHANGELOG.md](CHANGELOG.md) | Release history, including the module renames (`varuna_girl1` → `routing_engine`, `varuna_girl3` → `safety_engine`) and what moved to `legacy/` |
 | [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) | Contribution guidelines and security policy |
+| [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | Licences of vendored libraries and redistribution terms of bundled data |
 
 ## Contributors
 
@@ -458,7 +476,9 @@ Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 **No open-source licence has been chosen yet.** Until a `LICENSE` file is added, all rights are reserved
 by the authors.
 
-Bundled and accessed data remain under their own terms:
+Bundled and accessed data remain under their own terms. The full licence texts of the vendored libraries
+and the redistribution terms of every bundled dataset are in
+**[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)**:
 
 - **GEBCO 2020 Grid** — GEBCO Compilation Group (2020), doi:10.5285/a29c5465-b138-234d-e053-6c86abc040b9.
   Free to use and redistribute with attribution; *"should not be used for navigation or any purpose
@@ -467,6 +487,8 @@ Bundled and accessed data remain under their own terms:
 - **Open-Meteo** — CC BY 4.0 (free tier for non-commercial use).
 - **GDACS**, **JTWC**, **NOAA IBTrACS**, **METAR (NOAA AviationWeather)** — public data, cited in
   [`docs/reference_data/PROVENANCE.json`](docs/reference_data/PROVENANCE.json).
-- **MARNET / searoute-py** — Apache-2.0 (validation reference only).
+- **MARNET** — packaged by searoute-py (Apache-2.0), derived from Eurostat SeaRoute (EUPL-1.2); validation
+  reference only.
+- **Wikipedia** "Malaccamax" summary — CC BY-SA 4.0 (validation reference only).
 - **Leaflet** (BSD-2-Clause) and **Tailwind CSS** (MIT) — vendored copies in `Frontend/vendor/`.
 - Basemap tiles: Esri, OpenStreetMap contributors or MapTiler, under their respective terms.

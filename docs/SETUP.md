@@ -34,7 +34,8 @@ python -m venv .venv
 # macOS / Linux:       source .venv/bin/activate
 
 pip install -r Backend/requirements.txt          # runtime
-pip install -r Backend/requirements-dev.txt      # optional: validation graphs, browser end-to-end test
+pip install -r Backend/requirements-dev.txt      # optional: validation graphs, browser end-to-end test,
+                                                 #   screenshot capture (websocket-client, matplotlib)
 
 cd Backend
 python main.py                                   # API + frontend on http://127.0.0.1:8000
@@ -42,6 +43,21 @@ python main.py                                   # API + frontend on http://127.
 
 Set `PORT` to use another port (e.g. `PORT=8080 python main.py`). If you change the port, add the new
 origin to `VARUNA_CORS_ORIGINS`.
+
+### Reproducible dependency versions
+
+`requirements.txt` lists minimum versions, so a new install picks up the newest compatible releases.
+`Backend/constraints.txt` pins the exact set that passed every test suite and end-to-end check on
+2026-12-11. Use it to reproduce that environment (Python 3.12 or newer; some pinned wheels are not built
+for 3.11):
+
+```bash
+pip install -r Backend/requirements.txt -c Backend/constraints.txt
+pip install -r Backend/requirements-dev.txt -c Backend/constraints.txt     # with the test tooling
+```
+
+On Python 3.11, install without the constraints file and pip selects compatible versions; CI tests this
+combination.
 
 ## Configuration
 
