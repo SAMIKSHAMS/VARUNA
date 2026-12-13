@@ -34,6 +34,12 @@ Live data change continuously, so a new capture shows different weather, storms 
 Basemap tiles © Esri (Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS user community), shown
 with the attribution visible in each image; screenshot 10 uses only the bundled Natural Earth coastline.
 
+## Social preview
+
+[`../assets/social-preview.png`](../assets/social-preview.png) (1280 × 640) is the image GitHub shows when the
+repository link is shared. It is composed from screenshot 1. GitHub has no API for it: upload it under
+*Settings → General → Social preview → Edit → Upload an image*.
+
 ## Historical screenshots
 
 The screenshots taken by the browser end-to-end test on 2026-10-11 remain unchanged as test evidence in
