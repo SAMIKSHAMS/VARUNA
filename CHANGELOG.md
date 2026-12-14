@@ -2,6 +2,17 @@
 
 All notable changes to VARUNA are recorded here. The project follows [Conventional Commits](https://www.conventionalcommits.org/).
 
+## Maintenance — 2026-12-14
+
+No algorithm, threshold, dataset, UI design, API behaviour or committed validation result was changed.
+
+- **Tests:** new offline suite `Backend/tests/test_astar_search.py` checks the A* search on small hand-built
+  graphs against an independent Dijkstra: cheapest rather than fewest-leg path, zero heuristic, unreachable
+  destination, direct leg, edges too shallow for the draft, and 60 seeded random graphs. CI runs it.
+- **Code quality:** removed 10 unused imports (`services/providers.py`, `services/voyage_model.py`, a test and
+  the validation-suite scripts) and one f-string without placeholders. CI's Ruff step now also rejects unused
+  imports (`F401`).
+
 ## Release quality assurance — 2026-12-12
 
 No application code, algorithm, threshold, UI design, API behaviour or committed validation result was changed.
