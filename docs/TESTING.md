@@ -17,6 +17,7 @@ Install the runtime dependencies (`pip install -r Backend/requirements.txt`) and
 | Suite | Network | What it covers |
 |---|---|---|
 | `tests/test_regressions.py` | offline | Missing coastline / depth data, land-crossing routes, UKC, partial GDACS failure, secret redaction, stale cache, speed changes during a voyage, reroute metrics, weather-only hazards, anti-oscillation, A* heuristic admissibility, vessel-threshold validation, module renames |
+| `tests/test_astar_search.py` | offline | A* search on small hand-built graphs, checked against an independent Dijkstra: cheapest rather than fewest-leg path, zero heuristic (plain Dijkstra), unreachable destination, direct leg, edges too shallow for the draft, 60 seeded random graphs |
 | `tests/test_cii_proper.py` | offline | IMO CII maths with hand-checked cases, including the MEPC.354(78) worked example |
 | `tests/test_voyage_model.py` | offline | Speed / ETA / fuel / currents / speed loss with a stubbed weather provider |
 | `tests/test_data_resilience.py` | offline | HTTP 429, 5xx, timeouts, stale cache, forecast horizon, partial data, API key handling, call budget, GDACS parser |
@@ -33,7 +34,7 @@ Run everything (bash):
 
 ```bash
 cd Backend
-for t in regressions cii_proper voyage_model data_resilience integrations rerouting graph_and_api api_security routes; do
+for t in regressions astar_search cii_proper voyage_model data_resilience integrations rerouting graph_and_api api_security routes; do
   echo "== $t"; python tests/test_$t.py || break
 done
 ```
@@ -42,7 +43,7 @@ PowerShell:
 
 ```powershell
 cd Backend
-foreach ($t in "regressions","cii_proper","voyage_model","data_resilience","integrations","rerouting","graph_and_api","api_security","routes") {
+foreach ($t in "regressions","astar_search","cii_proper","voyage_model","data_resilience","integrations","rerouting","graph_and_api","api_security","routes") {
   Write-Host "== $t"; python "tests/test_$t.py"; if ($LASTEXITCODE -ne 0) { break }
 }
 ```

@@ -58,6 +58,7 @@ All suites are plain scripts that exit non-zero on failure. From `Backend/`:
 
 ```bash
 python tests/test_regressions.py
+python tests/test_astar_search.py
 python tests/test_cii_proper.py
 python tests/test_voyage_model.py
 python tests/test_data_resilience.py

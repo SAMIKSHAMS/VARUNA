@@ -92,7 +92,7 @@ jobs:
           python -m pip freeze
       - name: Offline test suites
         run: |
-          for t in regressions cii_proper voyage_model data_resilience integrations rerouting api_security; do
+          for t in regressions astar_search cii_proper voyage_model data_resilience integrations rerouting api_security; do
             echo "::group::test_$t"
             python tests/test_$t.py
             echo "::endgroup::"

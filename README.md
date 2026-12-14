@@ -346,6 +346,8 @@ cd Backend
 python tests/test_regressions.py        # offline: coastline/depth missing, land crossing, UKC, partial GDACS failure,
                                         #   secret redaction, stale cache, speed change, reroute metrics, weather-only
                                         #   hazard, anti-oscillation, A* admissibility, renamed modules
+python tests/test_astar_search.py       # A* on small hand-built graphs vs an independent Dijkstra: optimal path,
+                                        #   unreachable destination, direct leg, edges too shallow for the draft
 python tests/test_api_security.py       # real server processes (DEMO_MODE, ports 8031/8032): admin auth, CORS,
                                         #   invalid input, 503 without coastline, frontend serving, Chennai->Singapore
 python tests/test_cii_proper.py         # IMO CII maths, hand-checked cases incl. the MEPC.354(78) worked example
