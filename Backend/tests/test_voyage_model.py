@@ -2,7 +2,6 @@
 Voyage performance model (services/voyage_model.py) - hand-checkable cases with a stubbed
 weather provider (no network). Run:  python tests/test_voyage_model.py
 """
-import math
 import os
 import sys
 

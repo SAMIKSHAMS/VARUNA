@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 import requests
 
 from services import bathymetry, config, net
-from services.cyclone_service import SOURCE as GDACS_SOURCE, hazard_status
+from services.cyclone_service import hazard_status
 from services.weather_service import FORECAST_SOURCE, MARINE_SOURCE, get_weather_status
 
 _tile_probe = {"checked": 0.0, "status": "IDLE", "detail": None}

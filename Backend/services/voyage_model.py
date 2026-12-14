@@ -32,7 +32,7 @@ was read for and the final ETA is reported (eta_forecast_mismatch_h).
 import math
 
 from services import config
-from services.route_plan import build_plan, bearing_deg
+from services.route_plan import build_plan
 from services.weather_service import get_route_forecast_batch
 from services.hazard_engine import annotate_weather
 from routing_engine.weather_penalty import compute_weather_penalty, wrapped_relative_angle

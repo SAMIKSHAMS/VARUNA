@@ -1,6 +1,5 @@
 """E6 weather validation: archived Open-Meteo forecasts vs independent METAR observations (time / place matched)."""
 import csv
-import math
 from collections import defaultdict
 from datetime import datetime, timezone
 

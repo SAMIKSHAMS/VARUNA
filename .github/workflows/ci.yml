@@ -35,8 +35,8 @@ jobs:
         run: python -m pip check
       - name: Byte-compile all Python sources
         run: python -m compileall -q Backend legacy .github/scripts
-      - name: Lint for syntax errors and undefined names (ruff, error classes only)
-        run: pipx run ruff==0.17.7 check --select E9,F63,F7,F82 --output-format=github .
+      - name: Lint for syntax errors, undefined names and unused imports (ruff)
+        run: pipx run ruff==0.17.7 check --select E9,F63,F7,F82,F401 --output-format=github .
       - name: Frontend DOM id check
         run: |
           out="$(node Frontend/tools/check_dom_ids.js)"

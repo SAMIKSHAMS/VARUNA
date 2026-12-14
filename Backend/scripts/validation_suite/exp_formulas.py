@@ -94,7 +94,6 @@ def e0_formulas(results_by_id):
         "anchor values", s6, " / ".join(f"{x:.1f} km" for x in b))
     cyc = {"track": [{"t": FIXED_EPOCH, "lat": 15.0, "lon": 88.0, "r34_km": 250.0, "r50_km": 120.0, "r64_km": 60.0,
                       "max_wind_kt": 100.0}], "observed_epoch": FIXED_EPOCH, "probability": 1.0}
-    from routing_engine.engine import haversine_km as hk
     pt_at = lambda dkm: (15.0, 88.0 + dkm / (111.32 * math.cos(math.radians(15.0))))
     w_rmw = C.wind_model_kt(cyc, *pt_at(40.0), FIXED_EPOCH)
     w_r34 = C.wind_model_kt(cyc, *pt_at(250.0), FIXED_EPOCH)

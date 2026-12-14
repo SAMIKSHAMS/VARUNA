@@ -166,7 +166,7 @@ GitHub Actions workflows in `.github/workflows/`:
 
 | Workflow | Trigger | What it runs |
 |---|---|---|
-| `ci.yml` → *Code quality and repository checks* | push to `main`, pull requests, manual | `pip check`; byte-compilation of all Python; Ruff limited to error classes (syntax errors, undefined names — `E9,F63,F7,F82`); the frontend DOM-id check; Markdown link / anchor check; repository hygiene (no secrets, caches, keys or user-specific paths tracked; required datasets present; `.env.example` consistent with the code) |
+| `ci.yml` → *Code quality and repository checks* | push to `main`, pull requests, manual | `pip check`; byte-compilation of all Python; Ruff limited to syntax errors, undefined names and unused imports (`E9,F63,F7,F82,F401`); the frontend DOM-id check; Markdown link / anchor check; repository hygiene (no secrets, caches, keys or user-specific paths tracked; required datasets present; `.env.example` consistent with the code) |
 | `ci.yml` → *Dependency vulnerability audit* | same | `pip-audit` of `requirements.txt` and `requirements-dev.txt` |
 | `ci.yml` → *Tests* | same | the offline suites, plus `test_graph_and_api.py` with `DEMO_MODE=true`, on Ubuntu (Python 3.11 and 3.13, latest dependencies; Python 3.13 with the pinned `constraints.txt`) and Windows (Python 3.13) |
 | `e2e.yml` → *End-to-end (live providers)* | manual only | `test_routes.py`, `e2e_check.py` and `ui_e2e.py` (headless Chrome) against a fresh backend; reports and screenshots are uploaded as an artifact, nothing is committed |

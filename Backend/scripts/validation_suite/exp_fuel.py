@@ -1,7 +1,5 @@
 """E7 fuel validation (route comparison + sensitivity) and E8 emissions validation (CO2 / indicative CII cross-check)."""
 import json
-import math
-import os
 import subprocess
 import sys
 
