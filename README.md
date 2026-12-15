@@ -332,10 +332,11 @@ Configuration problems are logged at start-up and listed at `/api/providers`.
 | GET | `/api/weather/point` | Model values for the current hour + 24 h outlook |
 
 Status codes: 422 invalid input or no water-only route · 503 coastline dataset missing (routing disabled)
-· 401/404 admin access · 500 internal error (generic message). Interactive docs (`/docs`) are off unless
-`VARUNA_ENABLE_API_DOCS=true`.
+· 401/404 admin access · 403 controlled cyclones while demo modes are off · 400/502 map-tile proxy · 500
+internal error (generic message). Interactive docs (`/docs`) are off unless `VARUNA_ENABLE_API_DOCS=true`.
 
-➡️ Every endpoint, request field and response field: **[docs/API.md](docs/API.md)**
+➡️ All 15 API operations with parameters, validation rules, status codes, error formats and curl examples
+with real responses: **[docs/API.md](docs/API.md)**
 
 ## Testing and validation
 

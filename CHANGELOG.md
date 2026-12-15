@@ -2,6 +2,21 @@
 
 All notable changes to VARUNA are recorded here. The project follows [Conventional Commits](https://www.conventionalcommits.org/).
 
+## API documentation — 2026-12-15
+
+No endpoint, request or response structure, status code or other behaviour was changed.
+
+- **API reference (`docs/API.md`):** every one of the 15 API operations now has its parameters, validation
+  rules, status codes and errors, and a curl example. The examples come with real responses from a local
+  DEMO_MODE server, shortened to selected fields, and every bash example was run unchanged against such a
+  server. Also new: both error formats, authentication, response headers and CORS, the `priority` aliases,
+  the monitor response and its decisions, and the full controlled-cyclone request.
+- **Corrections:** `DEMO_MODE=true` also enables controlled cyclones (`docs/API.md`, `docs/SETUP.md`); the
+  status-code lists now include 400 / 502 (map-tile proxy) and 403 (README, `docs/API.md`).
+- **Docstrings:** added to the five endpoint handlers that had none (`/health`, `/`, `/api/route/calculate`,
+  `GET /api/hazards`, `DELETE /api/hazards/cyclones/controlled`). They also become the descriptions in the
+  optional interactive docs.
+
 ## Maintenance — 2026-12-14
 
 No algorithm, threshold, dataset, UI design, API behaviour or committed validation result was changed.

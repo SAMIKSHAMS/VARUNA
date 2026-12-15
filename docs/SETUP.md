@@ -74,7 +74,7 @@ the most important ones:
 | Variable | Default | Purpose |
 |---|---|---|
 | `DEMO_MODE` | `false` | No external calls; deterministic synthetic weather and scripted cyclones, labelled **DEMO** everywhere |
-| `DEMO_CYCLONE_MODE` | `false` | Keep live data but allow injected test cyclones (labelled CONTROLLED) |
+| `DEMO_CYCLONE_MODE` | `false` | Keep live data but allow injected test cyclones (labelled CONTROLLED); `DEMO_MODE=true` enables them too |
 | `OPEN_METEO_API_KEY` | empty | Optional commercial Open-Meteo key (free tier used otherwise) |
 | `VARUNA_MAP_TILE_PROVIDER` | `esri` | `esri` \| `osm` \| `maptiler` (needs `MAPTILER_API_KEY`) \| `offline` |
 | `VARUNA_CORS_ORIGINS` | `http://127.0.0.1:8000,http://localhost:8000` | Browser origins allowed to call the API |
