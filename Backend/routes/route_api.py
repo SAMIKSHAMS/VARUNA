@@ -13,6 +13,10 @@ router = APIRouter()
 
 @router.post("/calculate", response_model=RouteResponse)
 def calculate_route_api(request: RouteRequest):
+    """
+    Plan, label and analyse candidate routes for one voyage. Invalid input for the vessel class or no
+    water-only route -> HTTP 422; missing coastline dataset -> HTTP 503 (main.py).
+    """
     try:
         return calculate_route(request)
     except InputError as e:

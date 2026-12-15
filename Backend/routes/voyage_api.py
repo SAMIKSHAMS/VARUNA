@@ -86,6 +86,7 @@ def voyage_monitor(req: MonitorRequest):
 
 @router.get("/hazards")
 def hazards():
+    """Active cyclones (live GDACS, DEMO scenario or controlled) with the cyclone feed status."""
     cyclones = C.get_active_cyclones()
     return {"cyclones": [C.public_view(c) for c in cyclones], "status": C.hazard_status()}
 
@@ -146,6 +147,7 @@ def add_controlled_cyclone(req: ControlledCyclone):
 
 @router.delete("/hazards/cyclones/controlled")
 def clear_controlled_cyclones():
+    """Remove every controlled cyclone scenario (requires DEMO_CYCLONE_MODE=true); returns how many."""
     if not config.DEMO_CYCLONE_MODE:
         raise HTTPException(status_code=403, detail="Controlled cyclone scenarios are disabled (set DEMO_CYCLONE_MODE=true)")
     return {"cleared": C.clear_controlled()}

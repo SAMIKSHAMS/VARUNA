@@ -114,6 +114,7 @@ async def _security_headers(request: Request, call_next):
 @app.get("/health")
 @app.get("/api/health")
 def health():
+    """Liveness and version; 'degraded' with routing_available=false when the coastline dataset is missing."""
     from routing_engine import land_mask
     ok = land_mask.available()
     return {"status": "ok" if ok else "degraded", "service": "Varuna Routing Backend", "version": VERSION,
@@ -136,6 +137,7 @@ if os.path.exists(FRONTEND_DIR):
 
 @app.get("/")
 def serve_index():
+    """The single-page frontend (Frontend/index.html), or a short JSON notice when the folder is absent."""
     if os.path.exists(INDEX_HTML):
         # always revalidate: browsers must not keep running an outdated copy of the single-page app
         return FileResponse(INDEX_HTML, headers={"Cache-Control": "no-cache"})
