@@ -292,6 +292,13 @@ def test_vessel_weather_thresholds_configurable_and_validated():
             raise AssertionError(f"accepted {bad}")
         except VesselError:
             pass
+    # more than 20 override fields is rejected by the request model, with the limit in the message
+    try:
+        RouteRequest(start_lat=13.08, start_lon=80.30, destination_lat=1.26, destination_lon=103.84,
+                     vessel_overrides={f"k{i}": 1 for i in range(21)})
+        raise AssertionError("accepted 21 vessel_overrides")
+    except ValueError as e:
+        assert "at most 20 fields (got 21)" in str(e), e
 
 
 # ------------------------------------------------------------------ voyage monitoring (DEMO_MODE: offline)

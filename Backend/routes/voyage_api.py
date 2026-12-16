@@ -60,7 +60,8 @@ class MonitorRequest(BaseModel):
         if self.current_index > len(self.route) - 1:
             raise ValueError("current_index is beyond the end of the route")
         if self.vessel_overrides is not None and len(self.vessel_overrides) > 20:
-            raise ValueError("too many vessel_overrides")
+            raise ValueError("vessel_overrides accepts at most 20 fields "
+                             f"(got {len(self.vessel_overrides)})")
         return self
 
 

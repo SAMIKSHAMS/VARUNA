@@ -39,7 +39,8 @@ class RouteRequest(BaseModel):
         if abs(self.start_lat - self.destination_lat) < 1e-4 and abs(self.start_lon - self.destination_lon) < 1e-4:
             raise ValueError("Start and destination must be different locations")
         if self.vessel_overrides is not None and len(self.vessel_overrides) > 20:
-            raise ValueError("too many vessel_overrides")
+            raise ValueError("vessel_overrides accepts at most 20 fields "
+                             f"(got {len(self.vessel_overrides)})")
         if self.departure_time is not None:
             dep = self.departure_time
             if dep.tzinfo is None:

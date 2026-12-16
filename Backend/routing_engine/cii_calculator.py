@@ -36,6 +36,11 @@ def _band(bands, capacity):
 
 
 def reference_cii(cii_type: str, capacity: float) -> Dict:
+    """CII_ref = a x Capacity^(-c) for the ship type and its size band (G2, MEPC.353(78)).
+
+    Bands that fix the capacity (e.g. bulk carriers >= 279,000 DWT) use that fixed value; it is
+    returned as capacity_used. Raises KeyError for an unknown type, ValueError outside the bands.
+    """
     spec = REFERENCE_LINES[cii_type]
     band = _band(spec["bands"], capacity)
     cap_used = band.get("fixed_capacity", capacity)
@@ -44,6 +49,11 @@ def reference_cii(cii_type: str, capacity: float) -> Dict:
 
 
 def required_cii(cii_type: str, capacity: float, year: int) -> Optional[Dict]:
+    """Required CII = (1 - Z/100) x CII_ref for the reporting year (G3, MEPC.338(76)).
+
+    Returns the reference_cii() fields plus z_pct and required, or None for a year without an
+    adopted Z factor.
+    """
     z = REDUCTION_FACTORS_Z.get(int(year))
     if z is None:
         return None
@@ -52,12 +62,20 @@ def required_cii(cii_type: str, capacity: float, year: int) -> Optional[Dict]:
 
 
 def rating_boundaries(cii_type: str, capacity: float, required: float) -> Dict:
+    """A/B/C/D/E boundaries: exp(d_i) x required CII with the type's dd vector (G4, MEPC.354(78)).
+
+    RATING_VECTORS stores exp(d_i) already, so each boundary is a plain product.
+    """
     dd = _band(RATING_VECTORS[cii_type], capacity)["dd"]
     return {"superior": dd[0] * required, "lower": dd[1] * required,
             "upper": dd[2] * required, "inferior": dd[3] * required, "dd_vector": dd}
 
 
 def rate(attained: float, b: Dict) -> str:
+    """Rating letter for an attained CII; each boundary is an exclusive upper limit (G4).
+
+    attained < superior -> A, < lower -> B, < upper -> C, < inferior -> D, otherwise E.
+    """
     if attained < b["superior"]:
         return "A"
     if attained < b["lower"]:
@@ -70,6 +88,11 @@ def rate(attained: float, b: Dict) -> str:
 
 
 def co2_tonnes(fuel_by_type: Dict[str, float]) -> float:
+    """Tonnes of CO2 = sum of fuel tonnes x IMO carbon factor CF (t CO2 / t fuel) per fuel type.
+
+    Keys are CARBON_FACTORS ids (hfo, lfo, mgo, lng, ...); an unknown fuel raises ValueError rather
+    than being silently ignored.
+    """
     total = 0.0
     for fuel, t in fuel_by_type.items():
         if fuel not in CARBON_FACTORS:

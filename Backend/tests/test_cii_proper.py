@@ -10,8 +10,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from routing_engine.cii_calculator import (compute_annual_cii, compute_voyage_cii_estimate, rate, rating_boundaries,
-                                         reference_cii, required_cii)
+from routing_engine.cii_calculator import (co2_tonnes, compute_annual_cii, compute_voyage_cii_estimate, rate,
+                                         rating_boundaries, reference_cii, required_cii)
 
 
 def close(a, b, tol=1e-3):
@@ -86,6 +86,18 @@ def test_fuel_factor_lng():
     v = compute_voyage_cii_estimate({"cii_type": "lng_carrier", "dwt": 85000, "gt": 115000, "fuel_type": "lng"},
                                     1852.0, 100.0, 2026)
     assert close(v["co2_emissions_tons"], 275.0)
+
+
+def test_co2_mixed_fuels():
+    # 1,000 t HFO x 3.114 + 50 t MGO x 3.206 = 3,114 + 160.3 = 3,274.3 t CO2
+    assert close(co2_tonnes({"hfo": 1000.0, "mgo": 50.0}), 3274.3)
+    assert co2_tonnes({}) == 0.0
+    # a fuel without an IMO carbon factor is an error, never silently counted as zero CO2
+    try:
+        co2_tonnes({"coal": 10.0})
+        raise AssertionError("unknown fuel accepted")
+    except ValueError as e:
+        assert "coal" in str(e)
 
 
 def test_missing_and_invalid_inputs():

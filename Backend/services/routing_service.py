@@ -377,6 +377,17 @@ def overall_data_mode(weather_status, cyc_status):
 
 
 def calculate_route(request):
+    """Plan one voyage: search candidate tracks, analyse each distinct one and label the four slots.
+
+    request is a RouteRequest (routes/schemas.py). Steps: resolve the vessel class (+ overrides) and
+    check speed / draft against it; run the weighted A* variants with the forecast and active cyclones;
+    analyse every distinct geometry once (forecast at each waypoint ETA, safety, fuel, CII); then
+    select recommended / safest / fastest / fuel-efficient from the metrics. Returns the
+    RouteResponse dict.
+
+    Raises InputError (vessel or operating limits) and NoNavigableRoute (every candidate crosses
+    the land mask), both HTTP 422; LandMaskUnavailable propagates (HTTP 503).
+    """
     t_start = time.time()
     try:
         vessel = resolve(request.ship_type, getattr(request, "vessel_overrides", None))

@@ -156,6 +156,12 @@ def assess_point(w, vessel):
 
 
 def assess_route(points, vessel):
+    """Score every waypoint with assess_point() and summarise the route.
+
+    route_risk_score is the mean waypoint score; route_worst_risk_score and route_safety_level come
+    from the worst waypoint, so one dangerous point is never averaged away. Scores are a prototype
+    weighted index (0-100), not a probability of loss.
+    """
     if not points:
         return {"route_risk_score": 0, "route_worst_risk_score": 0, "route_safety_level": "Low",
                 "any_restricted_zone": False, "worst_point": None, "waypoints": []}
