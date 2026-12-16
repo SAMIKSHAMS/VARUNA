@@ -112,11 +112,44 @@
         .font-label-caps { letter-spacing: 0.04em; font-weight: 600; }
         /* Readable minimum text size */
         .text-\[9px\] { font-size: 10px !important; }
+        /* Secondary text: #94A3B8 keeps small labels above 4.5:1 contrast on the navy cards */
+        html .text-outline { color: #94A3B8; }
         /* No decorative motion (the busy spinner is kept) */
-        .animate-ping, .animate-pulse { animation: none !important; }
-        .active\:scale-95:active, .active\:scale-98:active { transform: none !important; }
-        ::-webkit-scrollbar { display: none; }
-        
+        .animate-pulse { animation: none !important; }
+        .active\:scale-95:active, .active\:scale-90:active { transform: none !important; }
+
+        /* Thin, low-contrast scrollbars so scrollable panels and tables show that they scroll */
+        * { scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.4) transparent; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 8px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.6); }
+
+        /* Keyboard focus: a subtle theme-cyan indicator (pointer clicks on buttons do not show it) */
+        html.dark :is(a, button, summary):focus-visible { outline: 2px solid rgba(34, 211, 238, 0.8); outline-offset: 2px; }
+        html.dark #top-nav-links .nav-link:focus-visible { outline-offset: -2px; }
+        /* Form fields: theme cyan instead of the forms plugin's default blue focus border and ring */
+        html.dark :is(input, select, textarea):focus { --tw-ring-color: rgba(34, 211, 238, 0.5); --tw-ring-offset-color: #0A1930; border-color: #22D3EE; }
+        html.dark :is(input, select, textarea):focus-visible { outline: 2px solid transparent; box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.3); }
+
+        /* Buttons: short colour transitions; hover states for controls that had none */
+        button { transition-property: color, background-color, border-color, filter; transition-duration: 150ms; }
+        #btn-notifications:hover, #btn-account:hover { background-color: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.16); }
+        #btn-voyage-play:hover { filter: brightness(1.1); }
+        #btn-clear-cyclones:hover, #dropdown-account button:hover { background-color: #27354c; }
+        #btn-inject-cyclone:hover { background-color: rgba(74, 28, 28, 0.75); }
+
+        /* Navigation tabs: the cyan underline marks the active tab; hover previews it faintly */
+        #top-nav-links .nav-link.border-transparent:hover { border-bottom-color: rgba(34, 211, 238, 0.35); background-color: rgba(255, 255, 255, 0.03); }
+        #top-nav-links .nav-link.border-primary-container { background-image: linear-gradient(to top, rgba(34, 211, 238, 0.1), transparent 60%); }
+
+        /* Headline metrics, route cards and tray cards */
+        #stats-grid .font-label-caps { margin-bottom: 2px; }
+        .route-card { transition: border-color 150ms, background-color 150ms; }
+        .route-card.border-white\/10:hover { background-color: rgba(28, 42, 65, 0.8); }
+        #tab-content-area .border-white\/5 { border-color: rgba(255, 255, 255, 0.1); }
+        #tab-content-area thead th { font-weight: 600; box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.1); }
+
         /* Leaflet Dark Theme Overrides */
         .leaflet-container {
             background: #041329 !important;
@@ -124,15 +157,13 @@
             width: 100%;
             height: 100%;
         }
-        .leaflet-bar { border: none !important; box-shadow: none !important; }
-        .leaflet-control-zoom { display: none !important; }
         .leaflet-control-attribution {
             background: rgba(4, 19, 41, 0.7) !important;
-            color: #849495 !important;
+            color: #94A3B8 !important;
             font-size: 10px !important;
             backdrop-filter: blur(4px);
         }
-        .leaflet-control-attribution a { color: #00f2ff !important; }
+        .leaflet-control-attribution a { color: #22D3EE !important; }
         
         .leaflet-popup-content-wrapper {
             background: rgba(4, 19, 41, 0.94) !important;
@@ -159,14 +190,15 @@
         .basemap-osm { filter: invert(1) hue-rotate(185deg) brightness(0.85) contrast(0.9) saturate(0.6); }
 
         /* Map palette (colour-blind-conscious, derived from Okabe-Ito; every route also has its own dash
-           pattern and an on-map text label, so colour is never the only cue):
-             recommended  cyan  #22D3EE  solid        safest   green  #34D399  long dash
-             fastest      amber #F5A524  short dash   fuel-eff violet #C4A1FF  dash-dot
+           pattern and an on-map text label, so colour is never the only cue). The map itself is drawn from
+           ROUTE_STYLE / HAZARD in the script; these variables colour the legend and must match them:
+             recommended  cyan   #22D3EE  solid        safest    green  #86C5A4  long dash
+             fastest      amber  #D4B06A  dotted       fuel-eff  violet #A89BD8  dash-dot
              other candidates  slate #94A3B8 dotted
-             hazards: red #FF4D4F (severe / cyclone-affected), yellow #FFD166 (moderate) */
+             hazards: red #EF4444 (high / cyclone-exposed), yellow #E9B949 (moderate), teal #5EEAD4 (low) */
         :root {
             --route-recommended: #22D3EE; --route-safest: #86C5A4; --route-fastest: #D4B06A; --route-efficient: #A89BD8;
-            --route-other: #7F8EA3; --hazard-high: #EF4444; --hazard-med: #E9B949; --hazard-low: #5EEAD4;
+            --route-other: #94A3B8; --hazard-high: #EF4444; --hazard-med: #E9B949; --hazard-low: #5EEAD4;
         }
 
 
@@ -184,9 +216,12 @@
         .port-pin .name { font: 600 10px/1 Inter, sans-serif; color: #E2E8F0; background: rgba(4,19,41,0.85); padding: 3px 5px; border-radius: 3px; white-space: nowrap; }
 
         /* Legend */
+        #map-legend { width: 15rem; font-size: 11px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+        #map-legend b { font-size: 12px; }
         #map-legend .sw { width: 26px; height: 0; border-top-width: 3px; display: inline-block; vertical-align: middle; }
-        #map-legend .row { display: flex; align-items: center; gap: 8px; line-height: 1.45; }
-        #map-legend h4 { font: 600 9px/1 Inter, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #7F8EA3; margin: 6px 0 3px; }
+        #map-legend .row { display: flex; align-items: center; gap: 8px; line-height: 1.55; }
+        #map-legend h4 { font: 600 10px/1 Inter, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #94A3B8; margin: 8px 0 4px; }
+        #map-legend p { font-size: 10px; }
         .field-error { color: #FF8A8A; font-size: 10px; }
         .input-invalid { border-color: #FF4D4F !important; }
 
@@ -201,19 +236,6 @@
         }
         .route-label-chip.is-active { color: #fff; font-weight: 700; }
         .route-label-note { font: 600 9px/1 Inter, sans-serif; color: #b9cacb; background: rgba(4,19,41,0.85); padding: 3px 5px; border-radius: 6px; }
-
-        /* Custom Marker Animations & Glows */
-
-        
-        /* Animated Polyline Dash */
-        @keyframes dash {
-            to { stroke-dashoffset: -40; }
-        }
-        .animated-route-line {
-            stroke-dasharray: 10, 10;
-            animation: dash 3s linear infinite;
-        }
-
     </style>
 </head>
 <body class="bg-background text-on-surface h-screen w-screen overflow-hidden font-body-standard relative selection:bg-primary-container selection:text-on-primary-container">
@@ -230,7 +252,7 @@
 <span class="hidden lg:inline text-xs text-on-surface-variant">Voyage planning &amp; safety</span>
 </div>
 
-<!-- Nav Center (Fleet removed, CII & Weather Penalty added) -->
+<!-- Main navigation tabs (switchTab) -->
 <nav class="hidden md:flex items-center gap-1.5 h-full" id="top-nav-links">
 <button class="nav-link text-on-surface font-semibold border-b-2 border-primary-container h-full flex items-center px-3 text-xs" data-tab="routing">Routing</button>
 <button class="nav-link text-on-surface-variant font-medium border-b-2 border-transparent hover:text-on-surface h-full flex items-center px-3 text-xs" data-tab="voyage">Voyage Sim</button>
@@ -271,7 +293,7 @@
 <p class="font-semibold text-on-surface border-b border-white/10 pb-2">Display preferences</p>
 <div class="flex flex-col gap-2 text-xs">
 <div class="flex justify-between items-center py-1">
-<span class="text-on-surface-variant">Unit Speed</span>
+<span class="text-on-surface-variant">Speed Unit</span>
 <button class="px-2 py-0.5 rounded bg-surface-container-high text-primary font-mono" id="btn-toggle-speed-unit">Knots (kts)</button>
 </div>
 <div class="flex justify-between items-center py-1">
@@ -523,7 +545,7 @@
                     <span class="text-xs font-semibold text-on-surface">
                         Fastest
                     </span>
-                    <span class="text-[9px] bg-white/10 text-on-surface-variant border border-white/10 px-1.5 py-0.5 rounded font-medium">min eta</span>
+                    <span class="text-[9px] bg-white/10 text-on-surface-variant border border-white/10 px-1.5 py-0.5 rounded font-medium">min ETA</span>
                 </div>
                 <div class="font-data-mono text-[11px] flex justify-between">
                     <span id="card-fastest-time">—</span>
@@ -634,7 +656,7 @@
                     </button>
                     <div class="flex items-center gap-1 bg-surface-container-high px-2 py-1 rounded text-[11px] font-mono" title="Animation playback speed only - the vessel's speed and ETA come from the voyage plan">
                         <span class="text-outline">Playback:</span>
-                        <button class="px-1 font-bold text-primary hover:text-white sim-speed-btn active:underline" data-spd="1">1x</button>
+                        <button class="px-1 font-bold text-primary hover:text-white sim-speed-btn underline" data-spd="1">1x</button>
                         <button class="px-1 text-on-surface-variant hover:text-white sim-speed-btn" data-spd="2">2x</button>
                         <button class="px-1 text-on-surface-variant hover:text-white sim-speed-btn" data-spd="5">5x</button>
                     </div>
@@ -792,7 +814,7 @@
     </div>
 </div>
 
-<!-- Route Weather Advisory (Top Right) - driven by the live captain advisory -->
+<!-- Route Weather Advisory (top centre) - driven by the live captain advisory -->
 <div class="hidden fixed top-24 left-1/2 -translate-x-1/2 bg-surface/95 border border-error rounded-lg p-3 w-[28rem] max-w-[90vw] z-50 flex items-start gap-3 specular-highlight" id="weather-alert">
 <span class="hidden" id="btn-weather-alert-icon"></span>
 <div class="flex-1 cursor-pointer" id="btn-weather-alert-content" title="Show on map">
