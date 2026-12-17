@@ -352,7 +352,8 @@ python tests/test_astar_search.py       # A* on small hand-built graphs vs an in
 python tests/test_api_security.py       # real server processes (DEMO_MODE, ports 8031/8032): admin auth, CORS,
                                         #   invalid input, 503 without coastline, frontend serving, Chennai->Singapore
 python tests/test_cii_proper.py         # IMO CII maths, hand-checked cases incl. the MEPC.354(78) worked example
-python tests/test_voyage_model.py       # speed / ETA / fuel / currents / speed loss, stubbed weather
+python tests/test_voyage_model.py       # speed / ETA / fuel / currents / speed loss, stubbed weather,
+                                        #   wave penalty, route-plan legs, voyage cost
 python tests/test_data_resilience.py    # 429, 5xx, timeout, stale cache, horizon, partial data, API key, GDACS parser
 python tests/test_rerouting.py          # controlled cyclones: far / near / across / port of refuge / no safe option
 python tests/test_graph_and_api.py      # land safety of the graph and all 325 port pairs, API contract

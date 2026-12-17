@@ -1,13 +1,16 @@
 """
-Voyage performance model (services/voyage_model.py) - hand-checkable cases with a stubbed
-weather provider (no network). Run:  python tests/test_voyage_model.py
+Voyage performance model (services/voyage_model.py), its route plan (services/route_plan.py) and
+wave added-resistance multiplier (routing_engine/weather_penalty.py) - hand-checkable cases with a
+stubbed weather provider (no network). Run:  python tests/test_voyage_model.py
 """
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from routing_engine.weather_penalty import compute_weather_penalty, wrapped_relative_angle
 from services import config, voyage_model as VM
+from services.route_plan import build_plan, voyage_cost
 from services.vessel_profiles import resolve, validate_operating, VesselError
 
 DEP = 1_800_000_000.0                      # fixed departure epoch
@@ -129,6 +132,45 @@ def test_vessel_validation():
         pass
     v = resolve("container", {"dwt": 95000, "me_fuel_tpd_at_ref": 80})
     assert v["dwt"] == 95000 and v["overrides_applied"] == {"dwt": 95000.0, "me_fuel_tpd_at_ref": 80.0}
+
+
+def test_weather_penalty_direction_and_wraparound():
+    # 4 m seas, H^1.5 = 8: head 1 + 0.06 x 8, beam 1 + 0.04 x 8, following 1 + 0.02 x 8
+    assert close(compute_weather_penalty(4.0, 0.0, 0.0), 1.48)
+    assert close(compute_weather_penalty(4.0, 90.0, 0.0), 1.32)
+    assert close(compute_weather_penalty(4.0, 180.0, 0.0), 1.16)
+    assert compute_weather_penalty(0.0, 0.0, 0.0) == 1.0
+    assert compute_weather_penalty(-1.0, 0.0, 0.0) == 1.0         # bad negative Hs is clamped, never a bonus
+    # 350 deg vs 10 deg are 20 deg apart across north, not 340
+    assert close(wrapped_relative_angle(350.0, 10.0), 20.0) and close(wrapped_relative_angle(10.0, 350.0), 20.0)
+    assert close(compute_weather_penalty(3.0, 10.0, 350.0), compute_weather_penalty(3.0, 350.0, 10.0))
+
+
+def test_build_plan_legs_and_offsets():
+    # Along the equator 1 deg of longitude = 6371 x pi / 180 km; two eastbound segments merge into one leg
+    deg_km = 6371.0 * 3.141592653589793 / 180.0
+    route = [{"lat": 0.0, "lon": 80.0}, {"lat": 0.0, "lon": 81.0}, {"lat": 0.0, "lon": 82.0}, {"lat": 1.0, "lon": 82.0}]
+    plan = build_plan(route, 10, DEP, elapsed_offset_h=5.0, km_offset=100.0)
+    assert plan["segment_count"] == 3 and plan["waypoint_count"] == 4
+    assert [(leg["from_wp"], leg["to_wp"], leg["course_deg"]) for leg in plan["legs"]] == [(0, 2, 90.0), (2, 3, 0.0)]
+    assert plan["legs"][0]["instruction"] == "Steer 090.0° for 120 NM to 0.00°N 82.00°E"
+    assert close(plan["total_km"], 3 * deg_km)                    # excludes km_offset
+    assert close(plan["total_hours"], 3 * deg_km / (10 * 1.852))  # excludes elapsed_offset_h
+    first, last = plan["waypoints"][0], plan["waypoints"][-1]
+    assert first["cum_km"] == 100.0 and first["eta_hours"] == 5.0 and first["eta_epoch"] == DEP + 5 * 3600
+    assert close(last["cum_km"], 100.0 + 3 * deg_km)
+    single = build_plan(route[:1], 10, DEP)                       # a lone point: no segments, no division by zero
+    assert single["segments"] == [] and single["legs"] == [] and single["max_segment_km"] == 0.0
+
+
+def test_voyage_cost_fuel_plus_hire():
+    price = config.FUEL_PRICE_USD_PER_T["mgo"]
+    c = voyage_cost(10.0, 36.0, {"fuel_type": "mgo", "daily_hire_usd": 24000})
+    assert c["fuel_usd"] == round(10 * price) and c["hire_usd"] == 36000
+    assert c["total_usd"] == round(10 * price + 36000)
+    unknown = voyage_cost(1.0, 0.0, {"fuel_type": "coal"})        # unknown fuel falls back to the default price
+    assert unknown["fuel_usd"] == round(config.FUEL_PRICE_USD_PER_T_DEFAULT) and unknown["hire_usd"] == 0
+    assert voyage_cost(None, None, {})["total_usd"] == 0           # missing fuel / time is costed as zero
 
 
 if __name__ == "__main__":

@@ -12,6 +12,7 @@ from services import config
 
 
 def haversine_km(lat1, lon1, lat2, lon2):
+    """Great-circle distance in km on a sphere of radius 6371 km (same formula as routing_engine.engine)."""
     dlat = math.radians(lat2 - lat1)
     dlon = math.radians(lon2 - lon1)
     a = math.sin(dlat / 2) ** 2 + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(dlon / 2) ** 2
@@ -19,6 +20,7 @@ def haversine_km(lat1, lon1, lat2, lon2):
 
 
 def bearing_deg(lat1, lon1, lat2, lon2):
+    """Initial great-circle course from point 1 to point 2, in degrees true (0 = north, 90 = east)."""
     dlon = math.radians(lon2 - lon1)
     y = math.sin(dlon) * math.cos(math.radians(lat2))
     x = (math.cos(math.radians(lat1)) * math.sin(math.radians(lat2))
