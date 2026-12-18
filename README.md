@@ -313,6 +313,7 @@ Configuration problems are logged at start-up and listed at `/api/providers`.
 | Group | Variables |
 |---|---|
 | Modes | `DEMO_MODE`, `DEMO_CYCLONE_MODE` |
+| Server | `PORT` (default 8000; the server listens on 127.0.0.1 only) |
 | API security | `VARUNA_ENABLE_ADMIN_API`, `VARUNA_ADMIN_TOKEN`, `VARUNA_CORS_ORIGINS`, `VARUNA_ENABLE_API_DOCS` |
 | Weather provider | `OPEN_METEO_API_KEY`, `VARUNA_OM_BUDGET_PER_*`, `VARUNA_FORECAST_TTL_S`, `VARUNA_FORECAST_STALE_MAX_S`, timeouts |
 | Map tiles | `VARUNA_MAP_TILE_PROVIDER` (`esri` \| `osm` \| `maptiler` \| `offline`), `MAPTILER_API_KEY`, `VARUNA_MAPTILER_STYLE` |

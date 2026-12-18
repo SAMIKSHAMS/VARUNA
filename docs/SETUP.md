@@ -41,8 +41,10 @@ cd Backend
 python main.py                                   # API + frontend on http://127.0.0.1:8000
 ```
 
-Set `PORT` to use another port (e.g. `PORT=8080 python main.py`). If you change the port, add the new
-origin to `VARUNA_CORS_ORIGINS`.
+Set `PORT` to use another port (e.g. `PORT=8080 python main.py`; cmd and PowerShell syntax under
+[Configuration](#configuration)) and open <http://127.0.0.1:8080/>. The bundled UI calls the API on its own
+origin, so `VARUNA_CORS_ORIGINS` needs the new origin only when a page served from somewhere else calls the
+API. `run_varuna.bat` always uses port 8000.
 
 ### Reproducible dependency versions
 
@@ -74,6 +76,7 @@ the most important ones:
 | Variable | Default | Purpose |
 |---|---|---|
 | `DEMO_MODE` | `false` | No external calls; deterministic synthetic weather and scripted cyclones, labelled **DEMO** everywhere |
+| `PORT` | `8000` | Port for `python main.py` (listens on 127.0.0.1 only) |
 | `DEMO_CYCLONE_MODE` | `false` | Keep live data but allow injected test cyclones (labelled CONTROLLED); `DEMO_MODE=true` enables them too |
 | `OPEN_METEO_API_KEY` | empty | Optional commercial Open-Meteo key (free tier used otherwise) |
 | `VARUNA_MAP_TILE_PROVIDER` | `esri` | `esri` \| `osm` \| `maptiler` (needs `MAPTILER_API_KEY`) \| `offline` |
@@ -107,8 +110,9 @@ Configuration problems are logged at start-up and listed at `GET /api/providers`
 | Symptom | Cause | Fix |
 |---|---|---|
 | `python` not found / `run_varuna.bat` says Python is not installed | Python missing or not on `PATH` | Install Python 3.11+ and tick *Add python.exe to PATH*, or use `py -3 main.py` |
+| `Activate.ps1 cannot be loaded because running scripts is disabled on this system` | PowerShell execution policy blocks the virtual-environment script | Run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` (this window only) and activate again, or use cmd with `.venv\Scripts\activate.bat` |
 | `ModuleNotFoundError: fastapi` (or shapely, scipy …) | dependencies not installed in the active environment | Activate the virtual environment and run `pip install -r Backend/requirements.txt` |
-| `[Errno 10048]` / *address already in use* | another process uses port 8000 | Stop it, or start with `PORT=8001` and add `http://127.0.0.1:8001` to `VARUNA_CORS_ORIGINS` |
+| `[Errno 10048]` / *address already in use* | another process (for example an earlier VARUNA window) uses port 8000 | Stop it (find it with `netstat -ano \| findstr :8000` on Windows, `lsof -i :8000` on macOS / Linux), or start with `PORT=8001` and open <http://127.0.0.1:8001/> |
 | Routing returns **HTTP 503**, `/health` shows `"routing_available": false` | coastline dataset missing or unreadable (fail-safe: no route without a land check) | Restore `Backend/data/coastline/land_50m_indian_ocean.json` or set `VARUNA_LAND_MASK_PATH` |
 | Depth status always `UNVERIFIED` | GEBCO file `Backend/data/bathymetry/gebco2020_indian_ocean.npz` missing | Restore it from the repository |
 | UI shows *Live data unavailable* / `RATE_LIMITED` | Open-Meteo free-tier limit (HTTP 429) or no internet | Wait for the call budget to refill (first request for a new region can take up to about a minute); check `/api/status`; or run with `DEMO_MODE=true`. Background: [ARCHITECTURE.md §10](ARCHITECTURE.md#10-weather-data-pipeline-and-rate-limiting) |
@@ -117,6 +121,7 @@ Configuration problems are logged at start-up and listed at `GET /api/providers`
 | Map tiles missing | tile provider unreachable or MapTiler selected without a key | Check the start-up log; set `MAPTILER_API_KEY` or use `esri` / `offline` |
 | HTTP 422 on route calculation | speed / draft outside the vessel class range, departure outside now − 1 h … now + 9 days, or no water-only route | Read `detail` in the response; ranges come from `GET /api/vessels` |
 | `test_api_security.py` fails to start servers | ports 8031 / 8032 in use | Free the ports and re-run |
+| `UnicodeEncodeError: 'charmap' codec can't encode character` from a test or script on Windows | output piped or redirected to a file uses the legacy code page (cp1252); reports contain characters such as `→` | Set `PYTHONIOENCODING=utf-8` for that run (CI does the same) |
 | `scripts/ui_e2e.py`: `No module named websocket` | dev dependency missing | `pip install -r Backend/requirements-dev.txt` |
 | `/docs` returns 404 | interactive API docs are disabled by default | Set `VARUNA_ENABLE_API_DOCS=true` |
 | `POST /api/hazards/cyclones/controlled` returns 403 | controlled scenarios disabled | Start with `DEMO_CYCLONE_MODE=true` |
